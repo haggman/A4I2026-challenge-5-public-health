@@ -232,7 +232,9 @@
     const el = document.createElement("div");
     el.className = `msg agent${author === "clinic_plan_assembler" ? " plan" : ""}`;
     el.innerHTML = `<div class="who">${esc(AGENT_NAMES[author] || author)}</div><div class="bubble">${mdToHtml(text)}</div>`;
+    if (author === "clinic_plan_assembler") el.insertAdjacentHTML("beforeend", `<div class="plan-dl"></div>`);
     turn.wrap.appendChild(el);
+    if (author === "clinic_plan_assembler") refreshDownloads();
     scrollDown();
   }
 
@@ -296,6 +298,9 @@
     }
 
     if (typeof delta.plan === "string") absorbPlanText(delta.plan, inv);
+    // The parking spots and the flyer text, for the printable PDFs (pdf.js).
+    if (S.run && typeof delta.sites === "string") { S.run.sites = delta.sites; renderList(); }
+    if (S.run && typeof delta.flyer === "string") { S.run.flyer = delta.flyer; renderList(); }
     if (delta.audit_verdict && S.run && delta.audit_verdict !== "not audited") {
       S.run.verdict = delta.audit_verdict;
       showPlan(S.run);
@@ -350,6 +355,103 @@
     showPlan(S.run);
   }
 
+  // ------------------------------------------------------------------ printable PDFs
+  // Flyers (one per stop, English + Spanish) and an overview of all stops, made in the browser
+  // by pdf.js with jsPDF. Stop 1 is the coming Saturday, stop 2 the one after, 9 AM to 5 PM.
+  const JSPDF = {
+    src: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+    sri: "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==",
+  };
+  let jspdfLoading = null;
+  function loadJsPDF() {
+    if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+    if (!jspdfLoading) {
+      jspdfLoading = new Promise((ok, fail) => {
+        const s = document.createElement("script");
+        s.src = JSPDF.src; s.integrity = JSPDF.sri; s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer";
+        s.onload = () => (window.jspdf ? ok(window.jspdf.jsPDF) : fail(new Error("the PDF library didn't load")));
+        s.onerror = () => { jspdfLoading = null; fail(new Error("couldn't load the PDF library")); };
+        document.head.appendChild(s);
+      });
+    }
+    return jspdfLoading;
+  }
+
+  function planDocData() {
+    const plan = S.plan;
+    if (!plan || !plan.final.length || !window.HVP_PDF) return null;
+    const P = window.HVP_PDF;
+    const sites = P.parseSites(plan.sites);
+    const dates = P.nextSaturdays(plan.final.length);
+    const val = (t, ...ks) => { for (const k of ks) if (num(t[k]) !== null) return num(t[k]); return null; };
+    return {
+      county: C.name,
+      flyer: plan.flyer || "",
+      verdict: plan.verdict === "approved" ? "Auditor approved" : plan.verdict === "rejected" ? "Auditor sent it back" : "Not audited yet",
+      stops: plan.final.map((g, i) => {
+        const t = S.tracts[g] || {}, c = centroidOf(g), site = sites[g] || {};
+        return {
+          n: i + 1, geo_id: g, date: dates[i], label: tractLabel(g), tractNo: tractNo(g), near: tractLabel(g),
+          lat: c ? c.lat : null, lng: c ? c.lng : null,
+          pop: val(t, "total_pop"), uninsured: val(t, "pct_uninsured", "pct_uninsured_18_64"),
+          noCar: val(t, "pct_no_vehicle"), km: val(t, "km_to_safety_net"),
+          site: site.main || null, backup: site.backup || null, kind: site.kind || "",
+          outline: outlines[g] ? outlines[g].geometry : null,
+        };
+      }),
+      tracts: S.all.map((t) => ({ lat: num(t.latitude), lng: num(t.longitude), v: num(t.van_score) })),
+      clinics: (C.clinics || []).map((c) => ({ lat: num(c.lat), lon: num(c.lon), safety_net: !!c.safety_net })),
+    };
+  }
+
+  async function downloadPdf(kind, n, btn) {
+    const data = planDocData();
+    if (!data) return;
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Making PDF…"; }
+    try {
+      const jsPDF = await loadJsPDF();
+      const P = window.HVP_PDF, county = P.slug(C.name), first = P.isoDate(data.stops[0].date);
+      if (kind === "overview") P.overview(jsPDF, data).save(`van-stops-${county}-${first}.pdf`);
+      else if (n) P.flyers(jsPDF, data, n).save(`flyer-stop-${n}-${P.isoDate(data.stops[n - 1].date)}-${county}.pdf`);
+      else P.flyers(jsPDF, data).save(`flyers-${county}-${first}.pdf`);
+      if (btn) btn.textContent = label;
+    } catch (e) {
+      console.warn("PDF failed:", e);
+      if (btn) { btn.textContent = "Couldn't make the PDF"; setTimeout(() => { btn.textContent = label; }, 3000); }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function downloadsHtml(plan) {
+    if (!plan || !plan.final.length) return "";
+    if (S.running) return `<div class="dl"><span class="dl-hint">Printable PDFs are ready when the plan is finished.</span></div>`;
+    return `<div class="dl">
+      <div class="dl-row"><span class="dl-label">Overview</span>
+        <button type="button" class="btn" data-pdf="overview" title="All stops on one page: map, dates and parking spots">Map of all stops (PDF)</button></div>
+      <div class="dl-row"><span class="dl-label">Flyers</span>
+        <button type="button" class="btn" data-pdf="flyers" title="One flyer per stop, English and Spanish">All (PDF)</button>
+        ${plan.final.map((g, i) => `<button type="button" class="btn num" data-pdf="flyers" data-n="${i + 1}" title="Flyer for stop ${i + 1}: ${esc(tractLabel(g))}">${i + 1}</button>`).join("")}
+      </div></div>`;
+  }
+
+  function wireDownloads(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-pdf]").forEach((b) => {
+      b.onclick = (e) => { e.stopPropagation(); downloadPdf(b.dataset.pdf, Number(b.dataset.n) || 0, b); };
+    });
+  }
+
+  // Only the latest Clinic Plan in the chat carries the download buttons.
+  function refreshDownloads() {
+    const els = [...document.querySelectorAll(".plan-dl")];
+    els.forEach((el, i) => {
+      el.innerHTML = i === els.length - 1 ? downloadsHtml(S.plan) : "";
+      wireDownloads(el);
+    });
+  }
+
   // ------------------------------------------------------------------ sending
   let statusTimer = null;
   function setStatus(text) { $("status-text").textContent = text; }
@@ -368,6 +470,9 @@
       tick();
       statusTimer = setInterval(tick, 1000);
     }
+    renderList();
+    refreshDownloads();
+    if (S.selected) renderDetail();
   }
 
   async function send(text) {
@@ -628,12 +733,14 @@
       ${parking}
       <div class="actions">
         ${inCounty ? `<button type="button" class="btn serve${served ? " on" : ""}" id="serve-btn">${served ? "✓ Serving this tract" : "Serve this tract"}</button>` : ""}
+        ${st && st.kind === "stop" && !S.running ? `<button type="button" class="btn" data-pdf="flyers" data-n="${st.n}" title="English and Spanish, ready to print">Flyer for stop ${st.n} (PDF)</button>` : ""}
         ${inCounty ? `<button type="button" class="btn" id="ask-btn">Ask the coordinator</button>` : ""}
         ${mapsLink ? `<a class="btn" href="${mapsLink}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}
       </div>`;
 
     const sb = $("serve-btn");
     if (sb) sb.onclick = () => toggleServe(g);
+    wireDownloads($("detail-body"));
     const ab = $("ask-btn");
     if (ab) ab.onclick = () => send(`Tell me about tract ${g}. Why would or wouldn't the van go there?`);
     $("detail-body").querySelectorAll("[data-park]").forEach((b) => {
@@ -724,7 +831,8 @@
     if (plan && plan.final.length) {
       const v = plan.verdict === "approved" ? ["approved", "Auditor approved"]
         : plan.verdict === "rejected" ? ["rejected", "Auditor sent it back"] : ["pending", "Waiting for the auditor"];
-      sum.innerHTML = `Plan: <b>${plan.final.length} stop${plan.final.length === 1 ? "" : "s"}</b><span class="verdict ${v[0]}">${v[1]}</span>`;
+      sum.innerHTML = `Plan: <b>${plan.final.length} stop${plan.final.length === 1 ? "" : "s"}</b><span class="verdict ${v[0]}">${v[1]}</span>${downloadsHtml(plan)}`;
+      wireDownloads(sum);
     } else {
       sum.textContent = "No plan yet. Ask the coordinator to plan the month, or pick any neighborhood below.";
     }
@@ -1053,6 +1161,10 @@
     const st = s.state || {};
     if (typeof st.plan === "string") absorbPlanText(st.plan);
     if (S.run && st.audit_verdict && st.audit_verdict !== "not audited") { S.run.verdict = st.audit_verdict; showPlan(S.run); }
+    if (S.run && typeof st.sites === "string") S.run.sites = st.sites;
+    if (S.run && typeof st.flyer === "string") S.run.flyer = st.flyer;
+    renderList();
+    refreshDownloads();
   }
 
   function resetChat() {
