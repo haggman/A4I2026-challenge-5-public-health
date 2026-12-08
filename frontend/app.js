@@ -1,6 +1,6 @@
 /* Health Van Planner: chat with the clinic_planner coordinator, see its tracts on a map.
  *
- * Talks to the deployed ADK agent over its REST API (agent/DEPLOY.md):
+ * Talks to the deployed ADK agent over its REST API (DEPLOY.md):
  *   POST /apps/{app}/users/{user}/sessions   create a session
  *   POST /run_sse                            send a message, stream events back
  *   GET  /apps/{app}/users/{user}/sessions/{id}   reload a conversation

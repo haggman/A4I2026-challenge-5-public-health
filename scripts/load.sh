@@ -29,7 +29,7 @@ DATASET="a4i_health"
 LOCATION="US"
 
 # Every table the notebook creates. Same list, same names, same order as the
-# publisher - if these drift apart, a student following the README asks for a
+# publisher - if these drift apart, a student following CHALLENGE.md asks for a
 # table that is not there.
 TABLES=(burden_tracts exposure_tracts care_sites care_sites_state
         shortage_areas shortage_facilities disease_weekly tract_access)
