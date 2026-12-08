@@ -1,7 +1,7 @@
 # Health Van Planner
 
 **Where should the mobile clinic park this month?** A multi-agent planner that helps a community
-health nurse in Fulton County, GA choose the neighborhoods (census tracts) a free health van
+health nurse in one of six US counties choose the neighborhoods (census tracts) a free health van
 should visit, check that choice for fairness, find a real place to park in each one, and write
 the outreach flyer.
 
@@ -12,6 +12,9 @@ original challenge brief is in [CHALLENGE.md](CHALLENGE.md).
 
 ## What the nurse gets
 
+- **Her county.** She picks it when she starts a conversation: Fulton GA (Atlanta), Cook IL
+  (Chicago), Harris TX (Houston), Travis TX (Austin), Santa Clara CA or the Bronx NY. Each has
+  different data gaps, and the agents say which ones apply.
 - **A chat with the coordinator.** Ask "Plan next month's four Saturday stops", "Tell me about
   tract 13121010214", or "Is flu or COVID rising around here?".
 - **A map that follows the conversation.** Plan stops are numbered; tracts the auditor sent back
@@ -44,7 +47,8 @@ The planner and auditor have deliberately conflicting instructions, and pass wor
 `session.state` (`plan`, `audit_verdict`, `audit_report`, `sites`, `flyer`, `clinic_plan`).
 Details: [agent/README.md](agent/README.md) and [agent/clinic_planner/agent.py](agent/clinic_planner/agent.py).
 
-**Data** lives in BigQuery (`a4i_health` dataset): CDC PLACES health estimates and CDC social
+**Data** lives in BigQuery, one dataset per county (`a4i_health` for Fulton, `a4i_health_cook_il`
+and so on; the list is [agent/clinic_planner/counties.py](agent/clinic_planner/counties.py)): CDC PLACES health estimates and CDC social
 vulnerability by census tract, federal care sites (HRSA health centers, hospitals), shortage
 areas, air quality and weekly emergency-room illness trends, plus distances from each tract to
 the nearest care. What every column means, and its caveats:
@@ -95,6 +99,18 @@ adk web                     # ADK's own chat UI on http://localhost:8000
 
 To load the data into a fresh project, run `notebooks/c5_01_load_explore.ipynb`, or
 `bash scripts/load.sh` in Cloud Shell ([scripts/README.md](scripts/README.md)).
+
+### Adding a county
+
+1. Run `notebooks/c5_01_load_explore.ipynb` with that county's `COUNTY_FIPS`, `COUNTY_NAME` and
+   `STATE_ABBR`, and `DATASET` set to a new dataset such as `a4i_health_kings_ny` (a dataset that
+   already exists is reused and its tables replaced, so never point it at another county's).
+2. Create the need score there:
+   `sed 's/\`a4i_health\./\`a4i_health_kings_ny./g' sql/van_need_v1.sql | bq query --use_legacy_sql=false`
+3. Add the county to `agent/clinic_planner/counties.py`, with its known data gaps in `notes`.
+4. `python3 scripts/export_counties.py` and `python3 frontend/fetch_tracts.py <fips>` write the
+   map and sidebar data the UI needs (`frontend/counties/`).
+5. Redeploy: `./deploy.sh` (agent first, then the UI).
 
 ## Deploy
 

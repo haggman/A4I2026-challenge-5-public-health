@@ -1,25 +1,29 @@
-"""Refresh tracts.json: one row per Fulton County tract with its van score and demographics.
+"""Refresh counties/<fips>.tracts.json: one row per tract in a county, with its van score and demographics.
 
 The page shows every tract in its sidebar and map, so it needs the whole table, not just the tracts
 the agent happens to mention. This asks the deployed coordinator to run one read-only query against
 the van_need_v1 view (the same view the planner scores from) and saves the answer next to the page.
 The data does not change during the event, so run it once, or again after the view changes:
 
-    python3 fetch_tracts.py                      # writes tracts.json
+    python3 fetch_tracts.py                      # Fulton: writes counties/13121.tracts.json
+    python3 fetch_tracts.py 17031 48201          # other counties (agent/clinic_planner/counties.py)
     AGENT_URL=https://... python3 fetch_tracts.py
 
 A server-to-server call carries no Origin header, which is why this works where a browser would not.
 """
 import json
 import os
+import runpy
+import sys
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENT_URL = os.environ.get("AGENT_URL", "https://clinic-planner-214780842367.us-east1.run.app").rstrip("/")
+COUNTIES = runpy.run_path(os.path.join(HERE, "..", "agent", "clinic_planner", "counties.py"))["COUNTIES"]
 SQL = ("SELECT v.*, b.pct_mobility_difficulty, b.pct_any_disability, b.pct_no_internet "
-       "FROM `a4i_health.van_need_v1` v JOIN `a4i_health.burden_tracts` b USING (geo_id) "
+       "FROM `{ds}.van_need_v1` v JOIN `{ds}.burden_tracts` b USING (geo_id) "
        "ORDER BY v.van_score DESC")
 
 
@@ -56,10 +60,12 @@ def where_is(rec):
     rec["city"] = first(census(PLACES, pt)) or first(census(CDPS, pt))
 
 
-def main():
-    sid = post("/apps/clinic_planner/users/snapshot/sessions", {})["id"]
-    msg = ("Using your project's dataset a4i_health, run this exact SQL once with execute_sql_readonly "
-           "and reply with only the word done: " + SQL)
+def main(fips):
+    ds = COUNTIES[fips]["dataset"]
+    # The session's county decides which dataset the coordinator may query.
+    sid = post("/apps/clinic_planner/users/snapshot/sessions", {"state": {"county_fips": fips}})["id"]
+    msg = (f"Using your project's dataset {ds}, run this exact SQL once with execute_sql_readonly "
+           "and reply with only the word done: " + SQL.format(ds=ds))
     events = post("/run", {"appName": "clinic_planner", "userId": "snapshot", "sessionId": sid,
                            "newMessage": {"role": "user", "parts": [{"text": msg}]}})
     result = None
@@ -86,15 +92,18 @@ def main():
         tracts.append(rec)
     # Name each tract (Census Tract 76.04) and say which ZIP and city it is in.
     names = {f["attributes"]["GEOID"]: f["attributes"]["NAME"]
-             for f in census(TRACTS, {"where": "STATE='13' AND COUNTY='121'", "outFields": "GEOID,NAME"})}
+             for f in census(TRACTS, {"where": f"STATE='{fips[:2]}' AND COUNTY='{fips[2:]}'",
+                                    "outFields": "GEOID,NAME"})}
     with ThreadPoolExecutor(12) as pool:
         list(pool.map(where_is, tracts))
     for rec in tracts:
         rec["name"] = names.get(rec["geo_id"], "")
-    with open(os.path.join(HERE, "tracts.json"), "w") as f:
-        json.dump({"source": "a4i_health.van_need_v1 + burden_tracts", "tracts": tracts}, f, separators=(",", ":"))
-    print(f"Wrote tracts.json: {len(tracts)} tracts")
+    out = os.path.join(HERE, "counties", f"{fips}.tracts.json")
+    with open(out, "w") as f:
+        json.dump({"source": f"{ds}.van_need_v1 + burden_tracts", "tracts": tracts}, f, separators=(",", ":"))
+    print(f"Wrote counties/{fips}.tracts.json: {len(tracts)} tracts")
 
 
 if __name__ == "__main__":
-    main()
+    for fips in sys.argv[1:] or ["13121"]:
+        main(fips)

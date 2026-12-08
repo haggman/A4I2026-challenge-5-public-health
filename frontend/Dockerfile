@@ -6,6 +6,7 @@ ENV AGENT_URL=https://clinic-planner-214780842367.us-east1.run.app
 ENV NGINX_ENVSUBST_FILTER=AGENT_URL
 COPY default.conf.template /etc/nginx/templates/default.conf.template
 COPY 40-write-config.sh /docker-entrypoint.d/40-write-config.sh
-COPY index.html app.js styles.css config.js mock_plan.json tracts.json /usr/share/nginx/html/
+COPY index.html app.js styles.css config.js mock_plan.json /usr/share/nginx/html/
+COPY counties/ /usr/share/nginx/html/counties/
 RUN chmod +x /docker-entrypoint.d/40-write-config.sh && rm -f /etc/nginx/conf.d/default.conf
 EXPOSE 8080
