@@ -55,7 +55,6 @@
   const SPEAKERS = new Set(["coordinator", "clinic_plan_assembler"]);
 
   const SUGGESTIONS = () => [
-    ["Plan next month's four Saturday stops.", "Planner + equity auditor + site scout, about 1–3 minutes"],
     [`Tell me about tract ${C.example_tract}.`, "One neighborhood's numbers"],
     ["Is flu or COVID rising around here?", "Regional emergency-room trends"],
     ["Which clinics that take uninsured patients are open the most hours?", "Ad-hoc data question"],
@@ -66,6 +65,8 @@
     userId: null,
     sessionId: null,
     running: false,
+    planning: false,
+    sitesText: "",
     tracts: {},          // geo_id -> merged numbers from any tool response
     parking: {},         // geo_id -> find_parking_sites response
     names: {},           // geo_id -> "Census Tract 76.04"
@@ -310,6 +311,7 @@
     if (S.run && typeof delta.flyer === "string") { S.run.flyer = delta.flyer; renderList(); }
     // Header illustrations from a Gemini image model, saved by the agent as ADK artifacts.
     if (S.run && delta.flyer_art && typeof delta.flyer_art === "object") { S.run.flyerArt = delta.flyer_art; renderList(); }
+    if (typeof delta.sites === "string" && delta.sites.trim()) { S.sitesText = delta.sites; renderReport(); }
     if (delta.audit_verdict && S.run && delta.audit_verdict !== "not audited") {
       S.run.verdict = delta.audit_verdict;
       showPlan(S.run);
@@ -345,6 +347,7 @@
     } else if (name === "find_parking_sites" && resp.found && resp.geo_id) {
       S.parking[resp.geo_id] = resp;
       if (S.selected === resp.geo_id) renderDetail();
+      renderReport();
     } else if (name === "record_audit" && resp.verdict) {
       const ok = resp.verdict === "approved";
       addStep(turn, author, ok ? `<span class="ok">approved the plan</span>` : `<span class="rej">sent the plan back</span>`);
@@ -496,11 +499,14 @@
 
   // ------------------------------------------------------------------ sending
   let statusTimer = null;
-  function setStatus(text) { $("status-text").textContent = text; }
+  function setStatus(text) {
+    if (S.planning) { S.planStatus = text; paintPlanBtn(); return; }
+    $("status-text").textContent = text;
+  }
 
   function setRunning(on) {
     S.running = on;
-    const pb = $("plan-btn"); if (pb) pb.disabled = on;
+    paintPlanBtn();
     $("send").disabled = on;
     $("status").hidden = !on;
     clearInterval(statusTimer);
@@ -539,6 +545,202 @@
     }
   }
 
+
+  // ------------------------------------------------------------------ plan run (in the background, not in the chat)
+  const PLAN_PROMPT = "Plan next month's four Saturday stops.";
+  let planT0 = 0, planTick = null;
+
+  function paintPlanBtn() {
+    const b = $("plan-btn"); if (!b) return;
+    const lab = $("plan-label");
+    b.classList.toggle("busy", S.planning);
+    b.disabled = S.running;
+    if (S.planning) {
+      const s = Math.floor((Date.now() - planT0) / 1000);
+      lab.textContent = `${S.planStatus || "Starting…"}  ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    } else {
+      lab.textContent = S.planFailed ? "Couldn't reach the planner. Try again" : (S.plan && S.plan.final.length ? "Plan again" : "Plan the month");
+    }
+  }
+
+  function detachedTurn() {
+    const wrap = document.createElement("div");
+    const details = document.createElement("details");
+    details.innerHTML = `<summary></summary><ol></ol>`;
+    return { wrap, details, steps: details.querySelector("ol"), count: 0 };
+  }
+
+  async function runPlan() {
+    if (S.running) return;
+    S.running = true; S.planning = true; S.planFailed = false; S.planStatus = "Starting…";
+    S.plan = null; S.run = null; S.sitesText = ""; S.parking = {};
+    renderReport(); renderList();
+    planT0 = Date.now(); clearInterval(planTick); planTick = setInterval(paintPlanBtn, 1000);
+    paintPlanBtn();
+    const turn = detachedTurn();
+    try {
+      if (!S.sessionId) await createSession();
+      await runStream(PLAN_PROMPT, (ev) => handleEvent(ev, turn, true));
+      setConn(true);
+    } catch (e) {
+      S.planFailed = true;
+      setConn(false, e.message);
+    } finally {
+      S.running = false; S.planning = false;
+      clearInterval(planTick);
+      $("send").disabled = false;
+      paintPlanBtn();
+      renderReport();
+      if (!S.planFailed && S.plan && S.plan.final.length) setView("report");
+      else renderReport();
+    }
+  }
+
+  // ------------------------------------------------------------------ report
+  const median = (key) => {
+    const v = S.all.map((t) => num(t[key])).filter((x) => x !== null).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  };
+
+  function sitesLine(g) {
+    const l = String(S.sitesText || "").split("\n").find((x) => x.trim().startsWith(g));
+    return l ? l.trim().slice(g.length).replace(/^\s*:\s*/, "") : "";
+  }
+
+  // The agent's own picks come back as one line per tract; the candidates (with addresses and bus stops) come from
+  // the parking tool. Match the names in the line to the candidates so the page never invents a place.
+  function pickSites(g) {
+    const line = sitesLine(g);
+    const cands = (S.parking[g] && S.parking[g].candidates) || [];
+    const bi = line.search(/Backup:/i);
+    const head = bi >= 0 ? line.slice(0, bi) : line;
+    const tail = bi >= 0 ? line.slice(bi) : "";
+    const find = (txt) => {
+      let best = null, at = 1e9;
+      cands.forEach((c) => {
+        const i = c.name ? txt.toLowerCase().indexOf(String(c.name).toLowerCase()) : -1;
+        if (i >= 0 && i < at) { best = c; at = i; }
+      });
+      return best;
+    };
+    let rec = find(head), back = find(tail);
+    if (!rec && !line && cands.length) rec = cands[0];
+    const out = { rec: null, back: null };
+    const bus = (line.match(/bus stop ([\d.]+) km/) || [])[1];
+    if (rec) out.rec = { name: rec.name, address: rec.address || "", bus: num(rec.km_to_nearest_transit_stop) !== null ? num(rec.km_to_nearest_transit_stop) : (bus ? Number(bus) : null) };
+    else if (line) {
+      const m = head.match(/^\s*(.*?),\s*(\d[^()]*?)\s*\(/);
+      out.rec = m ? { name: m[1], address: m[2], bus: bus ? Number(bus) : null } : { name: head.split("(")[0].trim(), address: "", bus: bus ? Number(bus) : null };
+    }
+    if (back) out.back = { name: back.name, address: back.address || "" };
+    else if (tail) {
+      const m = tail.replace(/^Backup:\s*/i, "").match(/^(.*?),\s*(\d[^.]*?)(?:\.\s|\.$|$)/);
+      out.back = m ? { name: m[1], address: m[2] } : { name: tail.replace(/^Backup:\s*/i, "").split(/\.\s*Why:/)[0].trim(), address: "" };
+    }
+    return out;
+  }
+
+  const FOCUS = [
+    ["pct_high_bp", "blood pressure", "extra cuff sizes"],
+    ["pct_diabetes", "diabetes", "glucometer test strips"],
+    ["pct_asthma", "asthma", "peak-flow meters"],
+    ["pct_copd", "COPD", "pulse oximeters"],
+  ];
+
+  function avgVisitors() {
+    const v = S.reports.map((r) => num(r.patients_seen)).filter((x) => x !== null && x > 0);
+    return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
+  }
+
+  function reportData() {
+    if (!S.plan || !S.plan.final.length) return null;
+    const visitors = avgVisitors();
+    const stops = S.plan.final.map((g, i) => {
+      const t = S.tracts[g] || {};
+      const { rec, back } = pickSites(g);
+      // Why this lane
+      const bits = [];
+      const nv = num(t.pct_no_vehicle);
+      if (nv !== null) bits.push(`${nv >= 45 ? "almost half of" : nv >= 30 ? "many" : "some"} households (${nv.toFixed(1)}%) have no car`.replace(/^almost half of households/, "Almost half of households"));
+      const sr = num(t.pct_age_65_plus);
+      if (sr !== null) bits.push(`${sr.toFixed(1)}% are seniors (65+)`);
+      const km = num(t.km_to_safety_net);
+      if (km !== null) bits.push(`the nearest sliding-scale clinic is ${km.toFixed(2)} km away`);
+      let why = "";
+      if (bits.length) {
+        const first = bits[0].charAt(0).toUpperCase() + bits[0].slice(1);
+        why = bits.length === 1 ? `${first}.` : `${[first, ...bits.slice(1, -1)].join(", ")}${bits.length > 2 ? "," : ""} and ${bits[bits.length - 1]}.`;
+      }
+      // Folding-table focus: conditions above the county median
+      const conds = FOCUS.map(([k, label, kit]) => ({ label, kit, v: num(t[k]), m: median(k) }))
+        .filter((c) => c.v !== null && c.m !== null && c.v > c.m).sort((a, b) => (b.v - b.m) - (a.v - a.m)).slice(0, 2);
+      let focus = "";
+      if (conds.length) {
+        focus = `High modeled ${conds.map((c) => `${c.label} (${c.v.toFixed(1)}%)`).join(" and ")}—pack ${conds.map((c) => c.kit).join(" and ")}${visitors ? ` (~${visitors} visitors)` : ""}.`;
+      }
+      const street = rec && rec.address ? rec.address.split(",")[0].replace(/^\d+\s*/, "") : "";
+      const confirm = `Site permission, Saturday gate hours, sidewalk access, and safe turn-in${street ? ` off ${street}` : ""}.`;
+      return { n: i + 1, g, tract: tractLabel(g), title: rec ? rec.name : tractLabel(g), rec, back, why, focus, confirm };
+    });
+    return { county: C.name, verdict: S.plan.verdict, stops };
+  }
+
+  const parkText = (s) => (s.rec ? `${s.rec.address || s.rec.name}${s.rec.bus !== null && s.rec.bus !== undefined ? ` (bus stop ${s.rec.bus} km away)` : ""}` : "");
+  const backText = (s) => (s.back ? `${s.back.name}${s.back.address ? `, ${s.back.address}` : ""}` : "");
+
+  function reportText(d) {
+    return d.stops.map((s) => [
+      `Saturday ${s.n} · ${s.title} (Tract ${s.g})`, "",
+      s.rec ? `Park at: ${parkText(s)}` : "",
+      s.back ? `Backup lot: ${backText(s)}` : "",
+      s.why ? `Why this lane: ${s.why}` : "",
+      s.focus ? `Folding-table focus: ${s.focus}` : "",
+      `Confirm before Saturday: ${s.confirm}`,
+    ].filter((x, i) => x !== "" || i === 1).join("\n")).join("\n\n");
+  }
+
+  function renderReport() {
+    const el = $("report-body"); if (!el) return;
+    const d = reportData();
+    const dot = $("report-dot"); if (dot) dot.hidden = !d || document.querySelector(".layout").dataset.view === "report";
+    if (!d) {
+      el.innerHTML = `<div class="rp-empty"><div class="rp-empty-ic">${S.planning ? '<span class="spinner"></span>' : "☰"}</div>
+        <b>${S.planning ? "Building the plan…" : "No report yet"}</b>
+        <p>${S.planning ? "The planner, the equity auditor and the site scout are working. The stops appear here as they are chosen." : "Press <b>Plan the month</b> at the bottom of the map. The Saturday plan, with a parking spot and a packing list for each stop, shows up here."}</p></div>`;
+      return;
+    }
+    const v = d.verdict === "approved" ? `<span class="rp-v ok">Equity audit approved</span>`
+      : d.verdict === "rejected" ? `<span class="rp-v bad">Auditor has not approved</span>` : `<span class="rp-v">Audit pending</span>`;
+    const row = (label, html) => (html ? `<div class="rp-row"><dt>${label}</dt><dd>${html}</dd></div>` : "");
+    const cards = d.stops.map((s) => `
+      <article class="rp-card" data-geo="${esc(s.g)}" tabindex="0">
+        <div class="rp-top"><span class="rp-n">${s.n}</span>
+          <div class="rp-id"><div class="rp-eyebrow">Saturday ${s.n}</div><h3>${esc(s.title)}</h3>
+            <div class="rp-tract">Tract ${esc(s.g)} · ${esc(s.tract)}</div></div></div>
+        <dl class="rp-rows">
+          ${row("Park at", s.rec ? `${esc(s.rec.address || s.rec.name)}${s.rec.bus !== null && s.rec.bus !== undefined ? `<small>Bus stop ${esc(String(s.rec.bus))} km away</small>` : ""}` : `<span class="rp-wait">${S.planning ? "Finding a spot…" : "No parking spot found"}</span>`)}
+          ${row("Backup lot", s.back ? esc(backText(s)) : "")}
+          ${row("Why this lane", esc(s.why))}
+          ${row("Folding-table focus", esc(s.focus))}
+          ${row("Confirm before Saturday", esc(s.confirm))}
+        </dl>
+      </article>`).join("");
+    el.innerHTML = `<div class="rp-head"><div><h2>Saturday plan</h2>
+        <div class="rp-sub">${esc(d.county)} · ${d.stops.length} stop${d.stops.length === 1 ? "" : "s"} ${v}</div></div>
+        <button type="button" class="btn ghost" id="rp-copy">Copy</button></div>${downloadsHtml(S.plan)}${cards}
+      <p class="rp-foot">Health rates are CDC modeled estimates. Parking comes from Google Places: confirm each site and get the owner's permission before booking.</p>`;
+    wireDownloads(el);
+    $("rp-copy").onclick = async (e) => {
+      const b = e.currentTarget;
+      try { await navigator.clipboard.writeText(reportText(d)); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 1500);
+    };
+    el.querySelectorAll(".rp-card").forEach((c) => {
+      const go = () => selectTract(c.dataset.geo);
+      c.onclick = go; c.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    });
+  }
+
   function setConn(ok, why) {
     const c = $("conn");
     c.classList.toggle("ok", !!ok);
@@ -559,6 +761,7 @@
 
   function showPlan(run) {
     S.plan = run;
+    renderReport();
     const rejected = [...new Set(run.proposals.flat())].filter((g) => !run.final.includes(g));
     renderList();
     M.drawPlan();
@@ -981,6 +1184,7 @@
     const lay = document.querySelector(".layout");
     if (toggle && lay.dataset.view === v) v = "none";
     lay.dataset.view = v;
+    { const dot = $("report-dot"); if (dot && v === "report") dot.hidden = true; }
     if (v !== "none" && document.body.classList.contains("rail-collapsed")) { document.body.classList.remove("rail-collapsed"); store.set("hvp.rail", "0"); }
     document.querySelectorAll("#rail [data-view]").forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
     if (v === "places" || v === "visits") setTab(v);
@@ -1034,8 +1238,7 @@
     if (plan && plan.final.length) {
       const v = plan.verdict === "approved" ? ["approved", "Auditor approved"]
         : plan.verdict === "rejected" ? ["rejected", "Auditor sent it back"] : ["pending", "Waiting for the auditor"];
-      sum.innerHTML = `Plan: <b>${plan.final.length} stop${plan.final.length === 1 ? "" : "s"}</b><span class="verdict ${v[0]}">${v[1]}</span>${downloadsHtml(plan)}`;
-      wireDownloads(sum);
+      sum.innerHTML = `Plan: <b>${plan.final.length} stop${plan.final.length === 1 ? "" : "s"}</b><span class="verdict ${v[0]}">${v[1]}</span>`;
     } else {
       sum.textContent = "No plan yet. Ask the coordinator to plan the month, or pick any neighborhood below.";
     }
@@ -1395,6 +1598,7 @@
     const st = s.state || {};
     if (Array.isArray(st.trace)) S.trace = st.trace;
     if (typeof st.plan === "string") { S.planText = st.plan; absorbPlanText(st.plan); }
+    if (typeof st.sites === "string") S.sitesText = st.sites;
     if (S.run && st.audit_verdict && st.audit_verdict !== "not audited") { S.run.verdict = st.audit_verdict; showPlan(S.run); }
     if (S.run && typeof st.sites === "string") S.run.sites = st.sites;
     if (S.run && typeof st.flyer === "string") S.run.flyer = st.flyer;
@@ -1444,14 +1648,11 @@
   }
 
   function renderCountyPicker() {
-    const box = $("county-picker");
-    if (!COUNTY_LIST.length) { box.hidden = true; return; }
-    box.hidden = false;
-    box.innerHTML = COUNTY_LIST.map((c) => `
-      <button type="button" role="radio" aria-checked="${c.fips === C.fips}" data-county="${esc(c.fips)}"
-        class="${c.fips === C.fips ? "on" : ""}">
-        <b>${esc(c.name)}</b><small>${esc(c.blurb || "")}</small>
-      </button>`).join("");
+    const sel = $("county-select");
+    if (!COUNTY_LIST.length) { $("county-wrap").hidden = true; return; }
+    $("county-wrap").hidden = false;
+    sel.innerHTML = COUNTY_LIST.map((c) => `<option value="${esc(c.fips)}"${c.fips === C.fips ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+    sel.value = C.fips;
   }
 
   async function chooseCounty(fips) {
@@ -1475,9 +1676,12 @@
       store.set("hvp.user", S.userId);
     }
 
-    $("county-picker").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-county]");
-      if (b) chooseCounty(b.dataset.county);
+    $("county-select").addEventListener("change", (e) => {
+      const fips = e.target.value;
+      if (S.running) { e.target.value = C.fips; return; }
+      // A conversation or plan belongs to one county: switching starts fresh.
+      if (S.sessionId || S.plan) { store.set("hvp.county", fips); store.del("hvp.session"); location.reload(); return; }
+      chooseCounty(fips);
     });
 
     const input = $("input");
@@ -1498,7 +1702,7 @@
     $("detail-close").onclick = () => { S.selected = null; renderDetail(); renderListSelection(null); M.drawOutlines(); M.drawPlan(); M.drawParking(null); };
     $("tl-search").addEventListener("input", (e) => { S.list.q = e.target.value; if (S.tab === "visits") renderVisits(); else renderList(); });
     $("rail").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { if (document.body.classList.contains("rail-collapsed")) { setRail(false); setView(b.dataset.view); } else setView(b.dataset.view, true); } });
-    $("plan-btn").onclick = () => send("Plan next month's four Saturday stops.");
+    $("plan-btn").onclick = () => runPlan();
     const setRail = (c) => {
       document.body.classList.toggle("rail-collapsed", c);
       store.set("hvp.rail", c ? "1" : "0");
@@ -1509,6 +1713,7 @@
     $("rail-open").onclick = () => setRail(false);
     document.body.classList.toggle("rail-collapsed", store.get("hvp.rail") === "1");
     setView("none");
+    renderReport(); paintPlanBtn();
     $("toggle-visits").onchange = () => M.drawVisits();
     $("tl-pin").onchange = (e) => { S.list.pin = e.target.checked; renderList(); };
     $("tl-sort").onchange = (e) => { S.list.sort = e.target.value; renderList(); };
