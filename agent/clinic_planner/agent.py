@@ -46,6 +46,7 @@ from .tools import (
     data_gaps,
     equity_audit,
     field_notes,
+    flyer_illustration,
     find_parking_sites,
     nearby_care,
     remember_plan_sites,
@@ -105,6 +106,7 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["previous_audit_report"] = ""
     callback_context.state["last_audit"] = None
     callback_context.state["sites"] = ""
+    callback_context.state["flyer_art"] = {}
     _set_project(callback_context)  # county fields, in case the pipeline is entered directly
     # Ground truth from the van's nurse (field_reporter writes it to BigQuery; empty if none yet).
     callback_context.state["field_notes"] = field_notes(callback_context.state.get("county_fips"))
@@ -429,6 +431,55 @@ Always true:
         )
 
 
+class ClinicFlyerArtist(BaseAgent):
+    """Not a model agent: asks a Gemini image model ("Nano Banana") for one header illustration per
+    stop and saves each as an ADK artifact (flyer_art_<geo_id>.jpg) for the front end's illustrated
+    flyer PDFs. The image has no text; the PDF prints every word. If image generation fails, the plan
+    is unaffected and the plain flyers still work.
+    """
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        st = ctx.session.state
+        if os.environ.get("FLYER_ART", "on").lower() in ("off", "0", "false") or not ctx.artifact_service:
+            return
+        ids = _stop_ids(st.get("plan", ""))
+        kinds = {}
+        for line in (st.get("sites") or "").splitlines():
+            m = re.match(r"\s*(\d{11})\s*:.*?\(([a-z_]+)\s*;", line)
+            if m:
+                kinds[m.group(1)] = m.group(2)
+        county = st.get("county_name", "Fulton County, GA")
+
+        async def one(g):
+            try:
+                data, mime, model = await asyncio.wait_for(
+                    asyncio.to_thread(flyer_illustration, kinds.get(g, ""), county), timeout=90)
+            except Exception as e:  # noqa: BLE001
+                return g, None, f"{type(e).__name__}: {str(e)[:120]}"
+            name = f"flyer_art_{g}.{'jpg' if mime == 'image/jpeg' else 'png'}"
+            version = await ctx.artifact_service.save_artifact(
+                app_name=ctx.app_name, user_id=ctx.user_id, session_id=ctx.session.id, filename=name,
+                artifact=types.Part(inline_data=types.Blob(mime_type=mime, data=data)))
+            return g, (name, version, model), None
+
+        results = await asyncio.gather(*(one(g) for g in ids))
+        art = {g: r[0] for g, r, _ in results if r}
+        errors = {g: e for g, _, e in results if e}
+        yield Event(
+            invocation_id=ctx.invocation_id, author=self.name, branch=ctx.branch,
+            actions=EventActions(
+                state_delta={"flyer_art": art, "flyer_art_errors": errors,
+                             "flyer_art_model": next((r[2] for _, r, _ in results if r), None)},
+                artifact_delta={r[0]: r[1] for _, r, _ in results if r}),
+        )
+
+
+clinic_flyer_artist = ClinicFlyerArtist(
+    name="clinic_flyer_artist",
+    description="Draws a text-free header illustration per stop with a Gemini image model, for illustrated flyer PDFs.",
+)
+
+
 clinic_plan_assembler = ClinicPlanAssembler(
     name="clinic_plan_assembler",
     description="Assembles the Clinic Plan from state. Plain code, no model.",
@@ -439,7 +490,7 @@ clinic_plan_pipeline = SequentialAgent(
     description=("Makes or revises the mobile clinic's Saturday plan for the session's county: a planner and an "
                  "independent equity auditor iterate, then a flyer is written and the Clinic Plan assembled. "
                  "Transfer here whenever the outreach lead wants a plan or a change to one."),
-    sub_agents=[plan_and_audit, site_scout, communicator, clinic_plan_assembler],
+    sub_agents=[plan_and_audit, site_scout, communicator, clinic_flyer_artist, clinic_plan_assembler],
     before_agent_callback=_start_plan,
 )
 

@@ -127,6 +127,17 @@ communicator).
   are removed in code. To start a demo clean:
   `bq query --use_legacy_sql=false 'DELETE FROM \`PROJECT.a4i_health.field_reports\` WHERE TRUE'`
 
+## Illustrated flyers (Gemini image models)
+
+After the communicator, `clinic_flyer_artist` asks a Gemini image model for one header
+illustration per stop (no text in it) and saves each as an ADK artifact
+(`flyer_art_<geo_id>.jpg`, about 120 KB). The UI's "Illustrated" PDF buttons fetch them from
+`GET /apps/clinic_planner/users/{user}/sessions/{session}/artifacts/{name}`. Settings (env vars on
+the agent service): `FLYER_ART=off` turns it off; `FLYER_IMAGE_MODELS` (default
+`gemini-3.1-flash-image,gemini-2.5-flash-image`) is tried in order. Adds about 10 seconds to a plan;
+if it fails, the plan and the plain flyers are unaffected. Artifacts live in memory, like sessions:
+a redeploy clears them.
+
 ## Testing the orchestration
 
 `agent/judge_tests.py` turns the judges' orchestration questions into 22 automated checks (delete

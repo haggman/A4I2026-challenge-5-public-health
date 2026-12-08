@@ -23,7 +23,8 @@ flowchart TD
             end
             L --> SS[site_scout<br/><i>where to park</i>]
             SS --> CO[communicator<br/><i>bilingual flyer</i>]
-            CO --> AS[clinic_plan_assembler<br/><i>plain code, no model</i>]
+            CO --> FA[clinic_flyer_artist<br/><i>code + Gemini image model</i>]
+            FA --> AS[clinic_plan_assembler<br/><i>plain code, no model</i>]
         end
         C -- transfer --> P
         C -- transfer --> FR[field_reporter<br/><i>interviews the nurse after a clinic day</i>]
@@ -53,6 +54,7 @@ one and the answer gets worse in a specific way.
 | `site_scout` | LlmAgent | Suggests a parking spot and a backup in each tract | The flyer has no real place to go |
 | `communicator` | LlmAgent | Plain-language flyer in English and Spanish | Nothing residents can read |
 | `field_reporter` | LlmAgent | After a clinic day, interviews the nurse (a conversation, not a form), saves the report to BigQuery; the next plan's site scout and planner read it | The van goes back to a spot the nurse said failed: nothing ever tells the system what the data can't see |
+| `clinic_flyer_artist` | BaseAgent, calls a Gemini image model | One text-free header illustration per stop ("Nano Banana": `gemini-3.1-flash-image`, falling back to `gemini-2.5-flash-image`), saved as ADK artifacts for the illustrated flyer PDFs. The PDF prints every word, so the model can't misspell an address | Code, not an agent: no judgment, and plans still finish if it fails |
 | `clinic_plan_assembler` | BaseAgent, no model | Assembles the final Clinic Plan from shared state | Formatting needs no judgment, so it is code, not a model |
 
 ## 2. Why it is split this way
