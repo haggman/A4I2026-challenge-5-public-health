@@ -14,7 +14,6 @@ from google.genai import types  # noqa: E402
 
 QUESTIONS = [
     "Plan next month's four Saturday stops for the van.",
-    "Is flu or COVID rising in tract 13121010214 right now?",
 ]
 
 
@@ -34,6 +33,8 @@ async def main():
                 print(f"[{ev.author}] wrote state: {sorted(ev.actions.state_delta)}")
     s = await runner.session_service.get_session(app_name="clinic_planner", user_id="lead", session_id=session.id)
     print("\n===== FINAL STATE KEYS:", sorted(s.state))
+    print("\n===== SITES\n" + str(s.state.get("sites", "")))
+    print("\n===== FLYER\n" + str(s.state.get("flyer", ""))[:2500])
     print("audit_rounds:", s.state.get("audit_rounds"), "| verdict:", s.state.get("audit_verdict"))
     for t in s.state.get("trace", []):
         extra = t.get("feedback_for_planner") or ""

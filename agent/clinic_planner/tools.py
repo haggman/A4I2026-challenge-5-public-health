@@ -313,3 +313,139 @@ def air_quality_summary() -> dict:
                   "a value, so it cannot tell neighborhoods apart. Useful for county-level bad-air "
                   "days, not for siting."),
     }
+
+
+# --------------------------------------------------------------------------- site scout tools
+# Google Maps Places API (New), called with the same OAuth identity as everything else (no API key).
+# Places content may be shown to users but not stored long-term; we only keep it in session state.
+
+import requests as _requests  # noqa: E402
+
+_ANCHOR_TYPES = ["library", "community_center", "school", "primary_school", "secondary_school", "church", "mosque", "synagogue", "hindu_temple"]
+_PRIORITY = {"library": 1, "community_center": 2, "school": 3, "primary_school": 3,
+             "secondary_school": 3, "church": 4, "place_of_worship": 4, "mosque": 4,
+             "synagogue": 4, "hindu_temple": 4}
+_KIND_PENALTY = {"library": 0.0, "community_center": 0.3, "school": 0.5, "primary_school": 0.5,
+                 "secondary_school": 0.5, "church": 1.0, "mosque": 1.0, "synagogue": 1.0,
+                 "hindu_temple": 1.0}
+_places_creds = None
+
+
+def _not_a_venue(name: str) -> bool:
+    """Little Free Library book boxes and places named after a street address are not venues."""
+    n = (name or "").strip().lower()
+    return (not n or n[0].isdigit() or "little library" in n or "little free library" in n
+            or n.startswith("lfl"))
+
+
+def _places(body: dict, field_mask: str) -> list[dict]:
+    global _places_creds
+    import google.auth
+    import google.auth.transport.requests
+    if _places_creds is None:
+        _places_creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    if not _places_creds.valid:
+        _places_creds.refresh(google.auth.transport.requests.Request())
+    r = _requests.post(
+        "https://places.googleapis.com/v1/places:searchNearby",
+        headers={"Authorization": f"Bearer {_places_creds.token}",
+                 "X-Goog-User-Project": _project(),
+                 "X-Goog-FieldMask": field_mask},
+        json=body, timeout=20)
+    r.raise_for_status()
+    return r.json().get("places", [])
+
+
+def find_parking_sites(geo_id: str, radius_m: int = 1500) -> dict:
+    """Find candidate places to park the van in or near one census tract: libraries, community
+    centers, schools and churches (places people already know and walk to, usually with a lot),
+    plus how far each is from the tract's center and from the nearest bus stop or transit station.
+
+    Args:
+        geo_id: 11-digit census tract ID from the approved plan.
+        radius_m: search radius around the tract center, in meters (max 5000).
+
+    Returns candidates ranked best-first, the transit stops found, and what to check on the ground.
+    """
+    # Tract centers come from CDC PLACES (2020 tracts). The public tract-boundary tables in BigQuery
+    # use the 2010 tract map, whose IDs differ, so we rank by distance from the 2020 center instead
+    # of testing "inside the tract".
+    tract = _rows(f"""
+        SELECT geo_id, latitude, longitude, total_pop, pct_no_vehicle
+        FROM `{_project()}.{DATASET}.burden_tracts` WHERE geo_id = @g""",
+        [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+    if not tract:
+        return {"found": False, "geo_id": geo_id, "note": "Not a Fulton County tract in our data."}
+    t = tract[0]
+    center = {"latitude": t["latitude"], "longitude": t["longitude"]}
+    circle = {"circle": {"center": center, "radius": float(min(max(radius_m, 300), 5000))}}
+
+    # Search each kind of place separately, so a cluster of nearby churches cannot crowd out a
+    # library a little farther away. Preferred kinds get a wider radius.
+    fields = ("places.id,places.displayName,places.formattedAddress,places.location,"
+              "places.primaryType,places.types,places.businessStatus")
+    base = float(min(max(radius_m, 300), 5000))
+    anchors, seen = [], set()
+    for types_, radius in ((["library", "community_center"], max(base, 2500.0)),
+                           (["school", "primary_school", "secondary_school"], base),
+                           (["church", "mosque", "synagogue", "hindu_temple"], min(base, 1000.0))):
+        for p in _places({"includedTypes": types_, "maxResultCount": 10, "rankPreference": "DISTANCE",
+                          "locationRestriction": {"circle": {"center": center, "radius": radius}}}, fields):
+            if p["id"] not in seen:
+                seen.add(p["id"])
+                anchors.append(p)
+    transit = _places({"includedTypes": ["bus_stop", "bus_station", "transit_station", "subway_station"],
+                       "maxResultCount": 20, "rankPreference": "DISTANCE", "locationRestriction": circle},
+                      "places.displayName,places.location,places.primaryType")
+    pts = [p for p in anchors if p.get("location")]
+
+    def ll(p):
+        return {"latitude": p["location"]["latitude"], "longitude": p["location"]["longitude"]}
+
+    cands = []
+    for p in pts:
+        if p.get("businessStatus") not in (None, "OPERATIONAL"):
+            continue
+        if _not_a_venue(p.get("displayName", {}).get("text")):
+            continue
+        kind = p.get("primaryType") or next((x for x in p.get("types", []) if x in _PRIORITY), "other")
+        loc = ll(p)
+        nearest = min((_km(loc, ll(s)) for s in transit if s.get("location")), default=None)
+        cands.append({
+            "name": p.get("displayName", {}).get("text"),
+            "address": p.get("formattedAddress"),
+            "kind": kind,
+            "latitude": round(loc["latitude"], 5), "longitude": round(loc["longitude"], 5),
+            "within_walk_of_center": _km(loc, center) <= 0.8,
+            "km_from_tract_center": round(_km(loc, center), 2),
+            "km_to_nearest_transit_stop": round(nearest, 2) if nearest is not None else None,
+        })
+    # Best first by one score: straight-line km from the tract center, plus a penalty by kind
+    # (library 0, community center 0.3, school 0.5, place of worship 1.0) and 0.5 if the nearest
+    # bus stop is over 0.8 km away. A library 2 km away does not beat a school next door.
+    def _score(c):
+        bus = c["km_to_nearest_transit_stop"]
+        return (c["km_from_tract_center"] + _KIND_PENALTY.get(c["kind"], 1.5)
+                + (0.5 if bus is None or bus > 0.8 else 0.0))
+    for c in cands:
+        c["site_score"] = round(_score(c), 2)
+    cands.sort(key=lambda c: c["site_score"])
+    by_address = {}
+    for c in cands:
+        key = (c["address"] or c["name"] or "").split(",")[0].strip().lower()
+        by_address.setdefault(key, c)
+    cands = list(by_address.values())
+    return {
+        "found": True,
+        "geo_id": geo_id,
+        "tract_center": center,
+        "pct_households_no_car": t["pct_no_vehicle"],
+        "candidates": cands[:8],
+        "transit_stops_found": len(transit),
+        "scale": ("Distances are straight-line from the tract's center point (CDC PLACES, 2020 tracts), "
+                  "not walking routes. 'within_walk_of_center' means within 0.8 km."),
+        "check_on_the_ground": ("Not visible in this data: whether the lot is next to a highway or "
+                                "busy arterial, sidewalk access, Saturday hours, and permission from "
+                                "the site. Confirm before booking."),
+        "source": "Places data from Google Maps. Shown to the user, not stored.",
+    }

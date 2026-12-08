@@ -8,10 +8,11 @@
                ├─ LoopAgent (max 3 rounds)
                │    ├─ planner      writes state["plan"]          reads state["audit_feedback"]
                │    └─ auditor      reads state["plan"]           writes audit_report / audit_feedback / audit_verdict
-               ├─ communicator      reads state["plan"]                           writes state["flyer"]
+               ├─ site_scout        reads state["plan"], finds parking spots (Google Places)  writes state["sites"]
+               ├─ communicator      reads state["plan"], state["sites"]           writes state["flyer"]
                └─ clinic_plan_assembler   plain code, no model: plan + trace + audit + flyer -> Clinic Plan
 
-Four model agents (coordinator, planner, auditor, communicator). Why not one:
+Five model agents (coordinator, planner, auditor, site_scout, communicator). Why not one:
   * The auditor sees race/ethnicity data the planner is forbidden to use, so it cannot share the
     planner's context. Planner and auditor both run with include_contents="none": each sees only
     its own instruction and the state keys it is given. The planner only ever receives the
@@ -37,6 +38,7 @@ import os
 from .tools import (
     air_quality_summary,
     equity_audit,
+    find_parking_sites,
     pick_stops,
     record_audit,
     regional_illness_trend,
@@ -45,6 +47,17 @@ from .tools import (
 )
 
 MODEL = "gemini-3.6-flash"
+
+# The lab project's Gemini quota (tokens per minute) is shared by the whole team. Retry with
+# backoff on 429/5xx, so a busy minute slows a run down instead of failing it.
+RETRY = types.GenerateContentConfig(
+    http_options=types.HttpOptions(
+        retry_options=types.HttpRetryOptions(
+            attempts=6, initial_delay=3.0, max_delay=40.0, exp_base=2.0,
+            http_status_codes=[429, 500, 502, 503, 504],
+        )
+    )
+)
 
 # --------------------------------------------------------------------------- managed MCP server
 # Google's managed remote BigQuery MCP server (enabled with the BigQuery API). Read-only tools
@@ -80,6 +93,7 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["audit_report"] = ""
     callback_context.state["previous_audit_report"] = ""
     callback_context.state["last_audit"] = None
+    callback_context.state["sites"] = ""
     callback_context.state["audit_verdict"] = "not audited"
     callback_context.state["audit_rounds"] = 0
     callback_context.state["trace"] = []
@@ -104,6 +118,7 @@ def _log_plan(callback_context: CallbackContext):
 planner = LlmAgent(
     name="planner",
     model=MODEL,
+    generate_content_config=RETRY,
     include_contents="none",
     description="Ranks Fulton County census tracts and picks the Saturday stops for the mobile clinic van.",
     instruction="""You plan where Fulton County's single mobile clinic van parks on Saturdays.
@@ -139,6 +154,7 @@ STOP_IDS: <comma-separated geo_ids>
 auditor = LlmAgent(
     name="auditor",
     model=MODEL,
+    generate_content_config=RETRY,
     include_contents="none",
     description="Audits the plan against demographics the planner was not allowed to use.",
     instruction="""You are the equity auditor for a county mobile clinic plan. You did not write the
@@ -187,9 +203,45 @@ plan_and_audit = LoopAgent(
     max_iterations=3,
 )
 
+site_scout = LlmAgent(
+    name="site_scout",
+    model=MODEL,
+    generate_content_config=RETRY,
+    include_contents="none",
+    description="Picks where in each approved neighborhood to park the van.",
+    instruction="""The neighborhoods (census tracts) for the mobile clinic are chosen. Your job is the
+next step: where in each one to park the van on a Saturday. Many residents have no car, so the
+spot must be somewhere people already know and can walk to.
+
+The approved plan:
+{plan}
+
+Auditor's verdict: {audit_verdict?}
+
+For EACH tract in the STOP_IDS line, call find_parking_sites. Then pick:
+- a recommended spot and one backup AT A DIFFERENT ADDRESS. Candidates come ranked best-first
+  by site_score, which already weighs the kind of place (library, then community center, then
+  school, then place of worship) against walking distance and the nearest bus stop. Take the
+  first suitable one. Skip places that are clearly not public-facing (corporate training centers, private
+  offices). If nothing within walking distance fits, call it again with radius_m=2500 and say so.
+- Never invent a place or an address: use only what the tool returned.
+
+Output exactly this, and nothing else:
+WHERE TO PARK
+<geo_id>: <name>, <address> (<kind>; <km_from_tract_center> km from the neighborhood center; bus stop <km_to_nearest_transit_stop> km). Backup: <name>, <address>. Why: <one plain sentence>
+(one line per tract)
+Check before booking: whether the lot sits on a highway or busy road, sidewalk access, Saturday
+access, and the site's permission. Distances are straight-line, not walking routes.
+Place data: Google Maps.
+""",
+    tools=[find_parking_sites],
+    output_key="sites",
+)
+
 communicator = LlmAgent(
     name="communicator",
     model=MODEL,
+    generate_content_config=RETRY,
     include_contents="none",
     description="Writes the plain-language flyer residents will read.",
     instruction="""You write flyers for neighbors, not for professionals. Warm, plain words, short
@@ -201,10 +253,14 @@ The final plan (for which neighborhoods and why):
 
 Auditor's verdict: {audit_verdict?}
 
-Write one short flyer that can be reused for every stop, first in English, then in Spanish:
+Where the van will park (use these names and addresses; never invent one):
+{sites?}
+
+Write one short flyer, first in English, then in Spanish:
 - free health check-ups: blood pressure and blood sugar, with a nurse
 - no insurance needed, no appointment needed, free
-- placeholders for [date], [time] and [location], because parking spots are not chosen yet
+- a "Where" list with each stop's place name and address from above, with [date] and [time]
+  placeholders because the calendar is not set yet
 - one friendly sentence on why the van is coming to their neighborhood (people here live far from a
   free clinic and many don't have a car), without numbers
 
@@ -256,6 +312,9 @@ class ClinicPlanAssembler(BaseAgent):
 {rounds} round(s); final verdict: **{verdict}**.{warning}
 {chr(10).join(steps)}
 
+### 2b. Where to park
+{st.get("sites", "(no sites)")}
+
 ### 3. Who this plan lands on (equity audit)
 {st.get("audit_report", "(no audit)")}
 
@@ -285,13 +344,14 @@ clinic_plan_pipeline = SequentialAgent(
     description=("Makes or revises the mobile clinic's Saturday plan for Fulton County: a planner and an "
                  "independent equity auditor iterate, then a flyer is written and the Clinic Plan assembled. "
                  "Transfer here whenever the outreach lead wants a plan or a change to one."),
-    sub_agents=[plan_and_audit, communicator, clinic_plan_assembler],
+    sub_agents=[plan_and_audit, site_scout, communicator, clinic_plan_assembler],
     before_agent_callback=_start_plan,
 )
 
 root_agent = LlmAgent(
     name="coordinator",
     model=MODEL,
+    generate_content_config=RETRY,
     description="Planning assistant for Fulton County's mobile clinic outreach lead.",
     instruction="""You help the outreach lead at the Fulton County, Georgia health department decide
 where the single mobile clinic van parks on Saturdays, and why. You plan PLACES (census tracts),
