@@ -1,4 +1,4 @@
-/* Health Van Planner: chat with the clinic_planner coordinator, see its tracts on a map.
+/* VanKare: chat with the clinic_planner coordinator, see its tracts on a map.
  *
  * Talks to the deployed ADK agent over its REST API (DEPLOY.md):
  *   POST /apps/{app}/users/{user}/sessions   create a session
@@ -70,9 +70,15 @@
     parking: {},         // geo_id -> find_parking_sites response
     names: {},           // geo_id -> "Census Tract 76.04"
     where: {},
+    reports: [],         // the nurse's past clinic days (BigQuery field_reports), newest first
+    visits: {},          // geo_id -> that tract's reports, newest first
+    reportsState: "idle",// idle | loading | ok | error
+    tab: "places",       // sidebar tab: places | visits
+    trace: [],           // the agents' own log of each planner/auditor round (session state "trace")
+    planText: "",        // the latest plan text, in case there is no trace
     all: [],             // every tract in the chosen county (counties/<fips>.tracts.json)
     rank: {},            // geo_id -> 1 = highest van score
-    list: { filter: "all", sort: "van_score", q: "" },           // geo_id -> { zip, city }: what place the tract is in (Census ZCTA + Places)
+    list: { filter: "all", sort: "van_score", q: "", pin: true },           // geo_id -> { zip, city }: what place the tract is in (Census ZCTA + Places)
     run: null,           // current plan run: { proposals: [[ids]], final: [ids], verdict }
     plan: null,          // last plan shown on the map (same shape as run)
     selected: null,
@@ -297,7 +303,8 @@
       }
     }
 
-    if (typeof delta.plan === "string") absorbPlanText(delta.plan, inv);
+    if (Array.isArray(delta.trace)) { S.trace = delta.trace; renderDetail(); }
+    if (typeof delta.plan === "string") { S.planText = delta.plan; absorbPlanText(delta.plan, inv); }
     // The parking spots and the flyer text, for the printable PDFs (pdf.js).
     if (S.run && typeof delta.sites === "string") { S.run.sites = delta.sites; renderList(); }
     if (S.run && typeof delta.flyer === "string") { S.run.flyer = delta.flyer; renderList(); }
@@ -458,6 +465,7 @@
 
   function setRunning(on) {
     S.running = on;
+    const pb = $("plan-btn"); if (pb) pb.disabled = on;
     $("send").disabled = on;
     $("status").hidden = !on;
     clearInterval(statusTimer);
@@ -476,6 +484,7 @@
   }
 
   async function send(text) {
+    setView("chat");
     text = text.trim();
     if (!text || S.running) return;
     addUser(text);
@@ -696,16 +705,16 @@
           <div class="what"><b>Need for the van</b> · ranked ${S.rank[g] || "–"} of ${total} neighborhoods<br>
             <small>Need ${fmt2(t.need_score)} · Barriers to care ${fmt2(t.barrier_score)} (each 0–1, higher means more need)</small></div>
         </div>`;
-      const groups = GROUPS.map(([title, items]) => {
+      const groups = GROUPS.map(([title, items], i) => {
         const cells = items.filter(([k]) => num(t[k]) !== null).map(([k, l, f]) => {
           let v = f(t[k]);
           if (k === "pct_uninsured" && num(t.approx_uninsured_people) !== null) v += ` <small>(~${fmtInt(t.approx_uninsured_people)} people)</small>`;
           return `<div class="metric"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`;
         }).join("");
-        return cells ? `<h4 class="grp">${esc(title)}</h4><div class="metrics">${cells}</div>` : "";
+        return cells ? `<details class="grpd"${i === 0 ? " open" : ""}><summary>${esc(title)}</summary><div class="metrics">${cells}</div></details>` : "";
       }).join("");
       metrics = `${score}${groups}
-        <p class="scale">Census tract scale. Health rates are CDC modeled estimates, not counts, and uninsured covers adults 18–64 only. Distances are straight-line to federally recognized sites, so the real nearest clinic may be closer. Scores rank this tract against the rest of the county.</p>`;
+        <details class="grpd"><summary>About these numbers</summary><p class="scale">Census tract scale. Health rates are CDC modeled estimates, not counts, and uninsured covers adults 18–64 only. Distances are straight-line to federally recognized sites, so the real nearest clinic may be closer. Scores rank this tract against the rest of the county.</p></details>`;
     } else {
       metrics = `<p class="empty-note">${inCounty ? "No data for this tract." : "This conversation covers " + esc(C.name) + ". Start a new conversation to pick another county."}</p>`;
     }
@@ -729,6 +738,7 @@
       <h3>${esc(tractLabel(g))}</h3>
       <div class="geo">${esc(tractNo(g))} · ID ${esc(g)}</div>
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
+      ${visitsFor(g)}
       ${metrics}
       ${parking}
       <div class="actions">
@@ -801,6 +811,152 @@
     renderList();
     if (S.selected) renderDetail();
     M.drawOutlines();
+    M.drawVisits();
+  }
+
+  // ------------------------------------------------------------------ past visits (field_reports)
+  // Where the van has already been, from the BigQuery table the field_reporter agent writes to: one
+  // row per clinic day, counts and places only. The browser cannot reach BigQuery, so this asks the
+  // coordinator (which has the BigQuery tool) to run one read-only query in a throwaway session
+  // and reads the rows out of the tool's reply, the same way the page already reads plan results.
+  const fmtDate = (d) => {
+    const x = new Date(`${String(d).slice(0, 10)}T12:00:00`);
+    return isNaN(x) ? String(d || "") : x.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  };
+  const fmtDay = (d) => {
+    const x = new Date(`${String(d).slice(0, 10)}T12:00:00`);
+    return isNaN(x) ? String(d || "") : x.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  };
+
+  function indexVisits() {
+    S.visits = {};
+    S.reports.forEach((r) => { if (r.geo_id) (S.visits[r.geo_id] = S.visits[r.geo_id] || []).push(r); });
+  }
+
+  async function loadReports() {
+    if (!S.userId) return;
+    const fips = C.fips;
+    S.reportsState = "loading";
+    renderVisits();
+    try {
+      const sres = await api(`/apps/${APP}/users/${encodeURIComponent(S.userId)}/sessions`, {
+        method: "POST", body: JSON.stringify({ state: { county_fips: fips } }),
+      });
+      const sess = await sres.json();
+      const msg = "Run this exact SQL once with execute_sql_readonly, against the field_reports table in this county's "
+        + "dataset, then reply with only the word done: SELECT * FROM field_reports ORDER BY visit_date DESC, created_at DESC LIMIT 200";
+      const r = await api("/run", {
+        method: "POST",
+        body: JSON.stringify({ appName: APP, userId: S.userId, sessionId: sess.id, newMessage: { role: "user", parts: [{ text: msg }] } }),
+      });
+      const events = await r.json();
+      let result = null;
+      for (const ev of events) {
+        for (const p of (ev.content && ev.content.parts) || []) {
+          const fr = p.functionResponse;
+          if (fr && fr.name === "execute_sql_readonly") {
+            const resp = fr.response || {};
+            result = resp.structuredContent || (resp.content && resp.content[0] && JSON.parse(resp.content[0].text)) || null;
+          }
+        }
+      }
+      if (fips !== C.fips) return;
+      const fields = result && result.schema ? result.schema.fields.map((f) => f.name) : [];
+      const rows = ((result && result.rows) || []).map((row) => {
+        const rec = {};
+        fields.forEach((name, i) => { rec[name] = row.f[i].v; });
+        rec.patients_seen = num(rec.patients_seen);
+        rec.created_at = num(rec.created_at);
+        rec.avoid_site = String(rec.avoid_site).toLowerCase() === "true";
+        return rec;
+      });
+      rows.sort((a, b) => String(b.visit_date).localeCompare(String(a.visit_date)) || (b.created_at || 0) - (a.created_at || 0));
+      S.reports = rows;
+      indexVisits();
+      S.reportsState = "ok";
+    } catch (e) {
+      if (fips !== C.fips) return;
+      S.reportsState = "error";
+    }
+    renderVisits();
+    renderList();
+    if (S.selected) renderDetail();
+    M.drawVisits();
+  }
+
+  const workedChip = (r) => {
+    const w = String(r.worked || "").toLowerCase();
+    if (!w) return "";
+    const cls = w.startsWith("y") ? "ok" : w.startsWith("n") ? "bad" : "mid";
+    const txt = w.startsWith("y") ? "Worked well" : w.startsWith("n") ? "Did not work" : `Worked: ${esc(r.worked)}`;
+    return `<span class="vchip ${cls}">${txt}</span>`;
+  };
+
+  function visitNotes(r) {
+    const rows = [["Access problems", r.access_problems], ["Where people came from", r.where_people_came_from],
+      ["Unmet needs", r.unmet_needs], ["Nurse suggested instead", r.suggested_alternative]]
+      .filter(([, v]) => v && String(v).trim());
+    return rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
+  }
+
+  function renderVisits() {
+    const el = $("tl-visits");
+    if (!el) return;
+    $("visit-count").textContent = S.reports.length ? `(${S.reports.length})` : "";
+    if (S.reportsState === "loading") { el.innerHTML = `<div class="tl-empty">Loading past visits…</div>`; return; }
+    if (S.reportsState === "error") {
+      el.innerHTML = `<div class="tl-empty">Couldn't load past visits. <button type="button" class="btn" id="visits-retry">Try again</button></div>`;
+      $("visits-retry").onclick = loadReports;
+      return;
+    }
+    const q = S.list.q.trim().toLowerCase();
+    const rows = S.reports.filter((r) => !q || [r.site_name, r.summary, r.access_problems, r.unmet_needs, r.geo_id, r.geo_id && tractLabel(r.geo_id)]
+      .join(" ").toLowerCase().includes(q));
+    if (!rows.length) {
+      el.innerHTML = `<div class="tl-empty">${S.reports.length ? "No past visits match."
+        : "No field reports yet. After a clinic day, tell the coordinator how it went and the visit will show up here."}</div>`;
+      return;
+    }
+    el.innerHTML = `<ul class="visit-list">${rows.map((r) => {
+      const g = r.geo_id;
+      const approx = /approx/i.test(r.geo_id_source || "");
+      return `<li><button type="button" class="visit" ${g ? `data-geo="${g}"` : "disabled"}>
+        <div class="v1"><b>${esc(fmtDate(r.visit_date))}</b><span>${workedChip(r)}${r.avoid_site ? '<span class="vchip bad">Avoid this site</span>' : ""}</span></div>
+        <div class="vsite">${esc(r.site_name || "Unnamed site")}</div>
+        <div class="vwhere">${g ? esc(tractLabel(g)) + (S.tracts[g] ? "" : "") : "Location unknown"}${approx ? " (approximate)" : ""}${r.patients_seen !== null ? ` · ${fmtInt(r.patients_seen)} patients seen` : ""}</div>
+        ${r.summary ? `<p class="vsum">${esc(r.summary)}</p>` : ""}${visitNotes(r)}
+      </button></li>`;
+    }).join("")}</ul>`;
+  }
+
+  // For one tract's panel: what happened the last times the van was here.
+  function visitsFor(g) {
+    const v = S.visits[g];
+    if (!v || !v.length) return "";
+    const items = v.slice(0, 3).map((r) => `<div class="pastvisit">
+        <div class="v1"><b>${esc(fmtDate(r.visit_date))}</b><span>${workedChip(r)}${r.avoid_site ? '<span class="vchip bad">Avoid this site</span>' : ""}</span></div>
+        <div class="vsite">${esc(r.site_name || "")}${r.patients_seen !== null ? ` · ${fmtInt(r.patients_seen)} patients seen` : ""}</div>
+        ${r.summary ? `<p class="vsum">${esc(r.summary)}</p>` : ""}${visitNotes(r)}</div>`).join("");
+    return `<h4 class="grp">Past visits here (${v.length})</h4>${items}${v.length > 3 ? `<p class="scale">${v.length - 3} older visit${v.length - 3 === 1 ? "" : "s"} are under Past visits.</p>` : ""}`;
+  }
+
+  // Clicking the open item again minimizes its panel; "none" leaves just the rail and the map.
+  function setView(v, toggle) {
+    const lay = document.querySelector(".layout");
+    if (toggle && lay.dataset.view === v) v = "none";
+    lay.dataset.view = v;
+    if (v !== "none" && document.body.classList.contains("rail-collapsed")) { document.body.classList.remove("rail-collapsed"); store.set("hvp.rail", "0"); }
+    document.querySelectorAll("#rail [data-view]").forEach((b) => { const on = b.dataset.view === v; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false"); });
+    if (v === "places" || v === "visits") setTab(v);
+    if (S.map || window.google) setTimeout(() => window.google && M.map && google.maps.event.trigger(M.map, "resize"), 60);
+  }
+
+  function setTab(tab) {
+    S.tab = tab;
+    $("tractlist").dataset.tab = tab;
+    document.querySelector(".tl-title h2").textContent = tab === "visits" ? "Past visits" : "All neighborhoods";
+    $("tl-search").placeholder = tab === "visits" ? "Search past visits…" : "Search by place, ZIP or tract…";
+    if (tab === "visits") renderVisits(); else renderList();
   }
 
   function listItems() {
@@ -819,6 +975,17 @@
       rows.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true }));
     } else {
       rows.sort((a, b) => (num(b[L.sort]) ?? -1) - (num(a[L.sort]) ?? -1));
+    }
+    // Tracts the nurse has picked go to the top: the plan's stops in stop order, then the ones the
+    // auditor sent back, then the ones she is serving. Within the rest, the chosen sort applies.
+    if (L.pin) {
+      const rank = (t) => {
+        const st = planStatus(t.geo_id, S.plan);
+        if (st && st.kind === "stop") return st.n;
+        if (st && st.kind === "rejected") return 100;
+        return S.served.has(t.geo_id) ? 200 : 1000;
+      };
+      rows = rows.map((t, i) => [t, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
     }
     return rows;
   }
@@ -857,6 +1024,7 @@
         <div class="r1">${pin}<span class="nm">${esc(tractLabel(g))}</span><span class="sc" title="Need for the van, 0 to 1">${fmt2(t.van_score)}</span></div>
         <div class="r2">${esc(tractNo(g))} · ${fmtInt(t.total_pop)} people · #${S.rank[g]} of ${S.all.length}</div>
         <div class="r3">${fmtPct(t.pct_uninsured)} uninsured · ${fmtPct(t.pct_no_vehicle)} no car · ${fmtKm(t.km_to_safety_net)} to clinic</div>
+        ${(S.visits[g] || []).length ? `<div class="r4${S.visits[g].some((r) => r.avoid_site) ? " warn" : ""}">Visited ${S.visits[g].length}× · last ${esc(fmtDay(S.visits[g][0].visit_date))}${S.visits[g].some((r) => r.avoid_site) ? " · ⚠ avoid a site here" : ""}</div>` : ""}
         <div class="bar"><i style="width:${pct}%;background:${needColor(t.van_score)}"></i></div>
       </button></li>`;
     }).join("");
@@ -872,6 +1040,13 @@
   const M = {
     map: null, ready: false, markers: [], parkMarkers: [], clinicMarkers: [], info: null,
     AdvancedMarker: null, clinics: [],
+
+    // Width on the left of the map hidden under the rail and the open panel (the map runs beneath them).
+    coveredLeft() {
+      if (window.innerWidth <= 860) return 0;
+      const cols = getComputedStyle(document.querySelector(".layout")).gridTemplateColumns.split(" ").map(parseFloat);
+      return (cols[0] || 0) + (cols[1] || 0);
+    },
 
     async init() {
       if (!CFG.mapsApiKey) {
@@ -908,6 +1083,7 @@
         this.ready = true;
         if (!S.plan && !S.selected) this.fitCounty();
         this.drawClinics();
+        this.drawVisits();
         if (S.plan) this.drawPlan();
         this.drawOutlines();
         if (S.selected) this.focusTract(S.selected, {});
@@ -933,17 +1109,39 @@
       this.drawn = new Set();
       this.drawClinics();
       this.drawOutlines();
+      this.drawVisits();
       this.fitCounty();
     },
 
     fitCounty() {
       const b = C.bounds;
       if (!b) { if (C.center) this.map.setCenter(C.center); return; }
-      this.map.fitBounds({ south: b.s, north: b.n, west: b.w, east: b.e }, 24);
+      this.map.fitBounds({ south: b.s, north: b.n, west: b.w, east: b.e }, { top: 24, bottom: 24, right: 24, left: this.coveredLeft() + 24 });
     },
 
     marker(pos, el, title, z) {
       return new this.AdvancedMarker({ map: this.map, position: pos, content: el, title, zIndex: z, gmpClickable: true });
+    },
+
+    // A small marker on every tract the van has already visited (red if a site there was marked to avoid).
+    visitMarkers: [],
+    drawVisits() {
+      if (!this.ready) return;
+      this.visitMarkers.forEach((m) => (m.map = null));
+      this.visitMarkers = [];
+      if (!$("toggle-visits").checked) return;
+      Object.keys(S.visits).forEach((g) => {
+        const c = centroidOf(g);
+        if (!c) return;
+        const v = S.visits[g];
+        const bad = v.some((r) => r.avoid_site);
+        const el = document.createElement("div");
+        el.className = `mk-visit${bad ? " bad" : ""}`;
+        el.textContent = bad ? "!" : v.length > 1 ? String(v.length) : "✓";
+        const m = this.marker(c, el, `${tractLabel(g)}: visited ${v.length}×, last ${fmtDay(v[0].visit_date)}`, 6);
+        m.addListener("click", () => selectTract(g));
+        this.visitMarkers.push(m);
+      });
     },
 
     drawClinics() {
@@ -994,7 +1192,7 @@
         this.markers.push(m);
         bounds.extend(c);
       });
-      if (!S.selected && !bounds.isEmpty()) this.map.fitBounds(bounds, { top: 50, bottom: 50, left: 40, right: 40 });
+      if (!S.selected && !bounds.isEmpty()) this.map.fitBounds(bounds, { top: 50, bottom: 50, left: this.coveredLeft() + 40, right: 40 });
     },
 
     // The whole county is drawn once as faint outlines; the plan's stops, the tracts the auditor sent
@@ -1085,7 +1283,7 @@
         (S.parking[g] && S.parking[g].candidates || []).slice(0, 5).forEach((c) => b.extend({ lat: c.latitude, lng: c.longitude }));
         if (!(opts && opts.keepZoom)) {
           const wide = window.innerWidth > 860;
-          this.map.fitBounds(b, { top: 40, bottom: 40, left: wide ? 410 : 30, right: 40 });
+          this.map.fitBounds(b, { top: 40, bottom: 40, left: wide ? this.coveredLeft() + 30 : 30, right: 40 });
         }
       } else {
         const c = centroidOf(g);
@@ -1159,7 +1357,8 @@
       handleEvent(ev, turn, false);
     }
     const st = s.state || {};
-    if (typeof st.plan === "string") absorbPlanText(st.plan);
+    if (Array.isArray(st.trace)) S.trace = st.trace;
+    if (typeof st.plan === "string") { S.planText = st.plan; absorbPlanText(st.plan); }
     if (S.run && st.audit_verdict && st.audit_verdict !== "not audited") { S.run.verdict = st.audit_verdict; showPlan(S.run); }
     if (S.run && typeof st.sites === "string") S.run.sites = st.sites;
     if (S.run && typeof st.flyer === "string") S.run.flyer = st.flyer;
@@ -1189,9 +1388,11 @@
     $("county-name").textContent = `${C.name} · mobile clinic outreach`;
     renderSuggestions();
     renderCountyPicker();
+    S.reports = []; S.visits = {}; S.reportsState = "idle";
     // The list first: it doesn't need the map, so a map error must not leave it empty.
     loadTracts();
     try { M.showCounty(); } catch (e) { console.warn("Map couldn't switch county:", e); }
+    loadReports();
   }
 
   function renderSuggestions() {
@@ -1259,7 +1460,21 @@
     });
     $("new-chat").onclick = resetChat;
     $("detail-close").onclick = () => { S.selected = null; renderDetail(); renderListSelection(null); M.drawOutlines(); M.drawPlan(); M.drawParking(null); };
-    $("tl-search").addEventListener("input", (e) => { S.list.q = e.target.value; renderList(); });
+    $("tl-search").addEventListener("input", (e) => { S.list.q = e.target.value; if (S.tab === "visits") renderVisits(); else renderList(); });
+    $("rail").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { if (document.body.classList.contains("rail-collapsed")) { setRail(false); setView(b.dataset.view); } else setView(b.dataset.view, true); } });
+    $("plan-btn").onclick = () => send("Plan next month's four Saturday stops.");
+    const setRail = (c) => {
+      document.body.classList.toggle("rail-collapsed", c);
+      store.set("hvp.rail", c ? "1" : "0");
+      if (c) setView("none");
+      setTimeout(() => window.google && M.map && google.maps.event.trigger(M.map, "resize"), 260);
+    };
+    $("rail-toggle").onclick = () => setRail(!document.body.classList.contains("rail-collapsed"));
+    $("rail-open").onclick = () => setRail(false);
+    document.body.classList.toggle("rail-collapsed", store.get("hvp.rail") === "1");
+    setView("none");
+    $("toggle-visits").onchange = () => M.drawVisits();
+    $("tl-pin").onchange = (e) => { S.list.pin = e.target.checked; renderList(); };
     $("tl-sort").onchange = (e) => { S.list.sort = e.target.value; renderList(); };
     $("tl-chips").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-f]");
