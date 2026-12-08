@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Van Planner</title>
+  <meta name="description" content="Chat with the mobile clinic coordinator and see the neighborhoods it recommends on a map.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="config.local.js" onerror="void 0"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="9" width="19" height="13" rx="2.5"/>
+        <path d="M21 13h4.2l3.8 4.6V22h-8z"/>
+        <circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/>
+        <path class="cross" d="M10.5 12.5h2v2.5H15v2h-2.5v2.5h-2V17H8v-2h2.5z"/>
+      </svg>
+      <div>
+        <h1>Health Van Planner</h1>
+        <p class="sub" id="county-name"></p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="serving" id="serving-summary" hidden></span>
+      <span class="conn" id="conn" title="Connection to the coordinator"><span class="dot"></span><span class="label">Connecting…</span></span>
+      <button class="btn ghost" id="new-chat" type="button">New conversation</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat" aria-label="Chat with the coordinator">
+      <div class="log" id="log" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <h2>Where should the van go?</h2>
+          <p>Ask the coordinator to plan the month, or ask about any neighborhood. Click a
+            tract ID in the chat, or anywhere on the map, to zoom to that census tract.</p>
+          <div class="suggestions" id="suggestions"></div>
+        </div>
+      </div>
+      <div class="status" id="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text">Working…</span>
+        <span class="elapsed" id="status-elapsed"></span>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Message the coordinator…" autocomplete="off"></textarea>
+        <button class="btn primary" id="send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="mapwrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="map-fallback" id="map-fallback" hidden></div>
+
+      <div class="stops" id="stops" hidden>
+        <div class="stops-head">
+          <span id="stops-title">Plan</span>
+          <span class="verdict" id="verdict"></span>
+        </div>
+        <div class="stops-row" id="stops-row"></div>
+      </div>
+
+      <aside class="detail" id="detail" hidden>
+        <button class="close" id="detail-close" type="button" aria-label="Close">×</button>
+        <div id="detail-body"></div>
+      </aside>
+
+      <div class="legend" id="legend">
+        <label><input type="checkbox" id="toggle-clinics" checked> Clinics</label>
+        <span><i class="sw stop"></i>Plan stop</span>
+        <span><i class="sw rejected"></i>Sent back</span>
+        <span><i class="sw net"></i>Takes uninsured</span>
+        <span><i class="sw hosp"></i>Hospital</span>
+        <span><i class="sw park"></i>Parking spot</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

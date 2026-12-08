@@ -1,0 +1,20 @@
+# nginx's image runs envsubst on this at start-up (AGENT_URL comes from the environment).
+server {
+  listen 8080;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  location / { try_files $uri $uri/ /index.html; }
+  location = /config.local.js { add_header Cache-Control "no-store"; }
+
+  # Forward agent calls server-to-server. No Origin header, so the agent's CORS check passes.
+  location /agent/ {
+    proxy_pass ${AGENT_URL}/;
+    proxy_ssl_server_name on;
+    proxy_http_version 1.1;
+    proxy_set_header Origin "";
+    proxy_set_header Connection "";
+    proxy_buffering off;              # server-sent events must not be buffered
+    proxy_read_timeout 600s;          # a full plan takes 1-3 minutes
+  }
+}
