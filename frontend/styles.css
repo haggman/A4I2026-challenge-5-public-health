@@ -130,13 +130,26 @@ a.btn { text-decoration: none; color: var(--ink); }
   .mapwrap { order: -1; }
   .chat { border-right: 0; border-top: 1px solid var(--line); min-height: 60vh; }
   .topbar .btn.ghost { padding: 6px 9px; }
-  .brand .sub { display: none; }
+  .brand .sub { font-size: 11.5px; }
 }
 
 /* ---------------------------------------------------------------- chat */
 .log { flex: 1 1 auto; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 .welcome h2 { font-size: 20px; margin: 8px 0 6px; letter-spacing: -.01em; }
 .welcome p { color: var(--ink-2); margin: 0 0 14px; }
+.welcome .step { margin: 14px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-3); }
+.county-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.county-picker button {
+  text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 12px;
+  padding: 9px 11px; cursor: pointer; color: var(--ink); font: inherit;
+}
+.county-picker button:hover { border-color: var(--brand); }
+.county-picker button.on { border-color: var(--brand); background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1px var(--brand); }
+.county-picker b { display: block; font-size: 13.5px; }
+.county-picker small { display: block; color: var(--ink-3); font-size: 11.5px; line-height: 1.35; margin-top: 2px; }
+@media (max-width: 420px) { .county-picker { grid-template-columns: 1fr; } }
 .suggestions { display: flex; flex-direction: column; gap: 8px; }
 .suggestions button {
   text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 12px;

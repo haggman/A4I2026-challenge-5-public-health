@@ -7,7 +7,12 @@
  *
  * Everything the map shows comes from the agent's own tool responses in that event stream
  * (pick_stops, score_tracts, tract_profile, find_parking_sites) plus the planner's STOP_IDS line.
- * The agent needs no changes. Tract outlines come from the Census Bureau's TIGERweb (2020 tracts).
+ * Tract outlines come from the Census Bureau's TIGERweb (2020 tracts).
+ *
+ * The nurse picks a county before her first message. The session is created with state
+ * {county_fips}, and the agent looks up that county's dataset (agent/clinic_planner/counties.py).
+ * counties/<fips>.json holds what the map needs up front: center, bounds, clinics, an example tract
+ * (written by scripts/export_counties.py).
  */
 (() => {
   "use strict";
@@ -15,8 +20,11 @@
   const CFG = Object.assign({}, window.HVP_CONFIG || {}, window.HVP_CONFIG_LOCAL || {});
   const AGENT = (CFG.agentUrl || "").replace(/\/+$/, "");
   const APP = CFG.appName || "clinic_planner";
-  const FIPS = (CFG.county && CFG.county.fips) || "13121";
-  const TRACT_RE = new RegExp(`\\b(${FIPS}\\d{6})\\b`, "g");
+  const DEFAULT_FIPS = (CFG.county && CFG.county.fips) || "13121";
+  // The county of this conversation: counties/<fips>.json. Set by setCounty() before anything renders.
+  let C = { fips: DEFAULT_FIPS, name: (CFG.county && CFG.county.name) || "Fulton County, GA",
+            center: CFG.county && CFG.county.center, clinics: [], example_tract: "13121010214" };
+  const tractRe = () => new RegExp(`\\b(${C.fips}\\d{6})\\b`, "g");
 
   const AGENT_NAMES = {
     coordinator: "Coordinator",
@@ -46,9 +54,9 @@
   // Agents whose text is the answer the nurse reads. Everyone else's goes in "behind the scenes".
   const SPEAKERS = new Set(["coordinator", "clinic_plan_assembler"]);
 
-  const SUGGESTIONS = [
+  const SUGGESTIONS = () => [
     ["Plan next month's four Saturday stops.", "Planner + equity auditor + site scout, about 1–3 minutes"],
-    ["Tell me about tract 13121010214.", "One neighborhood's numbers"],
+    [`Tell me about tract ${C.example_tract}.`, "One neighborhood's numbers"],
     ["Is flu or COVID rising around here?", "Regional emergency-room trends"],
     ["Which clinics that take uninsured patients are open the most hours?", "Ad-hoc data question"],
   ];
@@ -93,7 +101,7 @@
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
-      .replace(TRACT_RE, (g) => `<button type="button" class="tract-chip" data-geo="${g}">${g}</button>`);
+      .replace(tractRe(), (g) => `<button type="button" class="tract-chip" data-geo="${g}">${g}</button>`);
     const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
     for (const raw of lines) {
       const line = raw.trimEnd();
@@ -135,7 +143,7 @@
 
   async function createSession() {
     const res = await api(`/apps/${APP}/users/${encodeURIComponent(S.userId)}/sessions`, {
-      method: "POST", body: "{}",
+      method: "POST", body: JSON.stringify({ state: { county_fips: C.fips } }),
     });
     const s = await res.json();
     S.sessionId = s.id;
@@ -501,11 +509,11 @@
     if (!g) { panel.hidden = true; return; }
     panel.hidden = false;
     const t = S.tracts[g] || {};
-    const inCounty = g.startsWith(FIPS);
+    const inCounty = g.startsWith(C.fips);
     const st = planStatus(g, S.plan);
     const served = S.served.has(g);
     const badges = [];
-    if (!inCounty) badges.push(`<span class="badge out">Outside ${esc(CFG.county.name)}</span>`);
+    if (!inCounty) badges.push(`<span class="badge out">Outside ${esc(C.name)}</span>`);
     if (st && st.kind === "stop") badges.push(`<span class="badge stop">Stop ${st.n} in the plan</span>`);
     if (st && st.kind === "rejected") badges.push(`<span class="badge rejected">Dropped after the audit</span>`);
     if (served) badges.push(`<span class="badge serve">✓ You chose to serve this tract</span>`);
@@ -520,7 +528,7 @@
         <p class="scale">Census tract scale. Health rates are CDC modeled estimates, not counts. Distances are straight-line to federally recognized sites only.</p>`
       : `<p class="empty-note">${inCounty
           ? "The coordinator hasn't looked at this tract yet. Ask it for the numbers."
-          : "The coordinator only has data for " + esc(CFG.county.name) + "."}</p>`;
+          : "This conversation covers " + esc(C.name) + ". Start a new conversation to pick another county."}</p>`;
 
     const pk = S.parking[g];
     let parking = "";
@@ -581,7 +589,6 @@
     AdvancedMarker: null, clinics: [],
 
     async init() {
-      this.loadClinics();
       if (!CFG.mapsApiKey) {
         this.fallback(`<h3>Add a Google Maps API key</h3>
           <p>The chat works without it. To see the map, create <code>frontend/config.local.js</code> with:</p>
@@ -596,7 +603,7 @@
         this.AdvancedMarker = AdvancedMarkerElement;
         const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         const opts = {
-          center: CFG.county.center, zoom: CFG.county.zoom, mapId: CFG.mapId || "DEMO_MAP_ID",
+          center: C.center, zoom: CFG.county.zoom || 10, mapId: CFG.mapId || "DEMO_MAP_ID",
           streetViewControl: false, mapTypeControl: false, fullscreenControl: true, clickableIcons: false,
           gestureHandling: "greedy",
         };
@@ -611,6 +618,7 @@
           if (g) selectTract(g, { keepZoom: true });
         });
         this.ready = true;
+        if (!S.plan && !S.selected) this.fitCounty();
         this.drawClinics();
         if (S.plan) this.drawPlan();
         this.drawOutlines();
@@ -628,13 +636,18 @@
       $("legend").hidden = true;
     },
 
-    async loadClinics() {
-      // frontend/mock_plan.json carries the county's real care sites (queried from a4i_health).
-      try {
-        const r = await fetch("mock_plan.json");
-        if (r.ok) this.clinics = (await r.json()).clinics || [];
-      } catch { /* optional layer */ }
+    // A new county: its clinics, and the map moved to it.
+    showCounty() {
+      this.clinics = C.clinics || [];
+      if (!this.ready) return;
       this.drawClinics();
+      this.fitCounty();
+    },
+
+    fitCounty() {
+      const b = C.bounds;
+      if (!b) { if (C.center) this.map.setCenter(C.center); return; }
+      this.map.fitBounds({ south: b.s, north: b.n, west: b.w, east: b.e }, 24);
     },
 
     marker(pos, el, title, z) {
@@ -788,6 +801,7 @@
   async function restore(id) {
     const s = await loadSession(id);
     S.sessionId = s.id;
+    await setCounty((s.state && s.state.county_fips) || DEFAULT_FIPS);
     let turn = null;
     for (const ev of s.events || []) {
       if (ev.author === "user") {
@@ -809,8 +823,61 @@
     location.reload();
   }
 
+  // ------------------------------------------------------------------ county
+  let COUNTY_LIST = [];
+
+  async function setCounty(fips) {
+    if (C.fips === fips && C.loaded) return;
+    try {
+      const r = await fetch(`counties/${encodeURIComponent(fips)}.json`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      C = Object.assign(await r.json(), { loaded: true });
+    } catch (e) {
+      if (fips !== DEFAULT_FIPS) return setCounty(DEFAULT_FIPS);
+      C.loaded = true;
+    }
+    store.set("hvp.county", C.fips);
+    $("county-name").textContent = `${C.name} · mobile clinic outreach`;
+    renderSuggestions();
+    renderCountyPicker();
+    M.showCounty();
+  }
+
+  function renderSuggestions() {
+    const sug = $("suggestions");
+    sug.innerHTML = "";
+    for (const [q, hint] of SUGGESTIONS()) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = `${esc(q)}<small>${esc(hint)}</small>`;
+      b.onclick = () => send(q);
+      sug.appendChild(b);
+    }
+  }
+
+  function renderCountyPicker() {
+    const box = $("county-picker");
+    if (!COUNTY_LIST.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = COUNTY_LIST.map((c) => `
+      <button type="button" role="radio" aria-checked="${c.fips === C.fips}" data-county="${esc(c.fips)}"
+        class="${c.fips === C.fips ? "on" : ""}">
+        <b>${esc(c.name)}</b><small>${esc(c.blurb || "")}</small>
+      </button>`).join("");
+  }
+
+  async function chooseCounty(fips) {
+    if (S.running || fips === C.fips) return;
+    // The county is fixed when the session is created; this conversation is still empty, so
+    // start the session over for the new county on the first message.
+    S.sessionId = null;
+    store.del("hvp.session");
+    S.selected = null;
+    renderDetail();
+    await setCounty(fips);
+  }
+
   async function boot() {
-    $("county-name").textContent = `${CFG.county.name} · mobile clinic outreach`;
     try { S.served = new Set(JSON.parse(store.get("hvp.served") || "[]")); } catch { S.served = new Set(); }
     renderServing();
 
@@ -820,14 +887,10 @@
       store.set("hvp.user", S.userId);
     }
 
-    const sug = $("suggestions");
-    for (const [q, hint] of SUGGESTIONS) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.innerHTML = `${esc(q)}<small>${esc(hint)}</small>`;
-      b.onclick = () => send(q);
-      sug.appendChild(b);
-    }
+    $("county-picker").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-county]");
+      if (b) chooseCounty(b.dataset.county);
+    });
 
     const input = $("input");
     const grow = () => { input.style.height = "auto"; input.style.height = `${Math.min(input.scrollHeight, 160)}px`; };
@@ -851,24 +914,24 @@
       if (chip) selectTract(chip.dataset.geo);
     });
 
-    M.init();
-
-    const saved = store.get("hvp.session");
     try {
-      if (saved) {
-        await restore(saved);
-      } else {
-        await createSession();
-      }
-      setConn(true);
-    } catch (e) {
-      if (saved && e.status === 404) {
-        store.del("hvp.session");
-        try { await createSession(); setConn(true); } catch (e2) { setConn(false, e2.message); }
-      } else {
-        setConn(false, e.message);
+      const r = await fetch("counties/index.json");
+      if (r.ok) COUNTY_LIST = await r.json();
+    } catch { /* single-county fallback */ }
+
+    // The session is created on the first message, with the county chosen by then.
+    const saved = store.get("hvp.session");
+    let restored = false;
+    if (saved) {
+      try { await restore(saved); restored = true; setConn(true); } catch (e) {
+        if (e.status === 404) { store.del("hvp.session"); S.sessionId = null; }
       }
     }
+    if (!restored) {
+      try { await api("/list-apps"); setConn(true); } catch (e) { setConn(false, e.message); }
+    }
+    if (!restored) await setCounty(store.get("hvp.county") || DEFAULT_FIPS);
+    M.init();
   }
 
   boot();

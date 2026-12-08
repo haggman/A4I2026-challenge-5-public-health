@@ -1,0 +1,4154 @@
+{
+ "fips": "17031",
+ "name": "Cook County, IL",
+ "dataset": "a4i_health_cook_il",
+ "center": {
+  "lat": 41.862,
+  "lng": -87.7402
+ },
+ "bounds": {
+  "s": 41.4734,
+  "n": 42.1513,
+  "w": -88.2562,
+  "e": -87.5294
+ },
+ "example_tract": "17031838800",
+ "clinics": [
+  {
+   "hours_per_week": 64.0,
+   "lat": 41.92742,
+   "lon": -87.88097,
+   "name": "10225 Grand Avenue, Franklin Park, IL 60131",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 42.0114,
+   "lon": -88.17899,
+   "name": "135 Irving Park Road",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 42.02604,
+   "lon": -87.89267,
+   "name": "1515 Lee St Des Plaines",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 42.14348,
+   "lon": -87.93609,
+   "name": "300 McHenry Rd",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 42.12236,
+   "lon": -88.05285,
+   "name": "345 W. Northwest Highway, Palatine, IL 60067",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.08084,
+   "lon": -88.00476,
+   "name": "ACCESS ARLINGTON HEIGHTS FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.83527,
+   "lon": -87.62231,
+   "name": "ACCESS AT EYE INSTITUTE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.76407,
+   "lon": -87.60245,
+   "name": "ACCESS AT GARY COMER YOUTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 54.0,
+   "lat": 41.79966,
+   "lon": -87.66446,
+   "name": "ACCESS Ashland Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 41.90202,
+   "lon": -87.7492,
+   "name": "ACCESS Austin Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87541,
+   "lon": -87.71246,
+   "name": "ACCESS BETHANY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93133,
+   "lon": -87.77684,
+   "name": "ACCESS BRICKYARD FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 55.0,
+   "lat": 41.65689,
+   "lon": -87.68498,
+   "name": "ACCESS Blue Island Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.8097,
+   "lon": -87.60923,
+   "name": "ACCESS Booker Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.74491,
+   "lon": -87.55549,
+   "name": "ACCESS Brandon Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 54.0,
+   "lat": 41.93133,
+   "lon": -87.77684,
+   "name": "ACCESS Brickyard Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.83135,
+   "lon": -87.67663,
+   "name": "ACCESS CABRINI HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.82052,
+   "lon": -87.61644,
+   "name": "ACCESS COMMUNITY HEALTH NETWORK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86183,
+   "lon": -87.69282,
+   "name": "ACCESS COMMUNITY HEALTH NETWORK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 55.5,
+   "lat": 41.83135,
+   "lon": -87.67663,
+   "name": "ACCESS Cabrini Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 54.5,
+   "lat": 41.84451,
+   "lon": -87.71758,
+   "name": "ACCESS Centro M\u00e9dico",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.5,
+   "lat": 41.77738,
+   "lon": -87.80786,
+   "name": "ACCESS Des Plaines Valley Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.79267,
+   "lon": -87.77863,
+   "name": "ACCESS Doctors Medical Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.0047,
+   "lon": -88.01681,
+   "name": "ACCESS ELK GROVE VILLAGE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 42.0196,
+   "lon": -87.69757,
+   "name": "ACCESS Evanston Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 41.50575,
+   "lon": -87.64712,
+   "name": "ACCESS Family Health Society",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 59.0,
+   "lat": 42.05202,
+   "lon": -87.90913,
+   "name": "ACCESS Genesis Center for Health and Empowerment",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.79623,
+   "lon": -87.63031,
+   "name": "ACCESS Grand Boulevard Health and Specialty Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.83781,
+   "lon": -87.74394,
+   "name": "ACCESS HAWTHORNE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 69.0,
+   "lat": 41.83728,
+   "lon": -87.74428,
+   "name": "ACCESS Hawthorne Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.5,
+   "lat": 41.91041,
+   "lon": -87.7071,
+   "name": "ACCESS Humboldt Park Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 69.0,
+   "lat": 41.80587,
+   "lon": -87.70534,
+   "name": "ACCESS Kedzie Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.76939,
+   "lon": -87.69242,
+   "name": "ACCESS LOCATED AT HOLY CROSS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.03555,
+   "lon": -87.96152,
+   "name": "ACCESS MOUNT PROSPECT FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 41.88104,
+   "lon": -87.72104,
+   "name": "ACCESS Madison Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.0,
+   "lat": 41.90569,
+   "lon": -87.83168,
+   "name": "ACCESS Melrose Park Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.09644,
+   "lon": -87.98172,
+   "name": "ACCESS NORTHWEST FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 42.09644,
+   "lon": -87.98172,
+   "name": "ACCESS Northwest Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 41.85912,
+   "lon": -87.71973,
+   "name": "ACCESS Paul and Mimi Francis Westside Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.5,
+   "lat": 41.85733,
+   "lon": -87.661,
+   "name": "ACCESS Pilsen Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 41.85058,
+   "lon": -87.68899,
+   "name": "ACCESS Plaza Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 42.0191,
+   "lon": -87.67034,
+   "name": "ACCESS Rogers Park Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 67.0,
+   "lat": 41.84385,
+   "lon": -87.70777,
+   "name": "ACCESS Servicios M\u00e9dicos La Villita",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 51.0,
+   "lat": 41.80735,
+   "lon": -87.74475,
+   "name": "ACCESS Southwest Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 41.76407,
+   "lon": -87.60245,
+   "name": "ACCESS at Gary Comer Youth Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 65.0,
+   "lat": 41.86183,
+   "lon": -87.69282,
+   "name": "ACCESS at Sinai",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72093,
+   "lon": -87.73267,
+   "name": "ADVOCATE CHRIST HOSPITAL & MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72058,
+   "lon": -87.73194,
+   "name": "ADVOCATE CHRIST MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93679,
+   "lon": -87.65091,
+   "name": "ADVOCATE ILLINOIS MASONIC MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.03848,
+   "lon": -87.84758,
+   "name": "ADVOCATE LUTHERAN GENERAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72673,
+   "lon": -87.56717,
+   "name": "ADVOCATE TRINITY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.99023,
+   "lon": -87.69233,
+   "name": "AHS Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.99613,
+   "lon": -87.68947,
+   "name": "AHS Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 42.05377,
+   "lon": -87.83396,
+   "name": "AHS Family Health Center Niles",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 42.0411,
+   "lon": -87.75954,
+   "name": "AHS Family Health Center Skokie",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.05413,
+   "lon": -88.13735,
+   "name": "ALEXIAN BROTHERS BEHAVIORAL HLTH HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.0047,
+   "lon": -88.01681,
+   "name": "ALEXIAN BROTHERS MEDICAL CENTER 1",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84873,
+   "lon": -87.68513,
+   "name": "ALIVIO MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.85416,
+   "lon": -87.651,
+   "name": "ALIVIO MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.84873,
+   "lon": -87.68513,
+   "name": "ALIVIO MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85033,
+   "lon": -87.7856,
+   "name": "ALIVIO MEDICAL CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85416,
+   "lon": -87.651,
+   "name": "ALIVIO MEDICAL CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96117,
+   "lon": -87.73735,
+   "name": "AMERICAN INDIAN HEALTH SERVICES OF CHICAGO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.92469,
+   "lon": -87.71721,
+   "name": "ANGEL HARVEY FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89622,
+   "lon": -87.6219,
+   "name": "ANN & ROBERT H LURIE CHILDRENS HOSPITAL OF CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89626,
+   "lon": -87.62196,
+   "name": "ANN & ROBERT H LURIE CHILDRENS HOSPITAL OF CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93684,
+   "lon": -87.64916,
+   "name": "ARIS HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79787,
+   "lon": -87.66501,
+   "name": "ASHLAND FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99071,
+   "lon": -87.70033,
+   "name": "ASIAN HUMAN SERVICES FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.03993,
+   "lon": -87.83933,
+   "name": "ASIAN HUMAN SERVICES FAMILY HEALTH CENTER NILES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.0411,
+   "lon": -87.75954,
+   "name": "ASIAN HUMAN SERVICES FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99017,
+   "lon": -87.69231,
+   "name": "ASIAN HUMAN SERVICES FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.74227,
+   "lon": -87.66336,
+   "name": "AUBURN GRESHAM FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.61801,
+   "lon": -87.55959,
+   "name": "AUNT MARTHA'S CALUMET CITY COMMUNITY HEALTH CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.60997,
+   "lon": -87.65534,
+   "name": "AUNT MARTHA'S HARVEY COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.56536,
+   "lon": -87.69675,
+   "name": "AUNT MARTHA'S HAZEL CREST COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.68555,
+   "lon": -87.61782,
+   "name": "AUNT MARTHA'S ROSELAND HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.68129,
+   "lon": -87.53795,
+   "name": "AUNT MARTHA'S SOUTHEAST SIDE COMMUNITY HEALTH CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.52112,
+   "lon": -87.65244,
+   "name": "AUNT MARTHA'S WOMEN'S HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.52112,
+   "lon": -87.65244,
+   "name": "AUNT MARTHA'S WOMEN'S HLTH CTR",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.50099,
+   "lon": -87.63737,
+   "name": "AUNT MARTHA'S YOUTH SERVICE CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90202,
+   "lon": -87.7492,
+   "name": "AUSTIN FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.77833,
+   "lon": -87.72976,
+   "name": "Alivio Medical Center Dental at 63rd St.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.77833,
+   "lon": -87.72976,
+   "name": "Alivio Medical Center Dental at 63rd St.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.85033,
+   "lon": -87.7856,
+   "name": "Alivio Medical Center at Berwyn",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.85033,
+   "lon": -87.7856,
+   "name": "Alivio's Walk In Wellness Center at Berwyn",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 41.52206,
+   "lon": -87.65203,
+   "name": "Aunt Martha's Chicago Heights Pediatric Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.9008,
+   "lon": -87.6991,
+   "name": "Aunt Martha's Community Health Center in Humboldt Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.90271,
+   "lon": -87.6936,
+   "name": "Aunt Martha's Humboldt Park Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.69231,
+   "lon": -87.62491,
+   "name": "Aunt Martha's Roseland Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.65638,
+   "lon": -87.67896,
+   "name": "BELOVED COMMUNITY FAMILY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.76996,
+   "lon": -87.64416,
+   "name": "BELOVED COMMUNITY FAMILY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77862,
+   "lon": -87.63299,
+   "name": "BELOVED COMMUNITY FAMILY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88194,
+   "lon": -87.73093,
+   "name": "BETHEL WHOLISTIC HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.00941,
+   "lon": -88.15085,
+   "name": "BHC STREAMWOOD HOSPITAL INC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.65688,
+   "lon": -87.68524,
+   "name": "BLUE ISLAND MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8094,
+   "lon": -87.6071,
+   "name": "BOOKER FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.74456,
+   "lon": -87.54672,
+   "name": "BRANDON FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95426,
+   "lon": -87.65551,
+   "name": "BROADWAY YOUTH CTR AT WELLINGTON AT UNITED CHURCH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.8,
+   "lat": 41.76996,
+   "lon": -87.64416,
+   "name": "Beloved Community Family Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.65659,
+   "lon": -87.67896,
+   "name": "Beloved Community Family Wellness Satellite Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.8529,
+   "lon": -87.66455,
+   "name": "Benito Juarez Community Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.95426,
+   "lon": -87.65551,
+   "name": "Broadway Youth Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.65653,
+   "lon": -87.58933,
+   "name": "CARVER MILITARY ACADEMY/TCA HLTH,INC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8547,
+   "lon": -87.69526,
+   "name": "CENTRO DE SALUD ESPERANZA",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84451,
+   "lon": -87.71758,
+   "name": "CENTRO MEDICO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.04292,
+   "lon": -87.87903,
+   "name": "CHICAGO BEHAVIORAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.6929,
+   "lon": -87.62678,
+   "name": "CHICAGO FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72927,
+   "lon": -87.55218,
+   "name": "CHICAGO FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.73773,
+   "lon": -87.57253,
+   "name": "CHICAGO FAMILY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.68569,
+   "lon": -87.60873,
+   "name": "CHICAGO FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.70351,
+   "lon": -87.53559,
+   "name": "CHICAGO FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72927,
+   "lon": -87.55218,
+   "name": "CHICAGO FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 41.72927,
+   "lon": -87.55218,
+   "name": "CHICAGO FAMILY HEALTH CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.94313,
+   "lon": -87.65319,
+   "name": "CHICAGO HEALTH OUTREACH INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95468,
+   "lon": -87.79951,
+   "name": "CHICAGO-READ MENTAL HEALTH CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.71699,
+   "lon": -87.64346,
+   "name": "CHRISTIAN COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.62664,
+   "lon": -87.55946,
+   "name": "CHRISTIAN COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.62214,
+   "lon": -87.59512,
+   "name": "CHRISTIAN COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.68978,
+   "lon": -87.66541,
+   "name": "CHRISTIAN COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.56814,
+   "lon": -87.56003,
+   "name": "CHRISTIAN COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.62214,
+   "lon": -87.59512,
+   "name": "CHRISTIAN COMMUNITY HEALTH CTR",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.62668,
+   "lon": -87.55947,
+   "name": "CHRISTIAN COMMUNITY HLTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90202,
+   "lon": -87.7492,
+   "name": "CIRCLE FAMILY CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87211,
+   "lon": -87.76392,
+   "name": "CIRCLE FAMILY CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88296,
+   "lon": -87.76544,
+   "name": "CIRCLE FAMILY CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.65485,
+   "lon": -87.59703,
+   "name": "CLINIC IN ALTGELD INC, THE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.94536,
+   "lon": -87.76777,
+   "name": "COMMUNITY FIRST MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87826,
+   "lon": -87.6267,
+   "name": "COMMUNITY HEALTH PARTNERSHIP OF ILL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.81458,
+   "lon": -87.87155,
+   "name": "COMMUNITY NURSE HEALTH ASSOCIATION",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80677,
+   "lon": -87.60612,
+   "name": "COTTAGE VIEW HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.14348,
+   "lon": -87.93609,
+   "name": "CREEKSIDE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.73773,
+   "lon": -87.57253,
+   "name": "Chicago Family Health Center - CVCA",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 39.0,
+   "lat": 41.6929,
+   "lon": -87.62678,
+   "name": "Chicago Family Health Center - Roseland",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.8,
+   "lat": 41.70351,
+   "lon": -87.53559,
+   "name": "Chicago Family Health Center East Side",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 39.0,
+   "lat": 41.77855,
+   "lon": -87.70414,
+   "name": "Chicago Family Health Center- Chicago Lawn",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.68569,
+   "lon": -87.60873,
+   "name": "Chicago Family Health Center- Pullman",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.50301,
+   "lon": -87.63861,
+   "name": "Chicago Heights Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 1.0,
+   "lat": 41.80362,
+   "lon": -87.62237,
+   "name": "Children's Reception Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.56814,
+   "lon": -87.56003,
+   "name": "Christian Community Health Center - Lansing Site",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 10.0,
+   "lat": 41.52112,
+   "lon": -87.65244,
+   "name": "Community Health Fairs",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80285,
+   "lon": -87.62662,
+   "name": "DANIEL HALE WILLIAMS HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.895,
+   "lon": -87.62317,
+   "name": "DENNY COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77738,
+   "lon": -87.80785,
+   "name": "DES PLAINES VALLEY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79267,
+   "lon": -87.77863,
+   "name": "DOCTORS MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86437,
+   "lon": -87.84013,
+   "name": "EDWARD HINES JR VA HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84451,
+   "lon": -87.71758,
+   "name": "EL CENTRO DESERVICES MEDICOS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90596,
+   "lon": -87.65975,
+   "name": "ELSTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.06581,
+   "lon": -87.68461,
+   "name": "ENDEAVOR HEALTH CLINICAL OPERATIONS",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.97462,
+   "lon": -87.68032,
+   "name": "ERIE AMUNDSEN SCHOOL BASED HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90249,
+   "lon": -87.68615,
+   "name": "ERIE CLEMENTE WILDCATS HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90337,
+   "lon": -87.68774,
+   "name": "ERIE DIVISION STREET HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.04062,
+   "lon": -87.70316,
+   "name": "ERIE EVANSTON HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89607,
+   "lon": -87.66954,
+   "name": "ERIE FAMILY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89324,
+   "lon": -87.71897,
+   "name": "ERIE FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.97631,
+   "lon": -87.69891,
+   "name": "ERIE FOSTER AVENUE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96806,
+   "lon": -87.70812,
+   "name": "ERIE HELPING HANDS FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86112,
+   "lon": -87.70342,
+   "name": "ERIE JOHNSON ELEMENTARY SCHOOL BASED HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95525,
+   "lon": -87.6686,
+   "name": "ERIE LAKE VIEW SCHOOL BASED HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88054,
+   "lon": -87.73315,
+   "name": "ERIE SANKOFA VILLAGE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.813,
+   "lon": -87.74711,
+   "name": "ESPERANZA AT CULTIVATE COLLECTIVE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80806,
+   "lon": -87.69472,
+   "name": "ESPERANZA BRIGHTON PARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8075,
+   "lon": -87.69476,
+   "name": "ESPERANZA BRIGHTON PARK CAMPUS EXPANSION",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77421,
+   "lon": -87.69771,
+   "name": "ESPERANZA HEALTH CENTER AT MARQUETTE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77891,
+   "lon": -87.72501,
+   "name": "ESPERANZA HEALTH CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78655,
+   "lon": -87.70191,
+   "name": "ESPERANZA HEALTH CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84375,
+   "lon": -87.70179,
+   "name": "ESPERANZA LITTLE VILLAGE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.0196,
+   "lon": -87.69757,
+   "name": "EVANSTON FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.01945,
+   "lon": -87.6701,
+   "name": "EVANSTON ROGERS PARK FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 41.97462,
+   "lon": -87.68032,
+   "name": "Erie Amundsen School Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 41.90249,
+   "lon": -87.68615,
+   "name": "Erie Clemente Wildcats Student Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.90337,
+   "lon": -87.68774,
+   "name": "Erie Division Street Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 42.04062,
+   "lon": -87.70316,
+   "name": "Erie Evanston/Skokie Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.96806,
+   "lon": -87.70812,
+   "name": "Erie Helping Hands Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.91049,
+   "lon": -87.69655,
+   "name": "Erie Humboldt Park Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 41.86112,
+   "lon": -87.70342,
+   "name": "Erie Johnson School-Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 41.95525,
+   "lon": -87.6686,
+   "name": "Erie Lake View School Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.88052,
+   "lon": -87.73299,
+   "name": "Erie Sankofa Village Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.89486,
+   "lon": -87.67006,
+   "name": "Erie West Town Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 41.89324,
+   "lon": -87.71897,
+   "name": "Erie Westside Health Center at Laura S. Ward Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.8,
+   "lat": 41.80806,
+   "lon": -87.69472,
+   "name": "Esperanza Brighton Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.8,
+   "lat": 41.8075,
+   "lon": -87.69476,
+   "name": "Esperanza Brighton Park Campus Expansion",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.8,
+   "lat": 41.8547,
+   "lon": -87.69526,
+   "name": "Esperanza California",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.8,
+   "lat": 41.8547,
+   "lon": -87.69526,
+   "name": "Esperanza California, Suite 101",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.8,
+   "lat": 41.84375,
+   "lon": -87.70179,
+   "name": "Esperanza Little Village",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.8,
+   "lat": 41.77421,
+   "lon": -87.69771,
+   "name": "Esperanza Marquette",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 55.2,
+   "lat": 41.77891,
+   "lon": -87.72501,
+   "name": "Esperanza at 63rd",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.8,
+   "lat": 41.813,
+   "lon": -87.74711,
+   "name": "Esperanza at Cultivate Collective",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 41.6085,
+   "lon": -87.658,
+   "name": "FAMILY CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.5363,
+   "lon": -87.55793,
+   "name": "FAMILY CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.6052,
+   "lon": -87.66153,
+   "name": "FAMILY CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.60988,
+   "lon": -87.65751,
+   "name": "FAMILY CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.63695,
+   "lon": -87.60208,
+   "name": "FAMILY CHRISTIAN HEALTH CENTER - DOLTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78088,
+   "lon": -87.5883,
+   "name": "FAMILY FRIEND HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.51372,
+   "lon": -87.64851,
+   "name": "FAMILY HEALTH SOCIETY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90786,
+   "lon": -87.68703,
+   "name": "FAMILY PRACTICE COMMUNITY WELLNESS CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.6052,
+   "lon": -87.66153,
+   "name": "FCHC MATERNAL-CHILD HEALTH WELLNESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 41.80652,
+   "lon": -87.66523,
+   "name": "FFHC-Ashland",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 27.0,
+   "lat": 41.80827,
+   "lon": -87.62714,
+   "name": "FFHC-Beethoven",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 51.0,
+   "lat": 41.78706,
+   "lon": -87.68378,
+   "name": "FFHC-Western",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 41.80847,
+   "lon": -87.66513,
+   "name": "FH - Back of the Yards",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78067,
+   "lon": -87.60656,
+   "name": "FRIEND FAMILY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.7826,
+   "lon": -87.60601,
+   "name": "FRIEND FAMILY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79023,
+   "lon": -87.72272,
+   "name": "FRIEND FAMILY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80827,
+   "lon": -87.62714,
+   "name": "FRIEND FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80846,
+   "lon": -87.68601,
+   "name": "FRIEND FAMILY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78707,
+   "lon": -87.6833,
+   "name": "FRIEND FAMILY HEALTH CENTER-WEST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 27.0,
+   "lat": 41.63695,
+   "lon": -87.60208,
+   "name": "Family Christian Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.5363,
+   "lon": -87.55793,
+   "name": "Family Christian Health Center Lynwood",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 41.60519,
+   "lon": -87.66081,
+   "name": "Family Christian Health Center MCHC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 55.0,
+   "lat": 41.78067,
+   "lon": -87.60656,
+   "name": "Friend Health - 6250",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89051,
+   "lon": -87.72016,
+   "name": "GARFIELD PARK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.05202,
+   "lon": -87.90913,
+   "name": "GENESIS CENTER,THE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.50573,
+   "lon": -87.66231,
+   "name": "GPS-Maurice Fitts Page Whole Health and Wellness Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79623,
+   "lon": -87.63031,
+   "name": "GRAND BLVD PLAZA FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.50573,
+   "lon": -87.66231,
+   "name": "GRAND PRAIRIE SERVICES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.02604,
+   "lon": -87.89267,
+   "name": "GREATER FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.92742,
+   "lon": -87.88097,
+   "name": "GREATER FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.12347,
+   "lon": -88.05256,
+   "name": "GREATER FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90679,
+   "lon": -87.63316,
+   "name": "HALCO SANATORIUM",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99806,
+   "lon": -87.6697,
+   "name": "HAMDARD - CHICAGO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86633,
+   "lon": -87.76746,
+   "name": "HARTGROVE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88346,
+   "lon": -87.65104,
+   "name": "HAYMARKET CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79382,
+   "lon": -87.6448,
+   "name": "HEARTLAND ALLIANCE HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96519,
+   "lon": -87.65204,
+   "name": "HEARTLAND HEALTH CENTER -  WILSON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99837,
+   "lon": -87.6633,
+   "name": "HEARTLAND HEALTH CENTER - DEVON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.01243,
+   "lon": -87.68643,
+   "name": "HEARTLAND HEALTH CENTER - ROGERS PARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.01243,
+   "lon": -87.68643,
+   "name": "HEARTLAND HEALTH CENTER - ROGERS PARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.9624,
+   "lon": -87.67357,
+   "name": "HEARTLAND HEALTH CENTER THRESHOLDS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96798,
+   "lon": -87.7222,
+   "name": "HEARTLAND HEALTH CENTER- ALBANY PARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.01057,
+   "lon": -87.66651,
+   "name": "HEARTLAND INTERNATIONAL HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.03218,
+   "lon": -87.74768,
+   "name": "HEARTLAND INTERNATIONAL HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.76939,
+   "lon": -87.69242,
+   "name": "HOLY CROSS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.056,
+   "lon": -87.88872,
+   "name": "HOLY FAMILY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79516,
+   "lon": -87.58805,
+   "name": "HOWARD BROWN HEALTH 55TH ST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90995,
+   "lon": -87.71575,
+   "name": "HOWARD BROWN HEALTH AT LA CASA NORTE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.98285,
+   "lon": -87.6596,
+   "name": "HOWARD BROWN HEALTH AT TPAN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93306,
+   "lon": -87.63935,
+   "name": "HOWARD BROWN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77951,
+   "lon": -87.64139,
+   "name": "HOWARD BROWN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78877,
+   "lon": -87.60448,
+   "name": "HOWARD BROWN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99993,
+   "lon": -87.67167,
+   "name": "HOWARD BROWN HEALTH CENTER -  ROGERS PARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95427,
+   "lon": -87.65489,
+   "name": "HOWARD BROWN HEALTH COUNSELING CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91049,
+   "lon": -87.69655,
+   "name": "HUMBOLDT PARK FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.9008,
+   "lon": -87.6991,
+   "name": "HUMBOLDT PARK HEALTH",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91,
+   "lon": -87.7115,
+   "name": "HUMBOLT PARK FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 57.0,
+   "lat": 41.99835,
+   "lon": -87.66971,
+   "name": "Hamdard Health Rogers Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.03342,
+   "lon": -87.73264,
+   "name": "Hamdard Health Skokie",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.88346,
+   "lon": -87.65104,
+   "name": "Haymarket Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 41.88346,
+   "lon": -87.65104,
+   "name": "Haymarket Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 41.88346,
+   "lon": -87.65104,
+   "name": "Haymarket Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 41.88335,
+   "lon": -87.65101,
+   "name": "Haymarket Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.88346,
+   "lon": -87.65104,
+   "name": "Haymarket Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.56551,
+   "lon": -87.69704,
+   "name": "Hazel Crest Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 37.0,
+   "lat": 41.56527,
+   "lon": -87.69693,
+   "name": "Hazel Crest Women's Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 41.8,
+   "lat": 41.79382,
+   "lon": -87.6448,
+   "name": "Heartland Alliance Health - Englewood",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 41.95501,
+   "lon": -87.65047,
+   "name": "Heartland Alliance Health - Uptown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.79491,
+   "lon": -87.58802,
+   "name": "Howard Brown Health 55th Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.79516,
+   "lon": -87.58805,
+   "name": "Howard Brown Health 55th Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.79516,
+   "lon": -87.58805,
+   "name": "Howard Brown Health 55th Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.77951,
+   "lon": -87.64139,
+   "name": "Howard Brown Health 63rd Street, Oral Health Services",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.99993,
+   "lon": -87.67167,
+   "name": "Howard Brown Health Center-Clark",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.94573,
+   "lon": -87.64916,
+   "name": "Howard Brown Health Halsted",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.5,
+   "lat": 41.90971,
+   "lon": -87.71561,
+   "name": "Howard Brown Health at La Casa Norte",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 41.9552,
+   "lon": -87.65417,
+   "name": "Howard Brown Sheridan",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.92933,
+   "lon": -87.64218,
+   "name": "ILLINOIS CHILDRENS HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86752,
+   "lon": -87.66788,
+   "name": "ILLINOIS STATE PEDIATRIC INSTITUTE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77933,
+   "lon": -87.69275,
+   "name": "IMAN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.7789,
+   "lon": -87.69292,
+   "name": "IMAN - Youth and Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.7789,
+   "lon": -87.69292,
+   "name": "IMAN YOUTH AND FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.77933,
+   "lon": -87.69275,
+   "name": "IMAN-Main Site",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.60722,
+   "lon": -87.65935,
+   "name": "INGALLS MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84675,
+   "lon": -87.62134,
+   "name": "INSIGHT HOSPITAL AND MEDICAL CENTER CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.93851,
+   "lon": -87.78688,
+   "name": "IWS Family Health Dunning",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.93851,
+   "lon": -87.78688,
+   "name": "IWS Family Health Dunning",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.5,
+   "lat": 41.92492,
+   "lon": -87.71721,
+   "name": "IWS Family Health Logan Square",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.5,
+   "lat": 41.92492,
+   "lon": -87.71721,
+   "name": "IWS Family Health Logan Square",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.75764,
+   "lon": -87.58518,
+   "name": "JACKSON PARK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87354,
+   "lon": -87.6743,
+   "name": "JOHN H STROGER JR HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86303,
+   "lon": -87.8362,
+   "name": "JOHN J MADDEN MENTAL HEALTH CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.85798,
+   "lon": -87.67512,
+   "name": "Jose Clemente Orozco Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80679,
+   "lon": -87.70522,
+   "name": "KEDZIE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90685,
+   "lon": -87.8905,
+   "name": "KINDRED HOSPITAL - CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86119,
+   "lon": -87.69344,
+   "name": "KLING PROFESSIONAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.81722,
+   "lon": -87.59996,
+   "name": "KOMED HOLMAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 41.81722,
+   "lon": -87.59996,
+   "name": "Komed Holman Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80959,
+   "lon": -87.60965,
+   "name": "LANGLEY FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77677,
+   "lon": -87.60506,
+   "name": "LARABIDA CHILDRENS HOSPITAL I",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88719,
+   "lon": -87.7074,
+   "name": "LAWNDALE CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85257,
+   "lon": -87.72205,
+   "name": "LAWNDALE CHRISTIAN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84903,
+   "lon": -87.70879,
+   "name": "LAWNDALE CHRISTIAN HEALTH CENTER - FARRAGUT",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8009,
+   "lon": -87.73037,
+   "name": "LAWNDALE CHRISTIAN HEALTH CENTER ARCHER AVENUE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.8529,
+   "lon": -87.7205,
+   "name": "LCHC Belle Whaley",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 37.5,
+   "lat": 41.85183,
+   "lon": -87.72168,
+   "name": "LCHC Eye Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 41.85329,
+   "lon": -87.71945,
+   "name": "LCHC Health & Fitness - 3750",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.86597,
+   "lon": -87.71163,
+   "name": "LCHC at 3401",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 30.0,
+   "lat": 41.85268,
+   "lon": -87.71909,
+   "name": "LCHC at 3745",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.85287,
+   "lon": -87.72035,
+   "name": "LCHC at 3814",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 41.85214,
+   "lon": -87.72273,
+   "name": "LCHC at 3910",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.95486,
+   "lon": -87.64593,
+   "name": "LCHC at American Islamic College-KLEO",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.2,
+   "lat": 41.8009,
+   "lon": -87.73037,
+   "name": "LCHC at Archer Avenue",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.88064,
+   "lon": -87.75041,
+   "name": "LCHC at Bobby E. Wright",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 41.88847,
+   "lon": -87.71402,
+   "name": "LCHC at Breakthrough Men's Shelter",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 41.88778,
+   "lon": -87.70998,
+   "name": "LCHC at Breakthrough Women's Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.96612,
+   "lon": -87.65866,
+   "name": "LCHC at Cornerstone Community Outreach",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.6942,
+   "lon": -87.62763,
+   "name": "LCHC at Cornerstone Recovering Community",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.6942,
+   "lon": -87.62763,
+   "name": "LCHC at Cornerstone Recovering Community",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.88448,
+   "lon": -87.70034,
+   "name": "LCHC at Covenant House",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.91016,
+   "lon": -87.63856,
+   "name": "LCHC at Deborah's Place",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.80563,
+   "lon": -87.58478,
+   "name": "LCHC at DuSable Best Western",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.2,
+   "lat": 41.84833,
+   "lon": -87.70837,
+   "name": "LCHC at Farragut Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.89859,
+   "lon": -87.62496,
+   "name": "LCHC at Fourth Presbyterian - Chicago Lights",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 41.87358,
+   "lon": -87.69424,
+   "name": "LCHC at Franciscan Harrison",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.88736,
+   "lon": -87.70725,
+   "name": "LCHC at Garfield Park FamilyPlex",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 42.0213,
+   "lon": -87.67107,
+   "name": "LCHC at Good News Partners",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.8746,
+   "lon": -87.74237,
+   "name": "LCHC at Habilitative Systems",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 2.0,
+   "lat": 41.88675,
+   "lon": -87.73112,
+   "name": "LCHC at Hand-n-Hand",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.2,
+   "lat": 41.86926,
+   "lon": -87.71328,
+   "name": "LCHC at Homan Square",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.82615,
+   "lon": -87.62131,
+   "name": "LCHC at Ignite",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 42.00215,
+   "lon": -87.66488,
+   "name": "LCHC at Kovler Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.92588,
+   "lon": -87.6442,
+   "name": "LCHC at Lincoln Park Fullerton",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.90997,
+   "lon": -87.63825,
+   "name": "LCHC at Lincoln Park Sedgwick",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.75647,
+   "lon": -87.6106,
+   "name": "LCHC at Lyte Collective",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.97643,
+   "lon": -87.70548,
+   "name": "LCHC at MWRD",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.77888,
+   "lon": -87.68254,
+   "name": "LCHC at Olive Branch Mission",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.86203,
+   "lon": -87.63995,
+   "name": "LCHC at Pacific Garden Mission",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.79713,
+   "lon": -87.72337,
+   "name": "LCHC at Phoenix House",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 41.88083,
+   "lon": -87.74992,
+   "name": "LCHC at Primo Center for Women and Children",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.74709,
+   "lon": -87.68315,
+   "name": "LCHC at Robert Johnson Inner Voice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.69641,
+   "lon": -87.62118,
+   "name": "LCHC at Roseland Christian Ministries",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.85124,
+   "lon": -87.64643,
+   "name": "LCHC at SPARC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.9228,
+   "lon": -87.66666,
+   "name": "LCHC at Salvation Army Clybourn",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.89708,
+   "lon": -87.70946,
+   "name": "LCHC at Salvation Army Freedom Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 6.0,
+   "lat": 41.87827,
+   "lon": -87.7014,
+   "name": "LCHC at Walls Memorial",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 15.0,
+   "lat": 41.85274,
+   "lon": -87.72088,
+   "name": "LCHC at the Gallery",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.04715,
+   "lon": -88.25794,
+   "name": "LEGACY  MEDICAL CARE INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99265,
+   "lon": -88.14594,
+   "name": "LEGACY MEDICAL CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.03555,
+   "lon": -87.96152,
+   "name": "LEGACY MEDICAL CARE INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.08086,
+   "lon": -88.00475,
+   "name": "LEGACY MEDICAL CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87211,
+   "lon": -87.76392,
+   "name": "LORETTO HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89704,
+   "lon": -87.70775,
+   "name": "LOUISE LANDAU HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91035,
+   "lon": -87.84131,
+   "name": "LOYOLA GOTTLIEB MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85862,
+   "lon": -87.83337,
+   "name": "LOYOLA UNIVERSITY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85862,
+   "lon": -87.83337,
+   "name": "LOYOLA UNIVERSITY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 41.85257,
+   "lon": -87.72205,
+   "name": "Lawndale Christian Health Center Main Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 42.09013,
+   "lon": -88.01942,
+   "name": "Legacy Medical Care - Arlington Heights",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 41.99297,
+   "lon": -88.14597,
+   "name": "Legacy Medical Care - Hanover Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 41.83517,
+   "lon": -87.73557,
+   "name": "Little Village Lawndale Community High School Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.83177,
+   "lon": -87.7919,
+   "name": "MACNEAL  HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88104,
+   "lon": -87.72104,
+   "name": "MADISON FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91083,
+   "lon": -87.65494,
+   "name": "MELROSE PARK FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.97531,
+   "lon": -87.67196,
+   "name": "METHODIST HOSPITAL OF CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.99699,
+   "lon": -87.71866,
+   "name": "MIDWEST REFUAH HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8222,
+   "lon": -87.70165,
+   "name": "MILE SQUARE DAVIS HEALTH & WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77017,
+   "lon": -87.63622,
+   "name": "MILE SQUARE ENGLEWOOD HEALTH AND WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8519,
+   "lon": -87.62876,
+   "name": "MILE SQUARE NATIONAL TEACHERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88289,
+   "lon": -87.67844,
+   "name": "MILE SQUARE NEIGHBORHOOD HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84347,
+   "lon": -87.62873,
+   "name": "MILES SQUARE BOYD DRAKE HEALTH AND WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86636,
+   "lon": -87.67175,
+   "name": "MILES SQUARE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96801,
+   "lon": -87.65032,
+   "name": "MONTROSE BEHAVIORAL HEALTH HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86089,
+   "lon": -87.69438,
+   "name": "MT SINAI HOSPITAL MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.83858,
+   "lon": -87.69716,
+   "name": "MUNICIPAL CONTAGIOUS DISEASE HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 51.0,
+   "lat": 41.90829,
+   "lon": -87.68706,
+   "name": "Michael Michelini Center for Health",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 51.0,
+   "lat": 41.99699,
+   "lon": -87.71866,
+   "name": "Midwest Refuah Health Center - Admin/Medical",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 38.0,
+   "lat": 41.99699,
+   "lon": -87.71866,
+   "name": "Midwest Refuah Health Center - Dental",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 41.99699,
+   "lon": -87.71866,
+   "name": "Midwest Refuah Health Center- Behavioral Health",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.84347,
+   "lon": -87.62873,
+   "name": "Mile Square  Dr. Cynthia Barnes Boyd/Drake Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.77017,
+   "lon": -87.63622,
+   "name": "Mile Square Englewood Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.82644,
+   "lon": -87.6079,
+   "name": "NEAR NORTH HEALTH - FAMILY HEALTH CENTER AT OAKWOO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86961,
+   "lon": -87.6565,
+   "name": "NEAR WEST FAMILY HEATLH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90831,
+   "lon": -87.73657,
+   "name": "NORTH AND KOSTNER HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90836,
+   "lon": -87.84176,
+   "name": "NORTH AVENUE FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.06801,
+   "lon": -87.99255,
+   "name": "NORTHWEST COMMUNITY HOSPITAL 1",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89458,
+   "lon": -87.6209,
+   "name": "NORTHWESTERN MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89458,
+   "lon": -87.6209,
+   "name": "NORTHWESTERN MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 52.5,
+   "lat": 41.82644,
+   "lon": -87.6079,
+   "name": "Near North Health Family Health Center at Oakwood Shores",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.90831,
+   "lon": -87.73634,
+   "name": "North/Kostner Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.52307,
+   "lon": -87.71079,
+   "name": "OLYMPIA FIELDS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.72149,
+   "lon": -87.69295,
+   "name": "OSF LITTLE COMPANY OF MARY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.66917,
+   "lon": -87.81347,
+   "name": "PALOS COMMUNITY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.81096,
+   "lon": -87.68487,
+   "name": "PCC AT HEALTHCARE ALTERNATIVE SYSTEMS, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88702,
+   "lon": -87.76153,
+   "name": "PCC AUSTIN DENTAL & SPECIALTY CARE CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88718,
+   "lon": -87.76239,
+   "name": "PCC AUSTIN FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 85.0,
+   "lat": 41.88702,
+   "lon": -87.76153,
+   "name": "PCC Austin Dental & Specialty Care Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 41.88718,
+   "lon": -87.76239,
+   "name": "PCC Austin Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.89061,
+   "lon": -87.71348,
+   "name": "PCC Boulevard Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89061,
+   "lon": -87.71348,
+   "name": "PCC CLINIC AT THE BOULEVARD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88811,
+   "lon": -87.77559,
+   "name": "PCC COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88821,
+   "lon": -87.77559,
+   "name": "PCC COMMUNITY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87211,
+   "lon": -87.76392,
+   "name": "PCC COMMUNITY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.9356,
+   "lon": -87.78434,
+   "name": "PCC COMMUNITY WELLNESS CENTER AT STEINMETZ",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8871,
+   "lon": -87.77005,
+   "name": "PCC COMMUNITY WELLNESS CENTER AT THRESHOLDS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.88574,
+   "lon": -87.73124,
+   "name": "PCC Collaborative Bridges Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.8916,
+   "lon": -87.7755,
+   "name": "PCC DR TONG HEALTH CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89182,
+   "lon": -87.77559,
+   "name": "PCC DR. BURDICK FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 41.88821,
+   "lon": -87.77559,
+   "name": "PCC Lake Street Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 67.0,
+   "lat": 41.89269,
+   "lon": -87.84767,
+   "name": "PCC Melrose Park Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88275,
+   "lon": -87.76638,
+   "name": "PCC PARKSIDE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 41.924,
+   "lon": -87.76087,
+   "name": "PCC Salud Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 41.86513,
+   "lon": -87.7792,
+   "name": "PCC South Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.9356,
+   "lon": -87.78434,
+   "name": "PCC Steinmetz Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 51.0,
+   "lat": 41.8871,
+   "lon": -87.77005,
+   "name": "PCC Thresholds Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89159,
+   "lon": -87.7763,
+   "name": "PCC WALK-IN WELLNESS CTR AT WEST SUBURBAN MED CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90073,
+   "lon": -87.6981,
+   "name": "PCC WEST TOWN FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.90324,
+   "lon": -87.68842,
+   "name": "PCC West Town Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.82385,
+   "lon": -87.61036,
+   "name": "PERSHING FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.82889,
+   "lon": -87.8148,
+   "name": "PILLARS COMMUNITY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.7773,
+   "lon": -87.81309,
+   "name": "PILLARS COMMUNITY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85733,
+   "lon": -87.661,
+   "name": "PILSEN FAMILY HEATLH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85058,
+   "lon": -87.68899,
+   "name": "PLAZA MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93498,
+   "lon": -87.63772,
+   "name": "PRESENCE SAINT JOSEPH HOSPITAL - CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91598,
+   "lon": -87.72249,
+   "name": "PRIMECARE AMES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93821,
+   "lon": -87.76792,
+   "name": "PRIMECARE BELMONT CRAGIN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90168,
+   "lon": -87.68426,
+   "name": "PRIMECARE COMMUNITY HEALTH INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.92479,
+   "lon": -87.72537,
+   "name": "PRIMECARE FULLERTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 60.5,
+   "lat": 41.92477,
+   "lon": -87.72537,
+   "name": "PRIMECARE FULLERTON",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90829,
+   "lon": -87.68706,
+   "name": "PRIMECARE MICHAEL MICHELINI CENTER FOR HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90953,
+   "lon": -87.73285,
+   "name": "PRIMECARE NORTHWEST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 58.5,
+   "lat": 41.90786,
+   "lon": -87.68703,
+   "name": "PRIMECARE WEST TOWN",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90786,
+   "lon": -87.68703,
+   "name": "PRIMECARE YOUNG FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80264,
+   "lon": -87.61365,
+   "name": "PROVIDENT HOSPITAL OF CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 3.0,
+   "lat": 41.77088,
+   "lon": -87.63275,
+   "name": "Parker Community Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.7773,
+   "lon": -87.81309,
+   "name": "Pillars Community Health BEDS Plus Summit",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 63.5,
+   "lat": 41.82139,
+   "lon": -87.86846,
+   "name": "Pillars Community Health La Grange Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 62.5,
+   "lat": 41.93854,
+   "lon": -87.76793,
+   "name": "PrimeCare Belmont Cragin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.91598,
+   "lon": -87.72249,
+   "name": "PrimeCare Hamlin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 57.5,
+   "lat": 41.91148,
+   "lon": -87.72614,
+   "name": "PrimeCare Northwest",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.5,
+   "lat": 41.90154,
+   "lon": -87.68435,
+   "name": "PrimeCare Wicker Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.5,
+   "lat": 41.90786,
+   "lon": -87.68703,
+   "name": "PrimeCare Young Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80429,
+   "lon": -87.60474,
+   "name": "REAVIS SCHOOL-BASED HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.98751,
+   "lon": -87.8131,
+   "name": "RESURRECTION MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86548,
+   "lon": -87.82822,
+   "name": "RIVEREDGE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.7861,
+   "lon": -87.91684,
+   "name": "RML HEALTH PROVIDERS LIMITED PARTNERSHIP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.70774,
+   "lon": -87.61264,
+   "name": "ROSELAND CHRISTIAN HEALTH MINISTRIES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.69231,
+   "lon": -87.62491,
+   "name": "ROSELAND COMMUNITY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87874,
+   "lon": -87.80323,
+   "name": "RUSH OAK PARK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87523,
+   "lon": -87.6619,
+   "name": "RUSH SPECIALTY HOSPITAL, LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87477,
+   "lon": -87.66936,
+   "name": "RUSH UNIVERSITY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87477,
+   "lon": -87.66936,
+   "name": "RUSH UNIVERSITY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85514,
+   "lon": -87.69784,
+   "name": "SAINT ANTHONY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.02454,
+   "lon": -87.68484,
+   "name": "SAINT FRANCIS HOSPITAL-EVANSTON",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90252,
+   "lon": -87.68336,
+   "name": "SAINT MARY OF NAZARETH HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.92379,
+   "lon": -87.76087,
+   "name": "SALUD FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84466,
+   "lon": -87.70543,
+   "name": "SAN RAFAEL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86258,
+   "lon": -87.6951,
+   "name": "SCHWAB REHABILITATION HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80735,
+   "lon": -87.74475,
+   "name": "SFHC SOUTHWEST FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89386,
+   "lon": -87.61834,
+   "name": "SHIRLEY RYAN ABILITYLAB",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91997,
+   "lon": -87.793,
+   "name": "SHRINERS HOSP FOR CHILDREN - CHICAGO",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.91997,
+   "lon": -87.793,
+   "name": "SHRINERS HOSPITAL FOR CHILDREN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86513,
+   "lon": -87.7792,
+   "name": "SOUTH FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.7493,
+   "lon": -87.56865,
+   "name": "SOUTH SHORE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.05217,
+   "lon": -88.14444,
+   "name": "ST ALEXIUS MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77855,
+   "lon": -87.633,
+   "name": "ST BERNARD HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.0114,
+   "lon": -88.17899,
+   "name": "STREAMWOOD COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95785,
+   "lon": -87.65271,
+   "name": "SUNNYSIDE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.97536,
+   "lon": -87.69864,
+   "name": "SWEDISH HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.60138,
+   "lon": -87.61906,
+   "name": "South Holland Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.60879,
+   "lon": -87.67133,
+   "name": "South Suburban Homeless Outreach Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 41.68101,
+   "lon": -87.53756,
+   "name": "Southeast Side Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.93917,
+   "lon": -87.65035,
+   "name": "TAPESTRY 360 HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.98596,
+   "lon": -87.66055,
+   "name": "TAPESTRY 360 HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.96831,
+   "lon": -87.69585,
+   "name": "TAPESTRY 360 HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 41.7415,
+   "lon": -87.60487,
+   "name": "TCA Chatham II",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.74137,
+   "lon": -87.60454,
+   "name": "TCA HEALTH CHATHAM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.65253,
+   "lon": -87.54744,
+   "name": "TCA HEALTH INC NFP",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 41.0,
+   "lat": 41.65253,
+   "lon": -87.54744,
+   "name": "TCA Health \u2013 Hegewisch",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 41.65963,
+   "lon": -87.59556,
+   "name": "TCA Health, Inc.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 41.74137,
+   "lon": -87.60454,
+   "name": "TCA Health- Chatham",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78875,
+   "lon": -87.60434,
+   "name": "THE UNIVERSITY OF CHICAGO MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.95464,
+   "lon": -87.65108,
+   "name": "THOREK MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.96799,
+   "lon": -87.72207,
+   "name": "Tapestry 360 Health - Albany Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 41.99837,
+   "lon": -87.6633,
+   "name": "Tapestry 360 Health - Devon",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.02074,
+   "lon": -87.67149,
+   "name": "Tapestry 360 Health - Gale",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.99359,
+   "lon": -87.75001,
+   "name": "Tapestry 360 Health - Hiawatha",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.97085,
+   "lon": -87.71038,
+   "name": "Tapestry 360 Health - Hibbard",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.00392,
+   "lon": -87.6685,
+   "name": "Tapestry 360 Health - Kilmer",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.5,
+   "lat": 41.93917,
+   "lon": -87.65035,
+   "name": "Tapestry 360 Health - Lakeview",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 41.96831,
+   "lon": -87.69585,
+   "name": "Tapestry 360 Health - Lincoln Square",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.96502,
+   "lon": -87.71518,
+   "name": "Tapestry 360 Health - Roosevelt High School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.98902,
+   "lon": -87.66668,
+   "name": "Tapestry 360 Health - Senn High School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.03218,
+   "lon": -87.74768,
+   "name": "Tapestry 360 Health - Skokie",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.00281,
+   "lon": -87.66893,
+   "name": "Tapestry 360 Health - Sullivan",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 42.01243,
+   "lon": -87.68643,
+   "name": "Tapestry 360 Health - Touhy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 42.01057,
+   "lon": -87.66651,
+   "name": "Tapestry 360 Health - Trilogy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.96519,
+   "lon": -87.65204,
+   "name": "Tapestry 360 Health - Wilson",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.9624,
+   "lon": -87.67357,
+   "name": "Tapestry 360 Health -Thresholds",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.79651,
+   "lon": -87.88625,
+   "name": "UCHICAGO MEDICINE ADVENTHEALTH LA GRANGE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80943,
+   "lon": -87.66173,
+   "name": "UI HEALTH MILE SQUARE HEALTH CENTER BACK OF THE YA",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.75038,
+   "lon": -87.64574,
+   "name": "UI HEALTH MILE SQUARE HEALTH CENTER PRIMARY AND IM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.80942,
+   "lon": -87.6618,
+   "name": "UI Health Mile Square Health Center Back of the Yards Dental",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.79244,
+   "lon": -87.72281,
+   "name": "UI Health Mile Square Health Center Dental - 55th and Pulaski",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 41.75038,
+   "lon": -87.64574,
+   "name": "UI Health Mile Square Health Center Primary and Immediate Care Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.84911,
+   "lon": -87.74184,
+   "name": "UIC-MILE SQUARE AT CICERO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.76508,
+   "lon": -87.57625,
+   "name": "UIC-MSHC AT SOUTH SHORE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.78875,
+   "lon": -87.60434,
+   "name": "UNIVERSITY OF CHICAGO HOSPITALS",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.80949,
+   "lon": -87.6617,
+   "name": "UNIVERSITY OF IL AT CHICAGO - MILE SQUARE HC AT BA",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.77951,
+   "lon": -87.64139,
+   "name": "UNIVERSITY OF ILLINOIS - MILE SQUARE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.77951,
+   "lon": -87.64139,
+   "name": "UNIVERSITY OF ILLINOIS - MILE SQUARE HEALTH CENTER ENGLEWOOD",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86954,
+   "lon": -87.67039,
+   "name": "UNIVERSITY OF ILLINOIS HOSPITAL AND CLINICS",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.86954,
+   "lon": -87.67039,
+   "name": "UNIVERSITY OF ILLINOIS MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 41.80949,
+   "lon": -87.6617,
+   "name": "UNIVERSITY OF ILLINOIS MEDICAL CENTER - MILE SQUARE HEALTH CENTER AT BACK OF THE YARDS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.8519,
+   "lon": -87.62876,
+   "name": "UNIVERSITY OF ILLINOIS MEDICAL CENTER - MILE SQUARE HEALTH CENTER, NATIONAL TEACHERS ACADEMY HEALTH AND WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.84911,
+   "lon": -87.74184,
+   "name": "UNIVERSITY OF ILLINOIS MEDICAL CENTER, MILE SQUARE HEALTH CENTER, CICERO",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.8222,
+   "lon": -87.70165,
+   "name": "UNIVERSITY OF ILLINOIS MEDICAL CENTER, MILE SQUARE HEALTH CENTER, Davis Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 41.76686,
+   "lon": -87.58542,
+   "name": "University of Illinois Medical Center - Mile Square Health Center at South Shore",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 72.0,
+   "lat": 41.86636,
+   "lon": -87.67175,
+   "name": "University of Illinois Mile Square Health Center - IMD",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89497,
+   "lon": -87.61895,
+   "name": "VA CHICAGO HEALTH CARE SYSTEM-LAKESIDE DIVISION",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.87078,
+   "lon": -87.67718,
+   "name": "VA CHICAGO HEALTH CARE SYSTEM-WEST SIDE DIVISION",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 42.02706,
+   "lon": -88.25965,
+   "name": "VNA HEALTH CENTER - SOUTHEAST ELGIN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 42.02706,
+   "lon": -88.25965,
+   "name": "VNA Health Center - Elgin Villa",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85033,
+   "lon": -87.7856,
+   "name": "WALK IN WELLNESS CENTER AT BERWYN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.88185,
+   "lon": -87.68685,
+   "name": "WARREN FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.82666,
+   "lon": -87.6081,
+   "name": "WELLS FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.89159,
+   "lon": -87.7763,
+   "name": "WEST SUBURBAN MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.85915,
+   "lon": -87.7157,
+   "name": "WESTSIDE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 41.90518,
+   "lon": -87.64217,
+   "name": "WINFIELD MOODY CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 41.90518,
+   "lon": -87.64217,
+   "name": "Winfield Moody Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 41.84443,
+   "lon": -87.61843,
+   "name": "Young Women's Leadership Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  }
+ ]
+}

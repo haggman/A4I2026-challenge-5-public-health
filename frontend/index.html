@@ -35,8 +35,11 @@
       <div class="log" id="log" aria-live="polite">
         <div class="welcome" id="welcome">
           <h2>Where should the van go?</h2>
-          <p>Ask the coordinator to plan the month, or ask about any neighborhood. Click a
-            tract ID in the chat, or anywhere on the map, to zoom to that census tract.</p>
+          <p class="step">1. Pick your county</p>
+          <div class="county-picker" id="county-picker" role="radiogroup" aria-label="County" hidden></div>
+          <p class="step">2. Ask the coordinator</p>
+          <p>Plan the month, or ask about any neighborhood. Click a tract ID in the chat, or
+            anywhere on the map, to zoom to that census tract.</p>
           <div class="suggestions" id="suggestions"></div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 # Front end: Health Van Planner
 
-A chat with the coordinator agent next to a Google Map. When the nurse picks a census tract
+The nurse picks her county (one of six) when she starts a conversation; the session is created
+with that county and the agent uses its dataset. A chat with the coordinator agent next to a Google Map. When the nurse picks a census tract
 (a stop card, a tract ID in the chat, or a click anywhere on the map), the map zooms to that
 tract's outline and a panel shows its numbers, its place in the plan, and parking candidates.
 
@@ -12,7 +13,8 @@ tract's outline and a panel shows its numbers, its place in the plan, and parkin
 | `serve.py` | Local server: serves the page and forwards `/agent/*` to the deployed agent |
 | `deploy.sh` | Deploys the UI to Cloud Run ([DEPLOY.md](../DEPLOY.md)) |
 | `Dockerfile`, `default.conf.template`, `40-write-config.sh`, `.gcloudignore` | nginx container for Cloud Run |
-| `mock_plan.json` | The agreed plan shape (below). The UI only reads its `clinics` list, for map markers |
+| `counties/` | One JSON file per county (map center, bounds, clinics, example tract) plus `index.json` for the county picker. Written by `scripts/export_counties.py` |
+| `mock_plan.json` | The agreed plan shape (below). The UI no longer reads it |
 
 ## Run it locally
 
@@ -48,7 +50,7 @@ stream (`/run_sse`):
 | Tract numbers | `pick_stops`, `score_tracts` and `tract_profile` responses |
 | Parking candidates | `find_parking_sites` responses (the site scout's search, ranked) |
 | Tract outlines and names | Census Bureau TIGERweb, 2020 tracts (same vintage as CDC PLACES) |
-| Clinic markers | `clinics` in `mock_plan.json` (real `care_sites` rows for Fulton) |
+| Clinic markers, map center, example tract | `counties/<fips>.json`, exported from each county's `care_sites` and `van_need_v1` by `scripts/export_counties.py` |
 
 "Serve this tract" is the nurse's own shortlist: it is saved in the browser and highlighted
 on the map, and it is not sent to the agent. The conversation is kept in the agent's session, so a
