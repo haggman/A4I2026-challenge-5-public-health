@@ -115,6 +115,40 @@ GET  /apps/clinic_planner/users/{user}/sessions/{session_id}
 A full plan takes about 1–3 minutes (two planner/auditor rounds, then the site scout and the
 communicator).
 
+## Agent data the deploy does not load
+
+- **`tract_shapes`** (2020 census tract boundaries, Census TIGERweb, public domain) in each county
+  dataset. The site scout uses them to keep parking spots inside the chosen tract. Load once per
+  county: `agent/.venv/bin/python agent/scripts/load_tract_shapes.py` (all counties in
+  `counties.py`, or pass a FIPS code).
+- **`a4i_health.field_reports`** and **`a4i_health.plan_sites`**: shared across counties (tract IDs
+  carry the county). `agent/deploy.sh` creates them and gives the agent write access to these two
+  tables only. Every plan reads the last 120 days of reports for its county; spots marked "avoid"
+  are removed in code. To start a demo clean:
+  `bq query --use_legacy_sql=false 'DELETE FROM \`PROJECT.a4i_health.field_reports\` WHERE TRUE'`
+
+## Testing the orchestration
+
+`agent/judge_tests.py` turns the judges' orchestration questions into 22 automated checks (delete
+each agent and show the answer gets worse, state handoffs, conflicting instructions, the round-1
+rejection, parking spots inside their tract, no reported spot suggested again). About 4 minutes:
+
+    cd agent && .venv/bin/python judge_tests.py      # report: agent/test_results/latest.md
+
+## One service, one deployer
+
+Every deploy replaces the running revision and **erases all open sessions** (they live in memory).
+Two people deploying different branches also overwrite each other's code. Agree who deploys, from
+`main`, with `agent/deploy.sh`, and announce it before running it.
+
+`agent/deploy.sh` enforces this: it refuses to deploy anything but a clean `main` that matches
+GitHub (override: `ALLOW_ANY_BRANCH=1`), and labels each revision with its commit. To see what is
+live and who deployed it:
+
+    gcloud run revisions list --service clinic-planner --region us-east1 \
+      --format='table(metadata.name,metadata.labels.commit,metadata.labels.branch,metadata.annotations."serving.knative.dev/creator")'
+
+
 ## After the hackathon
 
 Both services, the service account and the Maps key live in the Qwiklabs project, which is
