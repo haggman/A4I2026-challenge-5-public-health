@@ -9,9 +9,9 @@
                │    ├─ planner      writes state["plan"]          reads state["audit_feedback"]
                │    └─ auditor      reads state["plan"]           writes audit_report / audit_feedback / audit_verdict
                ├─ communicator      reads state["plan"]                           writes state["flyer"]
-               └─ presenter         reads plan, trace, audit_report, flyer -> the Clinic Plan
+               └─ clinic_plan_assembler   plain code, no model: plan + trace + audit + flyer -> Clinic Plan
 
-Why three agents and not one:
+Four model agents (coordinator, planner, auditor, communicator). Why not one:
   * The auditor sees race/ethnicity data the planner is forbidden to use, so it cannot share the
     planner's context. Planner and auditor both run with include_contents="none": each sees only
     its own instruction and the state keys it is given. The planner only ever receives the
@@ -20,7 +20,13 @@ Why three agents and not one:
     sixth-grade reading level, English and Spanish).
 """
 
-from google.adk.agents import LlmAgent, LoopAgent, SequentialAgent
+from typing import AsyncGenerator
+
+from google.adk.agents import BaseAgent, LlmAgent, LoopAgent, SequentialAgent
+from google.adk.agents.invocation_context import InvocationContext
+from google.adk.events import Event
+from google.adk.events.event_actions import EventActions
+from google.genai import types
 from google.adk.agents.callback_context import CallbackContext
 from google.adk.agents.readonly_context import ReadonlyContext
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
@@ -197,45 +203,75 @@ FLYER (Español)
     output_key="flyer",
 )
 
-presenter = LlmAgent(
-    name="presenter",
-    model=MODEL,
-    include_contents="none",
-    description="Assembles the final Clinic Plan for the outreach lead.",
-    instruction="""Assemble the Clinic Plan for the Fulton County outreach lead from the pieces below.
-Be concise and keep every number exactly as given. Use these five headings, in order:
+_LIMITS = """- Health rates are CDC PLACES modeled estimates, not counts. Tracts a point or two apart may be the same.
+- Uninsured figures cover adults aged 18-64 only (Medicare covers most people over 65).
+- Distances are straight-line km to federally recognized sites only. Free and county clinics are
+  not in any national list, so the real nearest option may be closer.
+- Transport means households without a car, not whether people can get a ride.
+- Fulton has no active federal shortage areas (all are proposed for withdrawal): no signal, not proof of no problem.
+- Respiratory illness trends cover a four-county region and cannot describe a neighborhood.
+- The plan chooses where the van goes, not which Saturday each stop gets."""
 
-1. Where the van goes: the stops, with numbers and the reason for each.
-2. How the plan was made: rounds taken ({audit_rounds?}), whether the auditor rejected an earlier
-   draft and why (see the trace), and the final verdict ({audit_verdict?}). If the final verdict is
-   not "approved", say plainly that the auditor did not approve this plan.
-3. Who the plan reaches: the audit report.
-4. What we could not tell you: health rates are modeled estimates, not counts; distances are
-   straight-line to federal sites only, so the real nearest option may be closer; transport means
-   car ownership, not whether people can get a ride; Fulton has no active federal shortage areas,
-   which is no signal, not proof of no problem.
-5. The flyer, exactly as written.
 
-Final plan:
-{plan?}
+class ClinicPlanAssembler(BaseAgent):
+    """Not a model: assembles the four-part Clinic Plan from shared state, the same way every time.
 
-Trace of rounds (planner and auditor, in order):
-{trace?}
+    Kept as code on purpose. Formatting needs no judgment, and an LLM here would be an agent a judge
+    could delete without the answer getting worse.
+    """
 
-Audit report:
-{audit_report?}
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        st = ctx.session.state
+        rounds = st.get("audit_rounds", 0)
+        verdict = st.get("audit_verdict", "not audited")
+        steps = []
+        for t in st.get("trace", []):
+            if t["agent"] == "planner":
+                steps.append(f"- Round {t['round']}: planner {t['action']} a plan.")
+            else:
+                why = f" Feedback to planner: {t['feedback_for_planner']}" if t.get("feedback_for_planner") else ""
+                steps.append(f"- Round {t['round']}: auditor **{t['action']}** it.{why}")
+        warning = "" if verdict == "approved" else (
+            f"\n**Warning: the auditor did not approve this plan after {rounds} round(s).**\n")
+        text = f"""## Clinic Plan: Fulton County mobile clinic
 
-Flyer:
-{flyer?}
-""",
+### 1. Where the van goes
+{st.get("plan", "(no plan)")}
+
+### 2. How the plan was made
+{rounds} round(s); final verdict: **{verdict}**.{warning}
+{chr(10).join(steps)}
+
+### 3. Who this plan lands on (equity audit)
+{st.get("audit_report", "(no audit)")}
+
+### 4. What we could not tell you
+{_LIMITS}
+
+### 5. The flyer for the neighborhood
+{st.get("flyer", "(no flyer)")}
+"""
+        ctx.session.state["clinic_plan"] = text  # also returned as an event below
+        yield Event(
+            invocation_id=ctx.invocation_id,
+            author=self.name,
+            branch=ctx.branch,
+            content=types.Content(role="model", parts=[types.Part(text=text)]),
+            actions=EventActions(state_delta={"clinic_plan": text}),
+        )
+
+
+clinic_plan_assembler = ClinicPlanAssembler(
+    name="clinic_plan_assembler",
+    description="Assembles the Clinic Plan from state. Plain code, no model.",
 )
 
 clinic_plan_pipeline = SequentialAgent(
     name="clinic_plan_pipeline",
     description=("Makes or revises the mobile clinic's Saturday plan for Fulton County: a planner and an "
-                 "independent equity auditor iterate, then a flyer is written and the plan presented. "
+                 "independent equity auditor iterate, then a flyer is written and the Clinic Plan assembled. "
                  "Transfer here whenever the outreach lead wants a plan or a change to one."),
-    sub_agents=[plan_and_audit, communicator, presenter],
+    sub_agents=[plan_and_audit, communicator, clinic_plan_assembler],
     before_agent_callback=_start_plan,
 )
 
@@ -248,7 +284,7 @@ where the single mobile clinic van parks on Saturdays, and why. You plan PLACES 
 never people: you do not screen, triage or advise anyone about their health.
 
 - To make or change a plan, transfer to clinic_plan_pipeline. It runs a planner, an independent
-  equity auditor, a flyer writer and a presenter, and answers her directly.
+  equity auditor and a flyer writer, then shows her the assembled Clinic Plan.
 - For one neighborhood (a census tract ID like 13121010214), use tract_profile.
 - For COVID, flu or RSV, use regional_illness_trend.
 - For air pollution, use air_quality_summary.
@@ -271,6 +307,8 @@ Rules that matter more than sounding helpful:
 - Air pollution barely varies across the county (12 km grid); do not use it to choose between
   neighborhoods.
 - Health rates are modeled estimates, not counts. Distances are straight-line to federal sites only.
+- Uninsured figures (pct_uninsured, approx_uninsured_people) count adults aged 18-64 only. Say
+  "uninsured adults aged 18-64", never "uninsured residents".
 - If the data cannot answer a question, say so and say what public data would answer it. Never
   suggest using individual patient records.
 - Be concise. She is busy.

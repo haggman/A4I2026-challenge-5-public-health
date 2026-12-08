@@ -28,7 +28,7 @@ async def main():
             for p in (ev.content.parts if ev.content else []) or []:
                 if p.function_call:
                     print(f"[{ev.author}] -> {p.function_call.name}({dict(p.function_call.args or {})})")
-                elif p.text and ev.is_final_response() and ev.author in ("coordinator", "presenter"):
+                elif p.text and ev.is_final_response() and ev.author in ("coordinator", "clinic_plan_assembler"):
                     print(f"[{ev.author}] {p.text[:1500]}")
             if ev.actions and ev.actions.state_delta:
                 print(f"[{ev.author}] wrote state: {sorted(ev.actions.state_delta)}")

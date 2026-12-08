@@ -21,7 +21,8 @@ _client = None
 TRACT_NOTE = (
     "Census tract level. Health figures are CDC PLACES modeled estimates, not counts. "
     "Distances are straight-line km to federally recognized sites only, so they are upper "
-    "bounds. Scores are ranks within Fulton County (0-1)."
+    "bounds. Scores are ranks within Fulton County (0-1). pct_uninsured and approx_uninsured_people "
+    "cover adults aged 18-64 only: call them uninsured adults aged 18-64, not uninsured residents."
 )
 
 
