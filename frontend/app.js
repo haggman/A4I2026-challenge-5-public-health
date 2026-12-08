@@ -69,6 +69,10 @@
     tracts: {},          // geo_id -> merged numbers from any tool response
     parking: {},         // geo_id -> find_parking_sites response
     names: {},           // geo_id -> "Census Tract 76.04"
+    where: {},
+    all: [],             // every tract in the chosen county (counties/<fips>.tracts.json)
+    rank: {},            // geo_id -> 1 = highest van score
+    list: { filter: "all", sort: "van_score", q: "" },           // geo_id -> { zip, city }: what place the tract is in (Census ZCTA + Places)
     run: null,           // current plan run: { proposals: [[ids]], final: [ids], verdict }
     plan: null,          // last plan shown on the map (same shape as run)
     selected: null,
@@ -91,7 +95,16 @@
   const fmtKm = (v) => (num(v) === null ? "–" : `${num(v).toFixed(1)} km`);
   const pick = (o, ...keys) => { for (const k of keys) if (o && o[k] !== undefined) return o[k]; return undefined; };
   const shortId = (g) => g.slice(5);
-  const tractLabel = (g) => S.names[g] || `Tract ${shortId(g)}`;
+  // What a nurse reads: "Atlanta (30311)". The census tract number is secondary detail, shown small.
+  const tractNo = (g) => {
+    const n = String(S.names[g] || shortId(g)).replace(/^Census\s+/i, "").replace(/^Tract\s*/i, "");
+    return `Census tract ${n}`;
+  };
+  const tractLabel = (g) => {
+    const w = S.where[g];
+    if (!w || (!w.city && !w.zip)) return tractNo(g);
+    return w.city && w.zip ? `${w.city} (${w.zip})` : w.city || `ZIP ${w.zip}`;
+  };
 
   function mdToHtml(src) {
     const lines = String(src || "").replace(/\r/g, "").split("\n");
@@ -397,36 +410,15 @@
 
   function showPlan(run) {
     S.plan = run;
-    const box = $("stops");
-    const row = $("stops-row");
     const rejected = [...new Set(run.proposals.flat())].filter((g) => !run.final.includes(g));
-    box.hidden = !run.final.length;
-    $("stops-title").textContent = `Plan · ${run.final.length} stop${run.final.length === 1 ? "" : "s"}`;
-    const v = $("verdict");
-    v.className = `verdict ${run.verdict === "approved" ? "approved" : run.verdict === "rejected" ? "rejected" : "pending"}`;
-    v.textContent = run.verdict === "approved" ? "Auditor approved"
-      : run.verdict === "rejected" ? "Auditor sent it back" : "Waiting for the auditor";
-    row.innerHTML = "";
-    const card = (g, rej, n) => {
-      const t = S.tracts[g] || {};
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `stop-card${rej ? " rejected" : ""}${S.selected === g ? " sel" : ""}`;
-      b.dataset.geo = g;
-      b.innerHTML = `<div class="t"><span class="n">${rej ? "✕" : n}</span>${esc(tractLabel(g))}
-          ${S.served.has(g) ? '<span class="served">✓ serving</span>' : ""}</div>
-        <div>${fmtPct(t.pct_uninsured)} uninsured · ${fmtPct(t.pct_no_vehicle)} no car</div>`;
-      b.title = rej ? "Proposed earlier, then dropped after the audit" : "Click to zoom the map here";
-      row.appendChild(b);
-    };
-    run.final.forEach((g, i) => card(g, false, i + 1));
-    rejected.forEach((g) => card(g, true));
+    renderList();
     M.drawPlan();
     M.drawOutlines();
     // Fetch outlines (and official tract names) once per tract, then redraw with them. Tracts
     // already fetched are skipped, so the redraw cannot loop.
     const missing = [...run.final, ...rejected].filter((g) => outlines[g] === undefined);
     if (missing.length) Promise.all(missing.map(fetchTract)).then(() => { if (S.plan === run) showPlan(run); });
+    [...run.final, ...rejected].forEach(fetchWhere);
   }
 
   // ------------------------------------------------------------------ tract outlines (TIGERweb)
@@ -436,13 +428,14 @@
   function fetchTract(g) {
     if (outlines[g] !== undefined) return Promise.resolve(outlines[g]);
     if (pending[g]) return pending[g];
-    const q = new URLSearchParams({ where: `GEOID='${g}'`, outFields: "GEOID,NAME", outSR: "4326", f: "geojson" });
+    const q = new URLSearchParams({ where: `GEOID='${g}'`, outFields: "GEOID,NAME,INTPTLAT,INTPTLON", outSR: "4326", f: "geojson" });
     pending[g] = fetch(`${CFG.tractService}/query?${q}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((fc) => {
         const f = fc && fc.features && fc.features[0];
         outlines[g] = f || null;
         if (f && f.properties && f.properties.NAME) S.names[g] = f.properties.NAME;
+        if (f) fetchWhere(g);
         return outlines[g];
       })
       .catch(() => { outlines[g] = null; return null; })
@@ -450,10 +443,66 @@
     return pending[g];
   }
 
+  // Which ZIP and city is this tract in? Asked of the Census Bureau at the tract's internal point
+  // (no key needed), then the labels are redrawn. A tract can cross ZIP boundaries; this is the
+  // ZIP of its center, so it names the place rather than defining it.
+  const whereAsked = {};
+  function fetchWhere(g) {
+    if (S.where[g]) return Promise.resolve();
+    if (!whereAsked[g]) whereAsked[g] = lookupWhere(g).finally(() => { if (!S.where[g]) delete whereAsked[g]; });
+    return whereAsked[g];
+  }
+  async function lookupWhere(g) {
+    const c = centroidOf(g);
+    if (!c) return;
+    const ask = async (url, field) => {
+      const q = new URLSearchParams({
+        geometry: `${c.lng},${c.lat}`, geometryType: "esriGeometryPoint", inSR: "4326",
+        spatialRel: "esriSpatialRelIntersects", outFields: "BASENAME,NAME", returnGeometry: "false", f: "json",
+      });
+      try {
+        const r = await fetch(`${url}/query?${q}`);
+        const d = r.ok ? await r.json() : null;
+        const a = d && d.features && d.features[0] && d.features[0].attributes;
+        return a ? a[field] : null;
+      } catch (e) { return null; }
+    };
+    const [zip, city, cdp] = await Promise.all([
+      ask(CFG.zipService, "BASENAME"), ask(CFG.placeService, "BASENAME"), ask(CFG.cdpService, "BASENAME"),
+    ]);
+    if (!zip && !city && !cdp) return;
+    S.where[g] = { zip: zip || "", city: city || cdp || "" };
+    if (S.plan) showPlan(S.plan);
+    if (S.selected === g) renderDetail();
+    renderServing();
+  }
+
+  // Every tract in the county, loaded once (about 200 KB), so the map shows the whole county with the
+  // plan's stops and the tracts the auditor sent back coloured in. Also fills outlines and names.
+  let countyLoad = null, countyLoadFips = null;
+  function loadCounty() {
+    if (countyLoad && countyLoadFips === C.fips) return countyLoad;
+    countyLoadFips = C.fips;
+    const q = new URLSearchParams({
+      where: `STATE='${C.fips.slice(0, 2)}' AND COUNTY='${C.fips.slice(2)}'`,
+      outFields: "GEOID,NAME,INTPTLAT,INTPTLON", outSR: "4326", maxAllowableOffset: "0.0003",
+      geometryPrecision: "5", f: "geojson",
+    });
+    countyLoad = fetch(`${CFG.tractService}/query?${q}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((fc) => {
+        const feats = (fc && fc.features) || [];
+        feats.forEach((f) => { outlines[f.properties.GEOID] = f; S.names[f.properties.GEOID] = f.properties.NAME; });
+        return feats.length ? fc : null;
+      })
+      .catch(() => null);
+    return countyLoad;
+  }
+
   async function tractAt(lat, lng) {
     const q = new URLSearchParams({
       geometry: `${lng},${lat}`, geometryType: "esriGeometryPoint", inSR: "4326",
-      spatialRel: "esriSpatialRelIntersects", outFields: "GEOID,NAME", outSR: "4326", f: "geojson",
+      spatialRel: "esriSpatialRelIntersects", outFields: "GEOID,NAME,INTPTLAT,INTPTLON", outSR: "4326", f: "geojson",
     });
     const r = await fetch(`${CFG.tractService}/query?${q}`);
     const fc = r.ok ? await r.json() : null;
@@ -470,8 +519,9 @@
     g = String(g).padStart(11, "0");
     S.selected = g;
     renderDetail();
-    if (S.plan) document.querySelectorAll(".stop-card").forEach((c) => c.classList.toggle("sel", c.dataset.geo === g));
+    renderListSelection(g);
     await fetchTract(g);
+    fetchWhere(g);
     renderDetail();
     M.focusTract(g, opts);
   }
@@ -481,6 +531,8 @@
     if (t && num(t.latitude) !== null) return { lat: num(t.latitude), lng: num(t.longitude) };
     const f = outlines[g];
     if (!f) return null;
+    const ip = f.properties || {};
+    if (num(ip.INTPTLAT) !== null && num(ip.INTPTLON) !== null) return { lat: num(ip.INTPTLAT), lng: num(ip.INTPTLON) };
     const pts = [];
     const walk = (c) => (typeof c[0] === "number" ? pts.push(c) : c.forEach(walk));
     walk(f.geometry.coordinates);
@@ -490,18 +542,30 @@
     return { lat, lng };
   }
 
-  const METRICS = [
-    ["total_pop", "people live here", fmtInt],
-    ["pct_uninsured", "adults 18–64 uninsured", fmtPct],
-    ["pct_no_vehicle", "households with no car", fmtPct],
-    ["pct_age_65_plus", "aged 65 or older", fmtPct],
-    ["km_to_safety_net", "to a clinic that takes uninsured patients", fmtKm],
-    ["km_to_any_care", "to any federal care site", fmtKm],
-    ["pct_checkup", "had a checkup last year", fmtPct],
-    ["pct_mobility_difficulty", "trouble walking or climbing stairs", fmtPct],
-    ["pct_no_internet", "households with no internet", fmtPct],
-    ["van_score", "van score (0–1, higher = more need)", (v) => (num(v) === null ? "–" : num(v).toFixed(2))],
+  // Grouped for a reader who is not a data person: who lives here, their health, getting to care.
+  const GROUPS = [
+    ["Who lives here", [
+      ["total_pop", "people live here", fmtInt],
+      ["pct_age_65_plus", "aged 65 or older", fmtPct],
+      ["pct_limited_english", "limited English", fmtPct],
+      ["pct_no_internet", "homes with no internet", fmtPct],
+    ]],
+    ["Health (CDC modeled estimates)", [
+      ["pct_uninsured", "adults 18–64 uninsured", fmtPct],
+      ["pct_checkup", "had a checkup last year", fmtPct],
+      ["pct_diabetes", "have diabetes", fmtPct],
+      ["pct_high_bp", "have high blood pressure", fmtPct],
+      ["pct_copd", "have COPD", fmtPct],
+      ["pct_asthma", "have asthma", fmtPct],
+    ]],
+    ["Getting to care", [
+      ["pct_no_vehicle", "homes with no car", fmtPct],
+      ["km_to_safety_net", "to a clinic that takes uninsured patients", fmtKm],
+      ["km_to_any_care", "to any federal care site", fmtKm],
+      ["pct_mobility_difficulty", "trouble walking or climbing stairs", fmtPct],
+    ]],
   ];
+  const fmt2 = (v) => (num(v) === null ? "–" : num(v).toFixed(2));
 
   function renderDetail() {
     const g = S.selected;
@@ -518,17 +582,28 @@
     if (st && st.kind === "rejected") badges.push(`<span class="badge rejected">Dropped after the audit</span>`);
     if (served) badges.push(`<span class="badge serve">✓ You chose to serve this tract</span>`);
 
-    const known = METRICS.filter(([k]) => num(t[k]) !== null);
-    const metrics = known.length
-      ? `<div class="metrics">${known.map(([k, l, f]) => {
+    const hasData = num(t.van_score) !== null;
+    let metrics;
+    if (hasData) {
+      const total = S.all.length;
+      const score = `<div class="scorecard">
+          <div class="big">${fmt2(t.van_score)}</div>
+          <div class="what"><b>Need for the van</b> · ranked ${S.rank[g] || "–"} of ${total} neighborhoods<br>
+            <small>Need ${fmt2(t.need_score)} · Barriers to care ${fmt2(t.barrier_score)} (each 0–1, higher means more need)</small></div>
+        </div>`;
+      const groups = GROUPS.map(([title, items]) => {
+        const cells = items.filter(([k]) => num(t[k]) !== null).map(([k, l, f]) => {
           let v = f(t[k]);
-          if (k === "pct_uninsured" && num(t.approx_uninsured_people) !== null) v += ` <small>(~${fmtInt(t.approx_uninsured_people)})</small>`;
+          if (k === "pct_uninsured" && num(t.approx_uninsured_people) !== null) v += ` <small>(~${fmtInt(t.approx_uninsured_people)} people)</small>`;
           return `<div class="metric"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`;
-        }).join("")}</div>
-        <p class="scale">Census tract scale. Health rates are CDC modeled estimates, not counts. Distances are straight-line to federally recognized sites only.</p>`
-      : `<p class="empty-note">${inCounty
-          ? "The coordinator hasn't looked at this tract yet. Ask it for the numbers."
-          : "This conversation covers " + esc(C.name) + ". Start a new conversation to pick another county."}</p>`;
+        }).join("");
+        return cells ? `<h4 class="grp">${esc(title)}</h4><div class="metrics">${cells}</div>` : "";
+      }).join("");
+      metrics = `${score}${groups}
+        <p class="scale">Census tract scale. Health rates are CDC modeled estimates, not counts, and uninsured covers adults 18–64 only. Distances are straight-line to federally recognized sites, so the real nearest clinic may be closer. Scores rank this tract against the rest of the county.</p>`;
+    } else {
+      metrics = `<p class="empty-note">${inCounty ? "No data for this tract." : "This conversation covers " + esc(C.name) + ". Start a new conversation to pick another county."}</p>`;
+    }
 
     const pk = S.parking[g];
     let parking = "";
@@ -547,7 +622,7 @@
 
     $("detail-body").innerHTML = `
       <h3>${esc(tractLabel(g))}</h3>
-      <div class="geo">${esc(g)}</div>
+      <div class="geo">${esc(tractNo(g))} · ID ${esc(g)}</div>
       ${badges.length ? `<div class="badges">${badges.join("")}</div>` : ""}
       ${metrics}
       ${parking}
@@ -581,6 +656,101 @@
     el.hidden = !n;
     el.textContent = n === 1 ? `Serving: ${tractLabel([...S.served][0])}` : `Serving ${n} tracts`;
     el.title = [...S.served].join(", ");
+    renderList();
+  }
+
+  // ------------------------------------------------------------------ all tracts: data, colours, sidebar
+  // Low to high need: light blue to deep blue. Orange is kept for the plan's stops.
+  function needColor(v) {
+    const stops = [[0, [186, 230, 253]], [0.5, [96, 165, 250]], [1, [30, 64, 175]]];
+    const x = Math.max(0, Math.min(1, num(v) === null ? 0 : num(v)));
+    const i = x < 0.5 ? 0 : 1;
+    const [x0, c0] = stops[i], [x1, c1] = stops[i + 1];
+    const f = (x - x0) / (x1 - x0);
+    return `rgb(${c0.map((c, k) => Math.round(c + (c1[k] - c) * f)).join(",")})`;
+  }
+
+  async function loadTracts() {
+    const fips = C.fips;
+    S.all = []; S.rank = {};
+    renderList();
+    let all = [];
+    try {
+      // counties/<fips>.tracts.json: every tract in the chosen county (fetch_tracts.py).
+      const r = await fetch(`counties/${encodeURIComponent(fips)}.tracts.json`);
+      const d = await r.json();
+      all = d.tracts || [];
+    } catch (e) { all = []; }
+    if (fips !== C.fips) return;  // the nurse picked another county meanwhile
+    S.all = all;
+    S.all.forEach((t) => {
+      S.tracts[t.geo_id] = Object.assign({}, t, S.tracts[t.geo_id] || {});
+      if (t.name) S.names[t.geo_id] = t.name;
+      if (t.zip || t.city) S.where[t.geo_id] = { zip: t.zip || "", city: t.city || "" };
+    });
+    [...S.all].sort((a, b) => b.van_score - a.van_score).forEach((t, i) => { S.rank[t.geo_id] = i + 1; });
+    renderList();
+    if (S.selected) renderDetail();
+    M.drawOutlines();
+  }
+
+  function listItems() {
+    const L = S.list, q = L.q.trim().toLowerCase();
+    let rows = S.all.filter((t) => {
+      const st = planStatus(t.geo_id, S.plan);
+      if (L.filter === "plan" && !(st && st.kind === "stop")) return false;
+      if (L.filter === "rejected" && !(st && st.kind === "rejected")) return false;
+      if (L.filter === "served" && !S.served.has(t.geo_id)) return false;
+      if (!q) return true;
+      const hay = `${tractLabel(t.geo_id)} ${tractNo(t.geo_id)} ${t.zip || ""} ${t.city || ""} ${t.geo_id}`.toLowerCase();
+      return q.split(/\s+/).every((w) => hay.includes(w));
+    });
+    if (L.sort === "place") {
+      const key = (t) => `${t.city || "~"} ${t.zip || ""} ${String(t.name || "").padStart(24, "0")}`;
+      rows.sort((a, b) => key(a).localeCompare(key(b), undefined, { numeric: true }));
+    } else {
+      rows.sort((a, b) => (num(b[L.sort]) ?? -1) - (num(a[L.sort]) ?? -1));
+    }
+    return rows;
+  }
+
+  function renderList() {
+    const ul = $("tl-rows");
+    if (!ul) return;
+    // The plan summary at the top of the sidebar.
+    const plan = S.plan, sum = $("tl-plan");
+    if (plan && plan.final.length) {
+      const v = plan.verdict === "approved" ? ["approved", "Auditor approved"]
+        : plan.verdict === "rejected" ? ["rejected", "Auditor sent it back"] : ["pending", "Waiting for the auditor"];
+      sum.innerHTML = `Plan: <b>${plan.final.length} stop${plan.final.length === 1 ? "" : "s"}</b><span class="verdict ${v[0]}">${v[1]}</span>`;
+    } else {
+      sum.textContent = "No plan yet. Ask the coordinator to plan the month, or pick any neighborhood below.";
+    }
+    const rows = listItems();
+    $("tl-count").textContent = rows.length === S.all.length ? `${rows.length} tracts` : `${rows.length} of ${S.all.length}`;
+    if (!rows.length) {
+      ul.innerHTML = `<li class="tl-empty">${S.all.length ? "No neighborhoods match." : "Loading neighborhoods…"}</li>`;
+      return;
+    }
+    ul.innerHTML = rows.map((t) => {
+      const g = t.geo_id, st = planStatus(g, plan);
+      const pin = st && st.kind === "stop" ? `<span class="pin" title="Stop ${st.n} in the plan">${st.n}</span>`
+        : st && st.kind === "rejected" ? `<span class="pin rej" title="Sent back by the auditor">✕</span>`
+        : S.served.has(g) ? `<span class="pin srv" title="You're serving this tract">✓</span>` : "";
+      const pct = Math.round((num(t.van_score) || 0) * 100);
+      return `<li><button type="button" class="tl-row${S.selected === g ? " sel" : ""}" data-geo="${g}">
+        <div class="r1">${pin}<span class="nm">${esc(tractLabel(g))}</span><span class="sc" title="Need for the van, 0 to 1">${fmt2(t.van_score)}</span></div>
+        <div class="r2">${esc(tractNo(g))} · ${fmtInt(t.total_pop)} people · #${S.rank[g]} of ${S.all.length}</div>
+        <div class="r3">${fmtPct(t.pct_uninsured)} uninsured · ${fmtPct(t.pct_no_vehicle)} no car · ${fmtKm(t.km_to_safety_net)} to clinic</div>
+        <div class="bar"><i style="width:${pct}%;background:${needColor(t.van_score)}"></i></div>
+      </button></li>`;
+    }).join("");
+  }
+
+  function renderListSelection(g) {
+    document.querySelectorAll(".tl-row").forEach((el) => el.classList.toggle("sel", el.dataset.geo === g));
+    const el = g && document.querySelector(`.tl-row[data-geo="${g}"]`);
+    if (el) el.scrollIntoView({ block: "nearest" });
   }
 
   // ------------------------------------------------------------------ map
@@ -612,6 +782,9 @@
         this.info = new google.maps.InfoWindow();
         this.map.data.setStyle((f) => this.styleFor(f));
         this.map.data.addListener("click", (e) => selectTract(e.feature.getProperty("GEOID")));
+        this.map.data.addListener("mouseover", (e) => this.hoverTip(e, true));
+        this.map.data.addListener("mousemove", (e) => this.moveTip(e));
+        this.map.data.addListener("mouseout", (e) => this.hoverTip(e, false));
         this.map.addListener("click", async (e) => {
           this.info.close();
           const g = await tractAt(e.latLng.lat(), e.latLng.lng()).catch(() => null);
@@ -640,7 +813,11 @@
     showCounty() {
       this.clinics = C.clinics || [];
       if (!this.ready) return;
+      Object.values(this.feat).forEach((f) => f && this.map.data.remove(f));
+      this.feat = {};
+      this.drawn = new Set();
       this.drawClinics();
+      this.drawOutlines();
       this.fitCounty();
     },
 
@@ -702,29 +879,82 @@
         this.markers.push(m);
         bounds.extend(c);
       });
-      if (!S.selected && !bounds.isEmpty()) this.map.fitBounds(bounds, { top: 110, bottom: 40, left: 40, right: 40 });
+      if (!S.selected && !bounds.isEmpty()) this.map.fitBounds(bounds, { top: 50, bottom: 50, left: 40, right: 40 });
     },
 
+    // The whole county is drawn once as faint outlines; the plan's stops, the tracts the auditor sent
+    // back, and the nurse's own picks are coloured in by styleFor.
+    drawn: new Set(),
+    feat: {},
     drawOutlines() {
       if (!this.ready) return;
-      const want = new Set([...(S.plan ? S.plan.final : []), ...S.served]);
-      if (S.selected) want.add(S.selected);
-      this.map.data.forEach((f) => { if (!want.has(f.getProperty("GEOID"))) this.map.data.remove(f); });
-      const have = new Set();
-      this.map.data.forEach((f) => have.add(f.getProperty("GEOID")));
-      for (const g of want) {
-        if (!have.has(g) && outlines[g]) this.map.data.addGeoJson(outlines[g]);
-      }
-      this.map.data.setStyle((f) => this.styleFor(f));
+      const add = (f) => {
+        const g = f.properties.GEOID;
+        if (this.drawn.has(g)) return;
+        this.drawn.add(g);
+        this.feat[g] = this.map.data.addGeoJson(f)[0];
+      };
+      const restyle = () => {
+        [...(S.plan ? S.plan.final : []), ...S.served, S.selected].forEach((g) => g && outlines[g] && add(outlines[g]));
+        this.map.data.setStyle((f) => this.styleFor(f));
+      };
+      loadCounty().then((fc) => { if (fc) fc.features.forEach(add); restyle(); });
+      restyle();
     },
 
     styleFor(f) {
       const g = f.getProperty("GEOID");
       const css = getComputedStyle(document.documentElement);
       const col = (v) => css.getPropertyValue(v).trim();
-      if (g === S.selected) return { fillColor: col("--brand"), fillOpacity: 0.18, strokeColor: col("--brand"), strokeWeight: 3, zIndex: 3 };
-      if (S.served.has(g)) return { fillColor: col("--serve"), fillOpacity: 0.14, strokeColor: col("--serve"), strokeWeight: 2, zIndex: 2 };
-      return { fillColor: col("--stop"), fillOpacity: 0.08, strokeColor: col("--stop"), strokeWeight: 1.5, zIndex: 1 };
+      const st = planStatus(g, S.plan);
+      // Every tract is shaded by need for the van (light = lower, deep blue = higher). The plan's stops,
+      // the tracts the auditor sent back and the nurse's own picks are marked by their outline.
+      const v = S.tracts[g] ? num(S.tracts[g].van_score) : null;
+      let o = v === null
+        ? { fillColor: col("--ink-2"), fillOpacity: 0.05, strokeColor: col("--ink-2"), strokeOpacity: 0.7, strokeWeight: 1, zIndex: 0 }
+        : { fillColor: needColor(v), fillOpacity: 0.1 + 0.5 * v, strokeColor: col("--ink-2"), strokeOpacity: 0.35, strokeWeight: 0.7, zIndex: 0 };
+      const keep = (c, w, z) => Object.assign(o, { strokeColor: c, strokeOpacity: 1, strokeWeight: w, zIndex: z });
+      if (S.served.has(g)) keep(col("--serve"), 3, 2);
+      if (st && st.kind === "rejected") keep(col("--rejected"), 3, 2);
+      if (st && st.kind === "stop") { keep(col("--stop"), 3.5, 3); o.fillOpacity = Math.max(o.fillOpacity, 0.4); }
+      if (g === S.selected) { o.strokeColor = col("--brand"); o.strokeOpacity = 1; o.strokeWeight = 4.5; o.zIndex = 4; o.fillOpacity = Math.max(o.fillOpacity, 0.3); }
+      return o;
+    },
+
+    // Pointing at a row in the sidebar outlines that tract on the map.
+    listHover(g, on) {
+      if (!this.ready) return;
+      this.map.data.revertStyle();
+      const f = on && g ? this.feat[g] : null;
+      if (f) this.map.data.overrideStyle(f, { strokeColor: getComputedStyle(document.documentElement).getPropertyValue("--ink").trim(), strokeOpacity: 1, strokeWeight: 4, zIndex: 5 });
+    },
+
+    // Hover a tract to read its name without clicking.
+    hoverTip(e, on) {
+      const tip = $("hover-tip");
+      const g = e.feature.getProperty("GEOID");
+      if (!on) { this.map.data.revertStyle(); tip.hidden = true; this.hovered = null; return; }
+      this.hovered = g;
+      this.map.data.revertStyle();
+      this.map.data.overrideStyle(e.feature, { strokeWeight: 3, strokeOpacity: 1, fillOpacity: Math.max(0.18, this.styleFor(e.feature).fillOpacity) });
+      const paint = () => {
+        if (this.hovered !== g) return;
+        const st = planStatus(g, S.plan);
+        const tag = st && st.kind === "stop" ? `Stop ${st.n} in the plan` : st && st.kind === "rejected" ? "Sent back by the auditor" : "";
+        const t = S.tracts[g];
+        const score = t && num(t.van_score) !== null ? `<br><small>Need ${fmt2(t.van_score)} · #${S.rank[g]} of ${S.all.length}</small>` : "";
+        tip.innerHTML = `<b>${esc(tractLabel(g))}</b>${S.where[g] ? `<br><small>${esc(tractNo(g))}</small>` : ""}${score}${tag ? `<br><small>${esc(tag)}</small>` : ""}`;
+        tip.hidden = false;
+      };
+      paint();
+      fetchWhere(g).then(paint);
+    },
+    moveTip(e) {
+      const tip = $("hover-tip"), de = e.domEvent;
+      if (!de || tip.hidden) return;
+      const r = $("map").getBoundingClientRect();
+      tip.style.left = `${de.clientX - r.left + 14}px`;
+      tip.style.top = `${de.clientY - r.top + 14}px`;
     },
 
     focusTract(g, opts) {
@@ -740,7 +970,7 @@
         (S.parking[g] && S.parking[g].candidates || []).slice(0, 5).forEach((c) => b.extend({ lat: c.latitude, lng: c.longitude }));
         if (!(opts && opts.keepZoom)) {
           const wide = window.innerWidth > 860;
-          this.map.fitBounds(b, { top: S.plan ? 130 : 40, bottom: 40, left: wide ? 410 : 30, right: 40 });
+          this.map.fitBounds(b, { top: 40, bottom: 40, left: wide ? 410 : 30, right: 40 });
         }
       } else {
         const c = centroidOf(g);
@@ -841,6 +1071,7 @@
     renderSuggestions();
     renderCountyPicker();
     M.showCounty();
+    loadTracts();
   }
 
   function renderSuggestions() {
@@ -907,7 +1138,18 @@
       send(v);
     });
     $("new-chat").onclick = resetChat;
-    $("detail-close").onclick = () => { S.selected = null; renderDetail(); M.drawOutlines(); M.drawPlan(); M.drawParking(null); };
+    $("detail-close").onclick = () => { S.selected = null; renderDetail(); renderListSelection(null); M.drawOutlines(); M.drawPlan(); M.drawParking(null); };
+    $("tl-search").addEventListener("input", (e) => { S.list.q = e.target.value; renderList(); });
+    $("tl-sort").onchange = (e) => { S.list.sort = e.target.value; renderList(); };
+    $("tl-chips").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-f]");
+      if (!b) return;
+      S.list.filter = b.dataset.f;
+      document.querySelectorAll("#tl-chips button").forEach((x) => x.classList.toggle("on", x === b));
+      renderList();
+    });
+    $("tl-rows").addEventListener("mouseover", (e) => { const r = e.target.closest(".tl-row"); M.listHover(r ? r.dataset.geo : null, !!r); });
+    $("tl-rows").addEventListener("mouseleave", () => M.listHover(null, false));
     $("toggle-clinics").onchange = () => M.drawClinics();
     document.addEventListener("click", (e) => {
       const chip = e.target.closest("[data-geo]");

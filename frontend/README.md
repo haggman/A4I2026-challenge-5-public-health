@@ -13,7 +13,8 @@ tract's outline and a panel shows its numbers, its place in the plan, and parkin
 | `serve.py` | Local server: serves the page and forwards `/agent/*` to the deployed agent |
 | `deploy.sh` | Deploys the UI to Cloud Run ([DEPLOY.md](../DEPLOY.md)) |
 | `Dockerfile`, `default.conf.template`, `40-write-config.sh`, `.gcloudignore` | nginx container for Cloud Run |
-| `counties/` | One JSON file per county (map center, bounds, clinics, example tract) plus `index.json` for the county picker. Written by `scripts/export_counties.py` |
+| `counties/<fips>.json`, `counties/index.json` | Per county: map center, bounds, clinics, example tract; and the county picker's list. Written by `scripts/export_counties.py` |
+| `counties/<fips>.tracts.json` | Every tract in the county with its need score, ZIP and city, for the sidebar and map shading. Written by `fetch_tracts.py <fips>` |
 | `mock_plan.json` | The agreed plan shape (below). The UI no longer reads it |
 
 ## Run it locally

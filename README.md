@@ -108,7 +108,8 @@ To load the data into a fresh project, run `notebooks/c5_01_load_explore.ipynb`,
 2. Create the need score there:
    `sed 's/\`a4i_health\./\`a4i_health_kings_ny./g' sql/van_need_v1.sql | bq query --use_legacy_sql=false`
 3. Add the county to `agent/clinic_planner/counties.py`, with its known data gaps in `notes`.
-4. `python3 scripts/export_counties.py` writes the map data the UI needs (`frontend/counties/`).
+4. `python3 scripts/export_counties.py` and `python3 frontend/fetch_tracts.py <fips>` write the
+   map and sidebar data the UI needs (`frontend/counties/`).
 5. Redeploy: `./deploy.sh` (agent first, then the UI).
 
 ## Deploy
