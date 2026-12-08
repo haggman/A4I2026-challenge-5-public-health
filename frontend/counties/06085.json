@@ -1,0 +1,1186 @@
+{
+ "fips": "06085",
+ "name": "Santa Clara County, CA",
+ "dataset": "a4i_health_santa_clara_ca",
+ "center": {
+  "lat": 37.3157,
+  "lng": -121.9127
+ },
+ "bounds": {
+  "s": 36.9776,
+  "n": 37.4586,
+  "w": -122.1772,
+  "e": -121.5244
+ },
+ "example_tract": "06085511915",
+ "clinics": [
+  {
+   "hours_per_week": 42.0,
+   "lat": 37.31572,
+   "lon": -121.93738,
+   "name": "AACI",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.3284,
+   "lon": -121.86077,
+   "name": "AACI",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.36459,
+   "lon": -121.84913,
+   "name": "AACI Dental Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.36483,
+   "lon": -121.8488,
+   "name": "AACI Jackson Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.36469,
+   "lon": -121.84869,
+   "name": "AACI Jackson Health Center, Suite 5",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.31577,
+   "lon": -121.93745,
+   "name": "AACI Moorpark Dental Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 32.0,
+   "lat": 37.4248,
+   "lon": -121.97542,
+   "name": "ALVISO HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.4248,
+   "lon": -121.97542,
+   "name": "ALVISO HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.31572,
+   "lon": -121.93738,
+   "name": "ASIAN AMERICANS FOR COMM INVOL OF S CLARA CO, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.31114,
+   "lon": -121.80725,
+   "name": "Aborn Rd Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.29275,
+   "lon": -121.83016,
+   "name": "Andrew Hill SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.35692,
+   "lon": -121.81944,
+   "name": "BACH Family Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.37423,
+   "lon": -121.83694,
+   "name": "BAY AREA COMMUNITY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 37.35391,
+   "lon": -121.94192,
+   "name": "BILL WILSON CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 37.36517,
+   "lon": -121.89621,
+   "name": "CITY TEAM MINISTRIES",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36472,
+   "lon": -121.82896,
+   "name": "COMPRECARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 37.36472,
+   "lon": -121.82896,
+   "name": "COMPRECARE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36885,
+   "lon": -122.07934,
+   "name": "EL CAMINO HEALTH",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32939,
+   "lon": -121.79843,
+   "name": "FCHC BEHAVIORAL HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.35676,
+   "lon": -121.8196,
+   "name": "FOOTHILL FAMILY CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3152,
+   "lon": -121.84914,
+   "name": "FRANKLIN MCKINLEY NEIGHBRHD HLTH CLINIC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.34325,
+   "lon": -121.87569,
+   "name": "GARDNER DOWNTOWN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32605,
+   "lon": -121.87777,
+   "name": "GARDNER HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32605,
+   "lon": -121.87777,
+   "name": "GARDNER HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.00863,
+   "lon": -121.56909,
+   "name": "GARDNER SOUTH COUNTY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.00863,
+   "lon": -121.56909,
+   "name": "GARDNER SOUTH COUNTY HEALTH CTR",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.03767,
+   "lon": -121.5711,
+   "name": "GILROY HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.25113,
+   "lon": -121.94661,
+   "name": "GOOD SAMARITAN HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.35358,
+   "lon": -121.85443,
+   "name": "Gardner Alum Rock Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3435,
+   "lon": -121.87581,
+   "name": "Gardner Downtown Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32544,
+   "lon": -121.87792,
+   "name": "Gardner Specialty Service Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.0378,
+   "lon": -121.57096,
+   "name": "Gilroy Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.03774,
+   "lon": -121.57114,
+   "name": "Gilroy Health Clinic II",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.03761,
+   "lon": -121.57114,
+   "name": "Gilroy Health Clinic III",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 37.5,
+   "lat": 37.03067,
+   "lon": -121.5871,
+   "name": "Gilroy Neighborhood Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.00124,
+   "lon": -121.57306,
+   "name": "Glen View SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.30316,
+   "lon": -121.87101,
+   "name": "Homeless Clinic at HomeFirst Shelter",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.34339,
+   "lon": -121.87585,
+   "name": "Hope Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.37065,
+   "lon": -121.85809,
+   "name": "INDEPENDENDENCE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30126,
+   "lon": -121.91386,
+   "name": "INDIAN HEALTH CENTER OF SANTA CLARA VALLEY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30555,
+   "lon": -121.81074,
+   "name": "INDIAN HEALTH CENTER OF SANTA CLARA VALLEY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30296,
+   "lon": -121.91514,
+   "name": "INDIAN HEALTH CENTER OF SANTA CLARA VALLEY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3704,
+   "lon": -121.85542,
+   "name": "Independence SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.30337,
+   "lon": -121.91359,
+   "name": "Indian Health Center of Santa Clara Valley - Behavioral Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32669,
+   "lon": -121.94032,
+   "name": "Indian Health Center of Santa Clara Valley - Family Medicine Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 30.0,
+   "lat": 37.32763,
+   "lon": -121.93435,
+   "name": "Indian Health Center of Santa Clara Valley - Forest Dental Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 55.0,
+   "lat": 37.30126,
+   "lon": -121.91386,
+   "name": "Indian Health Center of Santa Clara Valley - Main Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3274,
+   "lon": -121.93439,
+   "name": "Indian Health Center of Santa Clara Valley - Pediatric Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 37.30555,
+   "lon": -121.81075,
+   "name": "Indian Health Center of Santa Clara Valley - Silver Creek",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.37582,
+   "lon": -121.82364,
+   "name": "Indian Health Center of Santa Clara Valley - St. Phillips",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 37.30296,
+   "lon": -121.91514,
+   "name": "Indian Health Center of Santa Clara Valley - WIC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 37.34193,
+   "lon": -121.87764,
+   "name": "Indian Health Center of Santa Clara Valley - Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 32.0,
+   "lat": 37.33631,
+   "lon": -121.88546,
+   "name": "John XXIII Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.2394,
+   "lon": -121.79992,
+   "name": "KAISER FOUNDATION HOSPITAL-SAN JOSE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.33586,
+   "lon": -121.99898,
+   "name": "KAISER FOUNDATION HOSPITAL-SANTA CLARA",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.33638,
+   "lon": -122.00211,
+   "name": "KAISER PERMANENTE PSYCHIATRIC HEALTH FACILITY-SANT",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43651,
+   "lon": -122.1749,
+   "name": "LUCILE SALTER PACKARD CHILDREN'S HOSPITAL AT STANF",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43651,
+   "lon": -122.1749,
+   "name": "LUCILE SALTER PACKARD CHILDREN'S HSP AT STANFORD",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.42697,
+   "lon": -122.14206,
+   "name": "MAYVIEW COMM HEALTH CENTER PALO ALTO, RAVENSWOOD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.3938,
+   "lon": -122.01898,
+   "name": "MAYVIEW COMM HEALTH CENTER SUNNYVALE, RAVENSWOOD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.38727,
+   "lon": -122.08868,
+   "name": "MAYVIEW COMM HEALTH CTR MOUNTAIN VIEW, RAVENSWOOD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.25528,
+   "lon": -121.80058,
+   "name": "MONTEREY PLAZA HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36526,
+   "lon": -121.84743,
+   "name": "MONTPELIER HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.34653,
+   "lon": -121.81001,
+   "name": "MT. PLEASANT HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.38727,
+   "lon": -122.08868,
+   "name": "Mayview Community Health Center Mountain VIew a member of Ravenswood Family Health Network",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.42697,
+   "lon": -122.14206,
+   "name": "Mayview Community Health Center Palo Alto a member of Ravenswood Family Health Network",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.39497,
+   "lon": -122.01883,
+   "name": "Mayview Community Health Center Sunnyvale a Member of Ravenswood Family Health Network",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.37492,
+   "lon": -121.83765,
+   "name": "McKee Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.35035,
+   "lon": -121.90383,
+   "name": "Medical Clinic at Reentry Resource Center San Jose",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.25528,
+   "lon": -121.80058,
+   "name": "Monterey Plaza Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.34654,
+   "lon": -121.81002,
+   "name": "Mt. Pleasant SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 37.33223,
+   "lon": -121.85942,
+   "name": "NEMS PACE San Jose Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 37.39289,
+   "lon": -121.88967,
+   "name": "NORTH EAST MEDICAL SERVICES - 1870 LUNDY",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.33232,
+   "lon": -121.85929,
+   "name": "NORTH EAST MEDICAL SERVICES - 939 STORY ROAD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.39289,
+   "lon": -121.88967,
+   "name": "NORTH EAST MEDICAL SERVICES-1870 LUNDY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.33232,
+   "lon": -121.85929,
+   "name": "North East Medical Services - 939 Story Road",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3324,
+   "lon": -121.85916,
+   "name": "North East Medical Services - 939 Story Road Dental",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32628,
+   "lon": -121.93691,
+   "name": "O'Connor Medical Clinic Forest #103",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32628,
+   "lon": -121.93677,
+   "name": "O'Connor Medical Clinic Forest #104",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32775,
+   "lon": -121.93709,
+   "name": "O'Connor Medical Clinic Hospital Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.33143,
+   "lon": -121.83008,
+   "name": "OVERFELT NEIGHBORHOOD HLTH CLIN.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43908,
+   "lon": -122.16098,
+   "name": "PENINSULA HEALTHCARE CONNECTION, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.43935,
+   "lon": -122.16106,
+   "name": "Peninsula Healthcare Connection",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36223,
+   "lon": -121.84758,
+   "name": "REGIONAL MEDICAL CENTER OF SAN JOSE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.24802,
+   "lon": -121.7727,
+   "name": "SAN JOSE BEHAVIORAL HEALTH",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.35088,
+   "lon": -121.87193,
+   "name": "SAN JOSE HIGH NEIGHBORHOOD HLTH",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36431,
+   "lon": -121.85064,
+   "name": "SANTA CLARA HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.41722,
+   "lon": -122.10433,
+   "name": "SANTA CLARA HEALTH &HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.1528,
+   "lon": -121.64718,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32699,
+   "lon": -121.94007,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.34338,
+   "lon": -121.87583,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32655,
+   "lon": -121.9403,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32627,
+   "lon": -121.93676,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30738,
+   "lon": -121.84653,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32628,
+   "lon": -121.9369,
+   "name": "SANTA CLARA VALLEY HEALTH & HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32775,
+   "lon": -121.93708,
+   "name": "SANTA CLARA VALLEY HEALTH &, HOSPITAL SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30316,
+   "lon": -121.87101,
+   "name": "SANTA CLARA VALLEY HEALTH AND HOSPICE SYSTEM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.31394,
+   "lon": -121.9358,
+   "name": "SANTA CLARA VALLEY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.03067,
+   "lon": -121.5871,
+   "name": "SCHOOL HEALTH CLINICS OF SANTA CLARA COUNTY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.34135,
+   "lon": -121.8927,
+   "name": "ST JAMES HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.34136,
+   "lon": -121.89271,
+   "name": "ST. JAMES HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43467,
+   "lon": -122.17465,
+   "name": "STANFORD HEALTH CARE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43467,
+   "lon": -122.17465,
+   "name": "STANFORD HOSPITAL TRANSPLANT",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.35346,
+   "lon": -121.8225,
+   "name": "STORY ROAD HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.39943,
+   "lon": -122.10941,
+   "name": "Santa Clara Valley Dentalcare - Mountain View El Camino Real",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.30441,
+   "lon": -121.8059,
+   "name": "Silver Creek SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.35372,
+   "lon": -121.82267,
+   "name": "Story Rd Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.40506,
+   "lon": -122.14021,
+   "name": "VA HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.35966,
+   "lon": -121.84838,
+   "name": "VALLEY HEALTH CENTER ALEXIAN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.34396,
+   "lon": -121.87497,
+   "name": "VALLEY HEALTH CENTER AT DOWNTOWN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.36596,
+   "lon": -121.85317,
+   "name": "VALLEY HEALTH CENTER AT EAST VALLEY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.3649,
+   "lon": -122.02364,
+   "name": "VALLEY HEALTH CENTER AT FAIR OAKS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.01121,
+   "lon": -121.55706,
+   "name": "VALLEY HEALTH CENTER AT GILROY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.31572,
+   "lon": -121.9371,
+   "name": "VALLEY HEALTH CENTER AT MOORPARK",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.30546,
+   "lon": -121.85028,
+   "name": "VALLEY HEALTH CENTER AT TULLY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.3343,
+   "lon": -121.91183,
+   "name": "VALLEY HEALTH CENTER LENZEN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.43205,
+   "lon": -121.90794,
+   "name": "VALLEY HEALTH CENTER MILPITAS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.31429,
+   "lon": -121.93117,
+   "name": "VALLEY HEALTH CENTER SAN JOSE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31572,
+   "lon": -121.9371,
+   "name": "VHC Moorpark - Diagnostic Imaging",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31572,
+   "lon": -121.9371,
+   "name": "VHC Moorpark - Lab",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31572,
+   "lon": -121.9371,
+   "name": "VHC Moorpark - PACE Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31575,
+   "lon": -121.93731,
+   "name": "VHC Moorpark -Internal Medicine",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31607,
+   "lon": -121.93712,
+   "name": "VHC Moorpark Urgent Care",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31564,
+   "lon": -121.93724,
+   "name": "VHC Moorpark- Internal Medicine",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31564,
+   "lon": -121.93745,
+   "name": "VHC Moorpark-Internal Medicine",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.31567,
+   "lon": -121.93727,
+   "name": "VHC Moorpark-Maternal Fetal Medicine",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.15373,
+   "lon": -121.64582,
+   "name": "Valley Health Center - Morgan Hill",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.41722,
+   "lon": -122.10433,
+   "name": "Valley Health Center - North County",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 88.0,
+   "lat": 37.29931,
+   "lon": -121.93106,
+   "name": "Valley Health Center - San Jose 1410",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 98.0,
+   "lat": 37.34397,
+   "lon": -121.87498,
+   "name": "Valley Health Center Downtown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 75.0,
+   "lat": 37.36596,
+   "lon": -121.85317,
+   "name": "Valley Health Center East Valley",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 37.01121,
+   "lon": -121.55706,
+   "name": "Valley Health Center Gilroy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3343,
+   "lon": -121.91183,
+   "name": "Valley Health Center Lenzen",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 37.3343,
+   "lon": -121.91183,
+   "name": "Valley Health Center Lenzen",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.39532,
+   "lon": -121.89012,
+   "name": "Valley Health Center Lundy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.36413,
+   "lon": -121.85074,
+   "name": "Valley Health Center McKee",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 37.43212,
+   "lon": -121.90799,
+   "name": "Valley Health Center Milpitas",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 37.31429,
+   "lon": -121.93118,
+   "name": "Valley Health Center San Jose",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3649,
+   "lon": -122.02364,
+   "name": "Valley Health Center Sunnyvale",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 37.30547,
+   "lon": -121.8503,
+   "name": "Valley Health Center Tully",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 37.35966,
+   "lon": -121.84838,
+   "name": "Valley Heatlh Center Alexian",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 37.32131,
+   "lon": -121.88159,
+   "name": "WASHINGTON NEIGHBORHOOD HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32131,
+   "lon": -121.88159,
+   "name": "WASHINGTON NEIGHBORHOOD HLTH",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.31978,
+   "lon": -121.84918,
+   "name": "Yerba Buena SB Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.32655,
+   "lon": -121.9403,
+   "name": "Youth Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 37.3237,
+   "lon": -121.93703,
+   "name": "Youth Health Center SPARK",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  }
+ ]
+}
