@@ -2,6 +2,7 @@
 
     coordinator (LlmAgent, talks to the outreach lead)
      ├─ tools: tract_profile, regional_illness_trend, air_quality_summary
+     ├─ managed MCP: Google's BigQuery MCP server (read-only tools) for ad-hoc data questions
      └─ transfers to: clinic_plan_pipeline (sub-agent, so every agent's events are visible)
           └─ SequentialAgent
                ├─ LoopAgent (max 3 rounds)
@@ -21,6 +22,11 @@ Why three agents and not one:
 
 from google.adk.agents import LlmAgent, LoopAgent, SequentialAgent
 from google.adk.agents.callback_context import CallbackContext
+from google.adk.agents.readonly_context import ReadonlyContext
+from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
+import google.auth
+import google.auth.transport.requests
+import os
 
 from .tools import (
     air_quality_summary,
@@ -34,6 +40,29 @@ from .tools import (
 
 MODEL = "gemini-3.6-flash"
 
+# --------------------------------------------------------------------------- managed MCP server
+# Google's managed remote BigQuery MCP server (enabled with the BigQuery API). Read-only tools
+# only: execute_sql (the one tool that can write) is deliberately left out.
+_bq_creds = None
+
+
+def _bq_mcp_headers(_ctx: ReadonlyContext) -> dict[str, str]:
+    """Fresh OAuth token on every request; access tokens expire after an hour."""
+    global _bq_creds
+    if _bq_creds is None:
+        _bq_creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/bigquery"])
+    if not _bq_creds.valid:
+        _bq_creds.refresh(google.auth.transport.requests.Request())
+    return {"Authorization": f"Bearer {_bq_creds.token}",
+            "x-goog-user-project": os.environ["GOOGLE_CLOUD_PROJECT"]}
+
+
+bigquery_mcp = McpToolset(
+    connection_params=StreamableHTTPConnectionParams(url="https://bigquery.googleapis.com/mcp"),
+    tool_filter=["execute_sql_readonly", "get_table_info", "list_table_ids", "get_dataset_info"],
+    header_provider=_bq_mcp_headers,
+)
+
 
 def _start_plan(callback_context: CallbackContext):
     """Copy the coordinator's request into state, and clear the last run's results."""
@@ -46,6 +75,11 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["audit_verdict"] = "not audited"
     callback_context.state["audit_rounds"] = 0
     callback_context.state["trace"] = []
+    return None
+
+
+def _set_project(callback_context: CallbackContext):
+    callback_context.state["project_id"] = os.environ["GOOGLE_CLOUD_PROJECT"]
     return None
 
 
@@ -218,6 +252,12 @@ never people: you do not screen, triage or advise anyone about their health.
 - For one neighborhood (a census tract ID like 13121010214), use tract_profile.
 - For COVID, flu or RSV, use regional_illness_trend.
 - For air pollution, use air_quality_summary.
+- For any other data question (for example "how many tracts are more than 10 km from a safety-net
+  clinic?" or "which clinics are open the most hours?"), use the BigQuery tools (execute_sql_readonly,
+  get_table_info, list_table_ids) on the dataset `{project_id}.a4i_health`. Tables: burden_tracts,
+  tract_access, care_sites, care_sites_state, shortage_areas, shortage_facilities, disease_weekly,
+  exposure_tracts, and the view van_need_v1. Look at a table's schema with get_table_info before
+  querying it. Never query race or ethnicity: that is the auditor's job, not yours.
 - To explain the current plan, use what is below.
 
 Latest plan: {plan?}
@@ -235,6 +275,7 @@ Rules that matter more than sounding helpful:
   suggest using individual patient records.
 - Be concise. She is busy.
 """,
-    tools=[tract_profile, regional_illness_trend, air_quality_summary],
+    tools=[tract_profile, regional_illness_trend, air_quality_summary, bigquery_mcp],
     sub_agents=[clinic_plan_pipeline],
+    before_agent_callback=_set_project,
 )
