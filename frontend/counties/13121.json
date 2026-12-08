@@ -1,0 +1,506 @@
+{
+ "fips": "13121",
+ "name": "Fulton County, GA",
+ "dataset": "a4i_health",
+ "center": {
+  "lat": 33.8287,
+  "lng": -84.3939
+ },
+ "bounds": {
+  "s": 33.5267,
+  "n": 34.1617,
+  "w": -84.7304,
+  "e": -84.1293
+ },
+ "example_tract": "13121007604",
+ "clinics": [
+  {
+   "hours_per_week": null,
+   "lat": 33.90576,
+   "lon": -84.35409,
+   "name": "CHILDREN'S HEALTHCARE OF ATLANTA AT SCOTTISH RITE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.52628,
+   "lon": -84.66325,
+   "name": "COMMUNITY MEDICAL CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.69829,
+   "lon": -84.37249,
+   "name": "Care Center at Dobbs Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 34.06666,
+   "lon": -84.17639,
+   "name": "EMORY JOHNS CREEK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76929,
+   "lon": -84.38554,
+   "name": "EMORY UNIVERSITY HOSPITAL MIDTOWN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75179,
+   "lon": -84.38193,
+   "name": "GRADY MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 33.76084,
+   "lon": -84.41094,
+   "name": "HEAL @ Hollis Innovation Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75318,
+   "lon": -84.47247,
+   "name": "HEALING COMMUNITY CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75964,
+   "lon": -84.4104,
+   "name": "HEALING COMMUNITY CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75567,
+   "lon": -84.52587,
+   "name": "HEALING COMMUNITY CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76084,
+   "lon": -84.41094,
+   "name": "HEALING COMMUNITY CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.72663,
+   "lon": -84.51625,
+   "name": "HEALing Community Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.73851,
+   "lon": -84.42692,
+   "name": "Healing Community Center - Abernathy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.77214,
+   "lon": -84.43949,
+   "name": "KIPP WOODSON PARK ACADEMY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75411,
+   "lon": -84.38852,
+   "name": "MEDCURA HEALTH INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.77214,
+   "lon": -84.43949,
+   "name": "MERIDIAN EDUCATION RESOURCE GROUP, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.81301,
+   "lon": -84.39381,
+   "name": "MedCura Buckhead",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.76929,
+   "lon": -84.38554,
+   "name": "MedCura Midtown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 35.0,
+   "lat": 33.77214,
+   "lon": -84.43949,
+   "name": "MedCura Whitefoord (Kipp Woodson Park)",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 33.75107,
+   "lon": -84.37448,
+   "name": "Mercy Care Decatur Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 33.76205,
+   "lon": -84.43067,
+   "name": "Mercy Care at City of Refuge",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 33.74763,
+   "lon": -84.39452,
+   "name": "Mercy Care at Gateway Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.75964,
+   "lon": -84.4104,
+   "name": "Mercy Care at Neighborhood Union",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 7.5,
+   "lat": 33.77287,
+   "lon": -84.40257,
+   "name": "Mercy Care at Salvation Army",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.90847,
+   "lon": -84.35399,
+   "name": "NORTHSIDE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.81301,
+   "lon": -84.39381,
+   "name": "OAKHURST MEDICAL CENTERS, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76929,
+   "lon": -84.38554,
+   "name": "OAKHURST MEDICAL CENTERS, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.80882,
+   "lon": -84.39511,
+   "name": "PIEDMONT HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.80882,
+   "lon": -84.39511,
+   "name": "PIEDMONT HOSPITAL, INC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.80882,
+   "lon": -84.39511,
+   "name": "REHABILITATION HOSPITAL OF ATLANTA",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76205,
+   "lon": -84.43067,
+   "name": "SAINT JOSEPH MERCY CARE - CITY OF REFUGE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.90894,
+   "lon": -84.34976,
+   "name": "SAINT JOSEPH'S HOSPITAL OF ATLANTA, INC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.74763,
+   "lon": -84.39452,
+   "name": "SAINT JOSEPH'S MERCY CARE - GATEWAY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76392,
+   "lon": -84.3861,
+   "name": "SAINT JOSEPH'S MERCY CARE-THE IMPERIAL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.77385,
+   "lon": -84.38314,
+   "name": "SELECT SPECIALTY HOSPITAL - MIDTOWN ATLANTA, LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.80992,
+   "lon": -84.39362,
+   "name": "SHEPHERD CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.67766,
+   "lon": -84.35767,
+   "name": "SOUTHSIDE MEDICAL CENTER - East Point Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 33.72632,
+   "lon": -84.3919,
+   "name": "SOUTHSIDE MEDICAL CENTER - Main Center / Corporate HQ",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.69829,
+   "lon": -84.37249,
+   "name": "SOUTHSIDE MEDICAL CENTER AT DOBBS ELEMENTARY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.68952,
+   "lon": -84.36635,
+   "name": "SOUTHSIDE MEDICAL CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.75107,
+   "lon": -84.37448,
+   "name": "ST JOSEPH MERCY CARE SERVICES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.6811,
+   "lon": -84.42486,
+   "name": "SUBSTANCE ABUSE OFFICE-SOUTHSIDE MEDICAL CTR INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.68952,
+   "lon": -84.36635,
+   "name": "Southside Medical Center School Based Health Center at Kipp Vision",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 33.73668,
+   "lon": -84.41639,
+   "name": "THE FAMILY HEALTH CENTER AT WEST END",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76929,
+   "lon": -84.38554,
+   "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.7224,
+   "lon": -84.50848,
+   "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.61202,
+   "lon": -84.47327,
+   "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.72573,
+   "lon": -84.39664,
+   "name": "THOMASVILLE OFFICE-SOUTH MEDICAL CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.59293,
+   "lon": -84.51764,
+   "name": "The Family Health Center at Banneker School-Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.6566,
+   "lon": -84.45639,
+   "name": "The Family Health Center at College Park School-Based",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.91672,
+   "lon": -84.38585,
+   "name": "The Family Health Center at Lake Forest",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.76929,
+   "lon": -84.38554,
+   "name": "The Family Health Center of GA dba Georgia Center for Women at Peachtree",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 33.57237,
+   "lon": -84.48062,
+   "name": "The Family Health Centers at Love T. Nolan School Base",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.70611,
+   "lon": -84.43296,
+   "name": "US ARMY HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.71244,
+   "lon": -84.36794,
+   "name": "US PENITENTIARY HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 34.06293,
+   "lon": -84.31993,
+   "name": "WELLSTAR NORTH FULTON MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.76327,
+   "lon": -84.5095,
+   "name": "WEST END MEDICAL CENTER AT ADAMSVILLE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.73672,
+   "lon": -84.41625,
+   "name": "WEST END MEDICAL CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 33.52539,
+   "lon": -84.66578,
+   "name": "YOURTOWN HEALTH QUICKCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 33.52627,
+   "lon": -84.66327,
+   "name": "YourTown Health",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 33.52539,
+   "lon": -84.66578,
+   "name": "YourTown Health QuickCare",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  }
+ ]
+}

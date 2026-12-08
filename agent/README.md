@@ -179,7 +179,7 @@ challenge.
 
 ## The four questions judges look for
 
-They are printed in the README too, so you have had them all day. Answer them in the deck or the
+They are printed in [CHALLENGE.md](../CHALLENGE.md) too, so you have had them all day. Answer them in the deck or the
 pitch video; nobody will ask them at a keyboard.
 
 1. **Delete any one agent. Does the answer get worse?** If not, that agent was decoration. The
@@ -191,5 +191,5 @@ pitch video; nobody will ask them at a keyboard.
 4. **Show me the point where your system rejected its own first answer.** This is the one that
    separates a good team from a winning one.
 
-See the README for the nine data defects and the county-by-county warnings, and section 13 of the
+See [CHALLENGE.md](../CHALLENGE.md) for the nine data defects and the county-by-county warnings, and section 13 of the
 notebook for the same API notes in context.

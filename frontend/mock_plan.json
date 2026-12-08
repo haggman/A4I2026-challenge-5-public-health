@@ -1,0 +1,790 @@
+{
+  "_note": "MOCK for the front end. Every number comes from real queries on a4i_health (van_need_v1 + sql/equity_audit.sql) on 2026-12-08. Trace summaries describe a swap we actually computed; the live agents will write their own wording. The flyer text is placeholder until the communicator agent exists.",
+  "county": {
+    "name": "Fulton County, GA",
+    "fips": "13121",
+    "tracts": 326,
+    "population": 1066710,
+    "center": {
+      "lat": 33.79,
+      "lon": -84.47
+    }
+  },
+  "month": "January 2027",
+  "stops": [
+    {
+      "date": "2027-01-02",
+      "geo_id": "13121007604",
+      "lat": 33.70106,
+      "lon": -84.46547,
+      "total_pop": 3191,
+      "approx_uninsured_people": 632,
+      "pct_uninsured_18_64": 19.8,
+      "pct_checkup": 79.2,
+      "pct_no_vehicle": 33.3,
+      "pct_age_65_plus": 6.0,
+      "km_to_safety_net": 4.6,
+      "km_to_any_care": 3.06,
+      "need_score": 0.77,
+      "barrier_score": 0.75,
+      "van_score": 0.76,
+      "reason": "About 1 in 5 working-age adults uninsured and a third of households have no car, 4.6 km from the nearest clinic that takes uninsured patients."
+    },
+    {
+      "date": "2027-01-09",
+      "geo_id": "13121007400",
+      "lat": 33.67892,
+      "lon": -84.40711,
+      "total_pop": 3141,
+      "approx_uninsured_people": 722,
+      "pct_uninsured_18_64": 23.0,
+      "pct_checkup": 79.9,
+      "pct_no_vehicle": 31.8,
+      "pct_age_65_plus": 23.8,
+      "km_to_safety_net": 3.86,
+      "km_to_any_care": 3.85,
+      "need_score": 0.79,
+      "barrier_score": 0.7,
+      "van_score": 0.74,
+      "reason": "Highest uninsured rate of the four stops (23%), a third of households without a car, and the plan's oldest tract (24% aged 65+)."
+    },
+    {
+      "date": "2027-01-16",
+      "geo_id": "13121010214",
+      "lat": 33.98514,
+      "lon": -84.35471,
+      "total_pop": 1938,
+      "approx_uninsured_people": 271,
+      "pct_uninsured_18_64": 14.0,
+      "pct_checkup": 79.2,
+      "pct_no_vehicle": 43.3,
+      "pct_age_65_plus": 21.5,
+      "km_to_safety_net": 8.13,
+      "km_to_any_care": 8.13,
+      "need_score": 0.63,
+      "barrier_score": 0.83,
+      "van_score": 0.73,
+      "reason": "43% of households have no car and the nearest clinic that takes uninsured patients is 8.1 km away. 22% of residents are 65+. Added after the audit."
+    },
+    {
+      "date": "2027-01-23",
+      "geo_id": "13121008701",
+      "lat": 33.79997,
+      "lon": -84.47278,
+      "total_pop": 3333,
+      "approx_uninsured_people": 590,
+      "pct_uninsured_18_64": 17.7,
+      "pct_checkup": 79.2,
+      "pct_no_vehicle": 28.6,
+      "pct_age_65_plus": 10.4,
+      "km_to_safety_net": 4.36,
+      "km_to_any_care": 4.36,
+      "need_score": 0.74,
+      "barrier_score": 0.73,
+      "van_score": 0.73,
+      "reason": "18% uninsured, 29% without a car, and at least 5 km from every other stop, so it covers a different part of the county."
+    }
+  ],
+  "rejected_stops": [
+    {
+      "geo_id": "13121011430",
+      "lat": 34.02759,
+      "lon": -84.32582,
+      "total_pop": 4338,
+      "approx_uninsured_people": 1080,
+      "pct_uninsured_18_64": 24.9,
+      "pct_checkup": 70.7,
+      "pct_no_vehicle": 7.1,
+      "pct_age_65_plus": 2.2,
+      "km_to_safety_net": 13.51,
+      "km_to_any_care": 3.89,
+      "need_score": 0.84,
+      "barrier_score": 0.63,
+      "van_score": 0.74,
+      "reason": "Highest uninsured count (~1,080) and 13.5 km from safety-net care, but only 7% of households lack a car and 2% are 65+.",
+      "rejected_by": "auditor",
+      "why": "Swapped out to reach older residents; the plan was under-reaching people aged 65+."
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "agent": "planner",
+      "action": "proposed",
+      "state_key": "plan_v1",
+      "summary": "Ranked 326 tracts by need (uninsured, missed checkups, chronic illness) and barrier (distance to a clinic that takes uninsured patients x no-car share). Picked the top 4 at least 5 km apart: 007604, 007400, 011430, 008701."
+    },
+    {
+      "step": 2,
+      "agent": "auditor",
+      "action": "rejected",
+      "state_key": "audit_v1",
+      "summary": "Plan reaches poorer, less-insured, less-car-owning tracts as intended, but only 9.8% of its residents are 65+ vs 12.3% county-wide. The uninsured measure covers ages 18-64, so older residents are invisible to it. Send back."
+    },
+    {
+      "step": 3,
+      "agent": "planner",
+      "action": "revised",
+      "state_key": "plan_v2",
+      "summary": "Swapped 011430 (only 7% no car, 2% aged 65+) for 010214 (43% no car, 22% aged 65+, 8.1 km from safety-net care). Average van score barely changes (0.745 to 0.743)."
+    },
+    {
+      "step": 4,
+      "agent": "auditor",
+      "action": "approved",
+      "state_key": "audit_v2",
+      "summary": "65+ share now 15.0% vs 12.3% county-wide; no-car share 33.5% vs 10.4%. Trade-off: uninsured share drops from 21.6% to 18.9% and the plan reaches about 2,432 fewer residents. Approved, with that trade-off stated."
+    },
+    {
+      "step": 5,
+      "agent": "communicator",
+      "action": "wrote",
+      "state_key": "flyer",
+      "summary": "Wrote a plain-language flyer in English and Spanish for each stop."
+    }
+  ],
+  "audit": {
+    "first_plan": {
+      "plan": {
+        "avg_km_to_safety_net": 6.6,
+        "pct_age_65_plus": 9.8,
+        "pct_asian": 0.6,
+        "pct_black": 63.6,
+        "pct_hispanic": 25.4,
+        "pct_no_vehicle": 23.4,
+        "pct_uninsured_18_64": 21.6,
+        "pct_white": 6.8,
+        "people": 15616.0,
+        "pop_weighted_median_income": 29347.0,
+        "tracts": 4.0,
+        "tracts_missing_income": 1.0
+      },
+      "county": {
+        "avg_km_to_safety_net": 6.8,
+        "pct_age_65_plus": 12.3,
+        "pct_asian": 7.3,
+        "pct_black": 43.1,
+        "pct_hispanic": 7.2,
+        "pct_no_vehicle": 10.4,
+        "pct_uninsured_18_64": 10.9,
+        "pct_white": 39.3,
+        "people": 1051550.0,
+        "pop_weighted_median_income": 62220.0,
+        "tracts": 326.0,
+        "tracts_missing_income": 188.0
+      }
+    },
+    "final_plan": {
+      "plan": {
+        "avg_km_to_safety_net": 5.2,
+        "pct_age_65_plus": 15.0,
+        "pct_asian": 1.0,
+        "pct_black": 69.4,
+        "pct_hispanic": 15.6,
+        "pct_no_vehicle": 33.5,
+        "pct_uninsured_18_64": 18.9,
+        "pct_white": 12.2,
+        "people": 13184.0,
+        "pop_weighted_median_income": 29347.0,
+        "tracts": 4.0,
+        "tracts_missing_income": 1.0
+      },
+      "county": {
+        "avg_km_to_safety_net": 6.8,
+        "pct_age_65_plus": 12.3,
+        "pct_asian": 7.3,
+        "pct_black": 43.1,
+        "pct_hispanic": 7.2,
+        "pct_no_vehicle": 10.4,
+        "pct_uninsured_18_64": 10.9,
+        "pct_white": 39.3,
+        "people": 1051550.0,
+        "pop_weighted_median_income": 62220.0,
+        "tracts": 326.0,
+        "tracts_missing_income": 188.0
+      }
+    },
+    "caveats": "Race/ethnicity and income are ACS 2016-2020 5-year sample estimates at census tract level. Median income is missing for 188 of 326 county tracts and 1 of 4 plan tracts in the public ACS table. Race was never an input to the plan; it is used only here, by the auditor."
+  },
+  "limits": [
+    {
+      "claim": "Uninsured, checkup and chronic illness rates",
+      "scale": "census tract",
+      "kind": "modeled",
+      "note": "CDC PLACES estimates, not counts. Two tracts a point apart may be the same."
+    },
+    {
+      "claim": "Distance to care",
+      "scale": "point to tract center",
+      "kind": "measured",
+      "note": "Straight-line km, not travel time, to federally recognized sites only. Free and county clinics are missing, so these are upper bounds."
+    },
+    {
+      "claim": "Respiratory illness trends",
+      "scale": "4-county Health Service Area",
+      "kind": "measured",
+      "note": "Shared with Clayton, DeKalb and Gwinnett. Says nothing about a single neighborhood."
+    },
+    {
+      "claim": "Air pollution (PM2.5)",
+      "scale": "12 km grid",
+      "kind": "modeled",
+      "note": "Varies only 5% across the county, so it is not used to rank neighborhoods."
+    },
+    {
+      "claim": "Federal shortage areas",
+      "scale": "county",
+      "kind": "designation",
+      "note": "Fulton has none: all 99 designations are proposed for withdrawal. No signal is not no problem."
+    },
+    {
+      "claim": "Transportation",
+      "scale": "census tract",
+      "kind": "measured",
+      "note": "Uses households without a vehicle. Whether people can get a ride is not in the loaded data."
+    }
+  ],
+  "clinics": [
+    {
+      "name": "CHILDREN'S HEALTHCARE OF ATLANTA AT SCOTTISH RITE",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.90576,
+      "lon": -84.35409,
+      "hours_per_week": null
+    },
+    {
+      "name": "US ARMY HOSP",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.70611,
+      "lon": -84.43296,
+      "hours_per_week": null
+    },
+    {
+      "name": "US PENITENTIARY HOSP",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.71352,
+      "lon": -84.36775,
+      "hours_per_week": null
+    },
+    {
+      "name": "THOMASVILLE OFFICE-SOUTH MEDICAL CENTER INC",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.72573,
+      "lon": -84.39664,
+      "hours_per_week": null
+    },
+    {
+      "name": "OAKHURST MEDICAL CENTERS, INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.81296,
+      "lon": -84.39249,
+      "hours_per_week": null
+    },
+    {
+      "name": "SAINT JOSEPH'S MERCY CARE - GATEWAY",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.74736,
+      "lon": -84.39418,
+      "hours_per_week": null
+    },
+    {
+      "name": "SAINT JOSEPH MERCY CARE - CITY OF REFUGE",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.7635,
+      "lon": -84.43066,
+      "hours_per_week": null
+    },
+    {
+      "name": "HEALING COMMUNITY CENTER",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.75567,
+      "lon": -84.52587,
+      "hours_per_week": null
+    },
+    {
+      "name": "MEDCURA HEALTH INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.75411,
+      "lon": -84.38852,
+      "hours_per_week": null
+    },
+    {
+      "name": "WEST END MEDICAL CENTERS",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.73672,
+      "lon": -84.41625,
+      "hours_per_week": null
+    },
+    {
+      "name": "ST JOSEPH MERCY CARE SERVICES",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.75107,
+      "lon": -84.37448,
+      "hours_per_week": null
+    },
+    {
+      "name": "SOUTHSIDE MEDICAL CENTER, INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.68952,
+      "lon": -84.36635,
+      "hours_per_week": null
+    },
+    {
+      "name": "HEALING COMMUNITY CENTER",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.75318,
+      "lon": -84.47247,
+      "hours_per_week": null
+    },
+    {
+      "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.72192,
+      "lon": -84.50839,
+      "hours_per_week": null
+    },
+    {
+      "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.61202,
+      "lon": -84.47327,
+      "hours_per_week": null
+    },
+    {
+      "name": "YOURTOWN HEALTH QUICKCARE",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.52518,
+      "lon": -84.66585,
+      "hours_per_week": null
+    },
+    {
+      "name": "MERIDIAN EDUCATION RESOURCE GROUP, INC",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.77214,
+      "lon": -84.43949,
+      "hours_per_week": null
+    },
+    {
+      "name": "COMMUNITY MEDICAL CENTER",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.52626,
+      "lon": -84.66321,
+      "hours_per_week": null
+    },
+    {
+      "name": "SAINT JOSEPH'S MERCY CARE-THE IMPERIAL",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.76392,
+      "lon": -84.3861,
+      "hours_per_week": null
+    },
+    {
+      "name": "HEALING COMMUNITY CENTER",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.76084,
+      "lon": -84.41094,
+      "hours_per_week": null
+    },
+    {
+      "name": "SUBSTANCE ABUSE OFFICE-SOUTHSIDE MEDICAL CTR INC",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.67766,
+      "lon": -84.35767,
+      "hours_per_week": null
+    },
+    {
+      "name": "OAKHURST MEDICAL CENTERS, INC.",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.76883,
+      "lon": -84.38528,
+      "hours_per_week": null
+    },
+    {
+      "name": "WEST END MEDICAL CENTER AT ADAMSVILLE",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.76327,
+      "lon": -84.5095,
+      "hours_per_week": null
+    },
+    {
+      "name": "SOUTHSIDE MEDICAL CENTER AT DOBBS ELEMENTARY",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.69889,
+      "lon": -84.37175,
+      "hours_per_week": null
+    },
+    {
+      "name": "THE FAMILY HEALTH CENTERS OF GEORGIA, INC",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.76883,
+      "lon": -84.38528,
+      "hours_per_week": null
+    },
+    {
+      "name": "HEALING COMMUNITY CENTER",
+      "site_kind": "FQHC",
+      "safety_net": true,
+      "lat": 33.75976,
+      "lon": -84.40997,
+      "hours_per_week": null
+    },
+    {
+      "name": "SELECT SPECIALTY HOSPITAL - MIDTOWN ATLANTA, LLC",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.77385,
+      "lon": -84.38314,
+      "hours_per_week": null
+    },
+    {
+      "name": "SHEPHERD CENTER",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.80992,
+      "lon": -84.39362,
+      "hours_per_week": null
+    },
+    {
+      "name": "REHABILITATION HOSPITAL OF ATLANTA",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.80882,
+      "lon": -84.39511,
+      "hours_per_week": null
+    },
+    {
+      "name": "NORTHSIDE HOSPITAL",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.907,
+      "lon": -84.35184,
+      "hours_per_week": null
+    },
+    {
+      "name": "EMORY UNIVERSITY HOSPITAL MIDTOWN",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.76929,
+      "lon": -84.38554,
+      "hours_per_week": null
+    },
+    {
+      "name": "WELLSTAR NORTH FULTON MEDICAL CENTER",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 34.06231,
+      "lon": -84.32048,
+      "hours_per_week": null
+    },
+    {
+      "name": "EMORY JOHNS CREEK HOSPITAL",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 34.06696,
+      "lon": -84.17615,
+      "hours_per_week": null
+    },
+    {
+      "name": "SAINT JOSEPH'S HOSPITAL OF ATLANTA, INC",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.9099,
+      "lon": -84.34999,
+      "hours_per_week": null
+    },
+    {
+      "name": "PIEDMONT HOSPITAL, INC",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.80882,
+      "lon": -84.39511,
+      "hours_per_week": null
+    },
+    {
+      "name": "GRADY MEMORIAL HOSPITAL",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.75228,
+      "lon": -84.38244,
+      "hours_per_week": null
+    },
+    {
+      "name": "PIEDMONT HOSPITAL",
+      "site_kind": "Hospital",
+      "safety_net": false,
+      "lat": 33.80882,
+      "lon": -84.39511,
+      "hours_per_week": null
+    },
+    {
+      "name": "Healing Community Center- Mobile Unit",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.72663,
+      "lon": -84.51625,
+      "hours_per_week": 4.0
+    },
+    {
+      "name": "YourTown Health Medical, Dental, and Behavioral Health Clinic",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.52539,
+      "lon": -84.66578,
+      "hours_per_week": 5.0
+    },
+    {
+      "name": "Mercy Care at Salvation Army",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.77287,
+      "lon": -84.40257,
+      "hours_per_week": 7.5
+    },
+    {
+      "name": "Miles Elementary School",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.75567,
+      "lon": -84.52587,
+      "hours_per_week": 8.0
+    },
+    {
+      "name": "HEAL @ Hollis Innovation Academy",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.76084,
+      "lon": -84.41094,
+      "hours_per_week": 8.0
+    },
+    {
+      "name": "MedCura Whitefoord (Kipp Woodson Park)",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.77213,
+      "lon": -84.43944,
+      "hours_per_week": 35.0
+    },
+    {
+      "name": "MedCura Midtown",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.76929,
+      "lon": -84.38554,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "The Family Health Centers at Love T. Nolan School Base",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.57237,
+      "lon": -84.48062,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Mobile Sprinter Medical Unit",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.73672,
+      "lon": -84.41625,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "The Family Health Center at Banneker School-Based Health Center",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.59293,
+      "lon": -84.51764,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "MedCura Buckhead",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.81301,
+      "lon": -84.39381,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "SOUTHSIDE MEDICAL CENTER - Mobile Medical Clinic",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.72632,
+      "lon": -84.3919,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Care Center at Dobbs Elementary",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.69829,
+      "lon": -84.37249,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "The Family Health Center of GA dba Georgia Center for Women at Peachtree",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.76929,
+      "lon": -84.38554,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "The Family Health Center at College Park School-Based",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.6566,
+      "lon": -84.45639,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Mobile Medical and Dental Unit",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.73672,
+      "lon": -84.41625,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Mobile Sprinter Medical Unit II",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.73672,
+      "lon": -84.41625,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "HEALing Community Center",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.72663,
+      "lon": -84.51625,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Southside Medical Center School Based Health Center at Kipp Vision",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.68952,
+      "lon": -84.36635,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "The Family Health Center at Lake Forest",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.91672,
+      "lon": -84.38585,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "SOUTHSIDE MEDICAL CENTER - East Point Clinic",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.67766,
+      "lon": -84.35767,
+      "hours_per_week": 40.0
+    },
+    {
+      "name": "Mercy Care at Gateway Center",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.74763,
+      "lon": -84.39452,
+      "hours_per_week": 42.5
+    },
+    {
+      "name": "THE FAMILY HEALTH CENTER AT WEST END",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.73672,
+      "lon": -84.41625,
+      "hours_per_week": 44.0
+    },
+    {
+      "name": "Mercy Care at City of Refuge",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.76205,
+      "lon": -84.43067,
+      "hours_per_week": 45.0
+    },
+    {
+      "name": "YourTown Health",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.52628,
+      "lon": -84.66325,
+      "hours_per_week": 50.0
+    },
+    {
+      "name": "Mercy Care Decatur Street",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.75107,
+      "lon": -84.37448,
+      "hours_per_week": 50.0
+    },
+    {
+      "name": "YourTown Health QuickCare",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.52539,
+      "lon": -84.66578,
+      "hours_per_week": 50.0
+    },
+    {
+      "name": "Mercy Care Mobile",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.75107,
+      "lon": -84.37448,
+      "hours_per_week": 52.5
+    },
+    {
+      "name": "Mercy Care Mobile 2",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.75107,
+      "lon": -84.37448,
+      "hours_per_week": 52.5
+    },
+    {
+      "name": "SOUTHSIDE MEDICAL CENTER - Main Center / Corporate HQ",
+      "site_kind": "Health Center site",
+      "safety_net": true,
+      "lat": 33.72632,
+      "lon": -84.3919,
+      "hours_per_week": 64.0
+    }
+  ],
+  "flyer": {
+    "_note": "PLACEHOLDER until the communicator agent writes it. Parking spots are not chosen yet.",
+    "en": "Free health check-ups are coming to your neighborhood! A nurse will check blood pressure and blood sugar. No insurance needed. No appointment needed. Saturday, January 16, 10am to 2pm, at [parking spot]. Questions? Call [number].",
+    "es": "¡Chequeos de salud gratis en su vecindario! Una enfermera revisará su presión arterial y su azúcar en la sangre. No necesita seguro médico. No necesita cita. Sábado 16 de enero, de 10am a 2pm, en [lugar]. ¿Preguntas? Llame al [número]."
+  }
+}

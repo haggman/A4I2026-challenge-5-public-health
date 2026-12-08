@@ -22,3 +22,9 @@ Thumbs.db
 # Local data
 *.parquet
 *.csv.gz
+
+# Front end: local settings (Maps API key)
+frontend/config.local.js
+
+# ADK local session store (adk web / api_server)
+.adk/

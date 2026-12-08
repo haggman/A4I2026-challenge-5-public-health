@@ -1,0 +1,1954 @@
+{
+ "fips": "36005",
+ "name": "Bronx County, NY",
+ "dataset": "a4i_health_bronx_ny",
+ "center": {
+  "lat": 40.8508,
+  "lng": -73.8799
+ },
+ "bounds": {
+  "s": 40.7929,
+  "n": 40.9139,
+  "w": -73.9302,
+  "e": -73.7864
+ },
+ "example_tract": "36005022000",
+ "clinics": [
+  {
+   "hours_per_week": 51.0,
+   "lat": 40.84227,
+   "lon": -73.89007,
+   "name": "770 East 176 Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85705,
+   "lon": -73.8433,
+   "name": "ACCESS COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82197,
+   "lon": -73.89121,
+   "name": "ADOLESCENT HEALTH AND WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83943,
+   "lon": -73.84142,
+   "name": "AHRC HEALTH CARE INC 6606",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 40.82197,
+   "lon": -73.89121,
+   "name": "Adolescent Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.88795,
+   "lon": -73.85269,
+   "name": "Albert Tuitt Educational Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 40.89924,
+   "lon": -73.85798,
+   "name": "Ana's Place",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 40.81934,
+   "lon": -73.89584,
+   "name": "Archcare - St. Vincent de Paul Residence",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81914,
+   "lon": -73.88926,
+   "name": "BELLA VISTA COMM HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 40.81934,
+   "lon": -73.88938,
+   "name": "BELLA VISTA HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82317,
+   "lon": -73.90948,
+   "name": "BORICUA COMM HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81525,
+   "lon": -73.91531,
+   "name": "BRIGHTPOINT HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.844,
+   "lon": -73.91671,
+   "name": "BRIGHTPOINT HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81572,
+   "lon": -73.92547,
+   "name": "BRIGHTPOINT HEALTH  AT CITIWIDE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83927,
+   "lon": -73.84341,
+   "name": "BRIGHTPOINT WESTCHESTER SQUARE CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81454,
+   "lon": -73.92125,
+   "name": "BRONX CARE AT 3RD AVENUE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86057,
+   "lon": -73.89778,
+   "name": "BRONX CARE AT POE MED AND DENTA CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83895,
+   "lon": -73.89939,
+   "name": "BRONX CARE CROTONA PARK FAMILY PRACTICE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83579,
+   "lon": -73.88538,
+   "name": "BRONX CARE MID BX DESPARADOS FAM PRACTICE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83491,
+   "lon": -73.92843,
+   "name": "BRONX CARE OGDEN FAM MED AND DENTAL CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84635,
+   "lon": -73.91003,
+   "name": "BRONX DENTAL CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84879,
+   "lon": -73.83936,
+   "name": "BRONX PSYCHIATRIC CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8433,
+   "lon": -73.90977,
+   "name": "BRONXCARE HEALTH & WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83166,
+   "lon": -73.90353,
+   "name": "BRONXCARE HOSPITAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81761,
+   "lon": -73.89799,
+   "name": "Banana Kelly HS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.81911,
+   "lon": -73.88929,
+   "name": "Bella Vista Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 40.82317,
+   "lon": -73.90948,
+   "name": "Boricua Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81939,
+   "lon": -73.90104,
+   "name": "Bronx Health Collective @ 853 Longwood Ave",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 40.82066,
+   "lon": -73.90143,
+   "name": "Bronx Health Collective @ 871 Prospect Ave",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 40.8207,
+   "lon": -73.90098,
+   "name": "Bronx Health Collective @ 890 Prospect Ave",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 39.0,
+   "lat": 40.83657,
+   "lon": -73.92257,
+   "name": "Bronx Medical and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82285,
+   "lon": -73.89798,
+   "name": "Bronx Regional High School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.5,
+   "lat": 40.84354,
+   "lon": -73.91147,
+   "name": "BronxCare Ambulatory Care Network",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 40.84635,
+   "lon": -73.91003,
+   "name": "BronxCare Center for Physical Rehabilitation",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 40.84635,
+   "lon": -73.91003,
+   "name": "BronxCare Dental Services",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 40.83792,
+   "lon": -73.88371,
+   "name": "BronxCare Dr. Martin Luther King Jr. @ 174th Street Medical Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.5,
+   "lat": 40.83123,
+   "lon": -73.90271,
+   "name": "BronxCare Dr. Martin Luther King. Jr. Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.5,
+   "lat": 40.83166,
+   "lon": -73.90353,
+   "name": "BronxCare Fulton Family Medicine Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84362,
+   "lon": -73.91026,
+   "name": "BronxCare Health Integrated Services System Inc.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.8433,
+   "lon": -73.90977,
+   "name": "BronxCare Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.86057,
+   "lon": -73.89778,
+   "name": "BronxCare Medical and Dental at Poe",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84362,
+   "lon": -73.91026,
+   "name": "BronxCare Neurology",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83491,
+   "lon": -73.92843,
+   "name": "BronxCare Ogden Family Medical and Dental Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84412,
+   "lon": -73.9096,
+   "name": "BronxCare Pediatric Specialty Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83166,
+   "lon": -73.90353,
+   "name": "BronxCare Psychiatric Adult Outpatient Practice 1",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 40.81441,
+   "lon": -73.92091,
+   "name": "BronxCare Third Avenue Medical and Dental Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84781,
+   "lon": -73.84426,
+   "name": "CALVARY HOSPITAL INC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8053,
+   "lon": -73.91343,
+   "name": "CARE FOR THE HOMELESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.88546,
+   "lon": -73.87896,
+   "name": "CARE FOR THE HOMELESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81697,
+   "lon": -73.92269,
+   "name": "CARE FOR THE HOMELESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84271,
+   "lon": -73.84244,
+   "name": "CARE FOR THE HOMELESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81683,
+   "lon": -73.88982,
+   "name": "CARE FOR THE HOMELESS - THE LIVING ROOM",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82818,
+   "lon": -73.90574,
+   "name": "CARE FOR THE HOMELESS 9361",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8053,
+   "lon": -73.91343,
+   "name": "CARE FOR THE HOMELESS 9367",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84632,
+   "lon": -73.91965,
+   "name": "CARE FOR THE HOMELESS 9368",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8506,
+   "lon": -73.91069,
+   "name": "CARE FOR THE HOMELESS MED CLINIC AT SUSANS PLACE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86586,
+   "lon": -73.88665,
+   "name": "CARE FOR THE HOMELESS PART OF THE SOLUTION",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.8495,
+   "lon": -73.91575,
+   "name": "CIS 303: Leadership & Community Service Academy/232",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82223,
+   "lon": -73.91056,
+   "name": "COMMUNITY HEALTH PROJECT INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8231,
+   "lon": -73.89533,
+   "name": "COMMUNITY HEALTHCARE NETWORK INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 40.81596,
+   "lon": -73.91651,
+   "name": "Callen-Lorde Bronx",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84269,
+   "lon": -73.84242,
+   "name": "Care Found Here: Blondell Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.5,
+   "lat": 40.8167,
+   "lon": -73.92068,
+   "name": "Casa Maria Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83429,
+   "lon": -73.85239,
+   "name": "Castle Hill Family Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 40.84447,
+   "lon": -73.90593,
+   "name": "Claremont Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 40.84614,
+   "lon": -73.90431,
+   "name": "Clay Avenue Health Center, Floor 1",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.84524,
+   "lon": -73.84548,
+   "name": "Comprehensive Family Care Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.82528,
+   "lon": -73.91699,
+   "name": "Comprehensive Health Care Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84278,
+   "lon": -73.92575,
+   "name": "DAMIAN FAMILY CARE CENTERS INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.88146,
+   "lon": -73.88693,
+   "name": "DeWitt Clinton High School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 73.0,
+   "lat": 40.82505,
+   "lon": -73.89213,
+   "name": "El Nuevo San Juan Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83166,
+   "lon": -73.90353,
+   "name": "FULTON FAMILY MEDICINE CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 54.0,
+   "lat": 40.86077,
+   "lon": -73.89011,
+   "name": "Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83122,
+   "lon": -73.88673,
+   "name": "Fannie Lou Hamer M.S./P.S. 66",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 40.82818,
+   "lon": -73.90574,
+   "name": "Franklin Avenue Women's Shelter",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 40.84066,
+   "lon": -73.89115,
+   "name": "HELP CROTONA",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 40.83903,
+   "lon": -73.91036,
+   "name": "HELP MORRIS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81525,
+   "lon": -73.91531,
+   "name": "HUB CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83927,
+   "lon": -73.84341,
+   "name": "HUDSON RIVER HEALTHCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84409,
+   "lon": -73.91652,
+   "name": "HUDSON RIVER HEALTHCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81572,
+   "lon": -73.92547,
+   "name": "HUDSON RIVER HEATHCARE INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.87412,
+   "lon": -73.83312,
+   "name": "Harry S. Truman HS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.87428,
+   "lon": -73.85767,
+   "name": "Health Center at Gunhill",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81555,
+   "lon": -73.93044,
+   "name": "Health Opportunities HS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82035,
+   "lon": -73.85814,
+   "name": "INSTITUTE FOR FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84993,
+   "lon": -73.9145,
+   "name": "INSTITUTE FOR URBAN FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83649,
+   "lon": -73.91904,
+   "name": "INSTITUTE FOR URBAN FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8496,
+   "lon": -73.90915,
+   "name": "INSTITUTE FOR URBAN FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.844,
+   "lon": -73.91671,
+   "name": "INWOOD CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.82209,
+   "lon": -73.89404,
+   "name": "IS 217",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83607,
+   "lon": -73.8906,
+   "name": "IS 98",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 40.83943,
+   "lon": -73.84142,
+   "name": "Institute for Family Health at Westchester Square",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81024,
+   "lon": -73.91787,
+   "name": "International Community HS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85711,
+   "lon": -73.84745,
+   "name": "JACOBI MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83199,
+   "lon": -73.87754,
+   "name": "JAMES MONROE ANNEX",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82159,
+   "lon": -73.90319,
+   "name": "JANE ADAMS VOCATIONAL HS",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82303,
+   "lon": -73.92138,
+   "name": "JHS 151",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81497,
+   "lon": -73.91229,
+   "name": "JHS 162 - Lola Rodriguez de Tio (x162 Campus)",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 40.8053,
+   "lon": -73.91343,
+   "name": "Jackson Avenue Family Residence",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 35.0,
+   "lat": 40.82502,
+   "lon": -73.87377,
+   "name": "James Kieran School Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83199,
+   "lon": -73.87754,
+   "name": "James Monroe Annex",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 40.88546,
+   "lon": -73.87896,
+   "name": "Jerome Avenue Men's Shelter Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84447,
+   "lon": -73.90593,
+   "name": "LA CASA DE SALUD INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81754,
+   "lon": -73.9241,
+   "name": "LINCOLN MEDICAL & MENTAL HEALTH CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 40.82292,
+   "lon": -73.90006,
+   "name": "La Casa de Salud, Inc.",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81546,
+   "lon": -73.88556,
+   "name": "M.S. 424",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83456,
+   "lon": -73.90365,
+   "name": "MARTIN LUTHER KING JR HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83912,
+   "lon": -73.88279,
+   "name": "METRO COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 41.5,
+   "lat": 40.89235,
+   "lon": -73.85353,
+   "name": "MHHC Vanguard at 233rd Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 41.5,
+   "lat": 40.85441,
+   "lon": -73.91027,
+   "name": "MHHC at 70W Burnside",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.5,
+   "lat": 40.8547,
+   "lon": -73.91035,
+   "name": "MHHC at 85 W Burnside",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 39.0,
+   "lat": 40.8222,
+   "lon": -73.91509,
+   "name": "MHHC at Melrose",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 40.80546,
+   "lon": -73.91605,
+   "name": "MHHC at St Ann's",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 38.5,
+   "lat": 40.8586,
+   "lon": -73.90304,
+   "name": "MHHC at Walton",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.87987,
+   "lon": -73.8799,
+   "name": "MONTEFIORE MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.87987,
+   "lon": -73.8799,
+   "name": "MONTEFIORE MEDICAL CENTER T C",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83666,
+   "lon": -73.92267,
+   "name": "MORRIS HEIGHT CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85441,
+   "lon": -73.91027,
+   "name": "MORRIS HEIGHTS 233RD STREET",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85696,
+   "lon": -73.89879,
+   "name": "MORRIS HEIGHTS HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85399,
+   "lon": -73.90745,
+   "name": "MORRIS HEIGHTS HEALTH CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.89235,
+   "lon": -73.85353,
+   "name": "MORRIS HEIGHTS HEALTH CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8222,
+   "lon": -73.91509,
+   "name": "MORRIS HEIGHTS HEALTH CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8547,
+   "lon": -73.91035,
+   "name": "MORRIS HEIGHTS HEALTH CENTER, INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83603,
+   "lon": -73.92008,
+   "name": "MORRISANIA DIAGNOSTIC & TREATMENT CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 40.84993,
+   "lon": -73.9145,
+   "name": "MOUNT HOPE FAMILY PRACTICE",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82782,
+   "lon": -73.91446,
+   "name": "MS 145",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.8147,
+   "lon": -73.85629,
+   "name": "MS 174",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.87758,
+   "lon": -73.90599,
+   "name": "Marble Hill Family Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83948,
+   "lon": -73.88502,
+   "name": "Metro Community Health Centers - Bronx",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83182,
+   "lon": -73.8787,
+   "name": "Monroe Academy",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 51.5,
+   "lat": 40.87,
+   "lon": -73.85722,
+   "name": "Montefiore Med Group-Williamsbridge",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81697,
+   "lon": -73.92269,
+   "name": "Morris Avenue Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.82727,
+   "lon": -73.90455,
+   "name": "Morris High School Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 67.0,
+   "lat": 40.83603,
+   "lon": -73.92008,
+   "name": "Morrisania D&TC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82834,
+   "lon": -73.91728,
+   "name": "Mott Hall Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.82258,
+   "lon": -73.92355,
+   "name": "Mott Haven Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81672,
+   "lon": -73.9283,
+   "name": "Mott Haven Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.87428,
+   "lon": -73.85767,
+   "name": "NYC HEALTH AND HOSPITAL CORPORATION",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 40.85399,
+   "lon": -73.90745,
+   "name": "Omega Health Urgent Care",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81424,
+   "lon": -73.88689,
+   "name": "P.S. 48",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.86575,
+   "lon": -73.88656,
+   "name": "PART OF THE SOLUTION",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86575,
+   "lon": -73.88656,
+   "name": "PART OF THE SOLUTION HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82363,
+   "lon": -73.85647,
+   "name": "PENINSULA  COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83322,
+   "lon": -73.89062,
+   "name": "PLAZA DEL CASTILLO HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 54.0,
+   "lat": 40.83322,
+   "lon": -73.89062,
+   "name": "PLAZA DEL CASTILLO HLTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.89924,
+   "lon": -73.85798,
+   "name": "PROJECT RENEWAL INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81472,
+   "lon": -73.90545,
+   "name": "PS 161 Ponce de Leon",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.80941,
+   "lon": -73.91987,
+   "name": "PS 179/369 School Based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82872,
+   "lon": -73.90045,
+   "name": "PS 198",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.0,
+   "lat": 40.81271,
+   "lon": -73.90573,
+   "name": "PS 25 - The Bilingual School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81987,
+   "lon": -73.89875,
+   "name": "PS 333/PS 335",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85457,
+   "lon": -73.91314,
+   "name": "PS 396/ MS390",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.83614,
+   "lon": -73.90456,
+   "name": "PS 55 Benjamin Franklin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82232,
+   "lon": -73.88923,
+   "name": "PS 75",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83206,
+   "lon": -73.91773,
+   "name": "PS 90",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85477,
+   "lon": -73.9051,
+   "name": "PS/MS 279",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82166,
+   "lon": -73.917,
+   "name": "PS/MS 29",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85503,
+   "lon": -73.90336,
+   "name": "PS/MS 382",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85156,
+   "lon": -73.91128,
+   "name": "PUBLIC SCHOOL 306(SBHC)",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84292,
+   "lon": -73.88635,
+   "name": "Park Tree Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 40.82363,
+   "lon": -73.85647,
+   "name": "Peninsula Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 59.0,
+   "lat": 40.82472,
+   "lon": -73.89205,
+   "name": "Plaza San Juan",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 112.0,
+   "lat": 40.82156,
+   "lon": -73.92765,
+   "name": "Prevention Assessment Temporary Housing",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82839,
+   "lon": -73.92543,
+   "name": "RIVER AVENUE HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 59.0,
+   "lat": 40.81474,
+   "lon": -73.9072,
+   "name": "Ramon Velez Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.83596,
+   "lon": -73.92839,
+   "name": "SBHC CES 126",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85962,
+   "lon": -73.90043,
+   "name": "SCHOOL BASED HLTH CTR - MS 399",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.80987,
+   "lon": -73.91581,
+   "name": "SEGUNDO RUIZ BELVIS D & T CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8533,
+   "lon": -73.89078,
+   "name": "ST BARNABAS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82924,
+   "lon": -73.87121,
+   "name": "ST LAWRENCE COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84585,
+   "lon": -73.91633,
+   "name": "STARHILL CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.89963,
+   "lon": -73.8582,
+   "name": "SUN RIVER HEALTH INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82108,
+   "lon": -73.90973,
+   "name": "SUN RIVER HEALTHH INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.81572,
+   "lon": -73.91959,
+   "name": "Samaritan Daytop Health - Richard Pruss Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.81572,
+   "lon": -73.91959,
+   "name": "Samaritan Daytop Health, Inc",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 40.80987,
+   "lon": -73.91581,
+   "name": "Segundo Ruiz Belvis Diagnostic and Treatment Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.81833,
+   "lon": -73.91118,
+   "name": "South Bronx Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 40.82359,
+   "lon": -73.89353,
+   "name": "South Bronx Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 40.83127,
+   "lon": -73.86773,
+   "name": "St. Lawrence Community Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 40.82035,
+   "lon": -73.85814,
+   "name": "Stevenson Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.82216,
+   "lon": -73.85588,
+   "name": "Stevenson High School Campus School-based Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 43.0,
+   "lat": 40.89963,
+   "lon": -73.8582,
+   "name": "Sun River Health Bronx Blvd",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 40.84409,
+   "lon": -73.91652,
+   "name": "Sun River Health Inwood Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 40.82108,
+   "lon": -73.90973,
+   "name": "Sun River Health St. Ann\u2019s Ave",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 40.81525,
+   "lon": -73.91531,
+   "name": "Sun River Health The Hub",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 62.0,
+   "lat": 40.83927,
+   "lon": -73.84341,
+   "name": "Sun River Health Westchester Square Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.85073,
+   "lon": -73.91042,
+   "name": "Susan's Place",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83903,
+   "lon": -73.91036,
+   "name": "THE FLOATING HOSPITAL INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83943,
+   "lon": -73.84142,
+   "name": "THE INSTITUTE FOR FAM HLTH CTR FOR COUNSELING",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82502,
+   "lon": -73.87377,
+   "name": "THE INSTITUTE FOR FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83943,
+   "lon": -73.84142,
+   "name": "THE INSTITUTE OF FAMILY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82159,
+   "lon": -73.90319,
+   "name": "THE URBAN HEALTH PLAN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81196,
+   "lon": -73.92523,
+   "name": "THIRD AVENUE FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84786,
+   "lon": -73.90063,
+   "name": "TREMONT COMMUNITY HEALTH CENTER OF EXCELLENCE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84628,
+   "lon": -73.89723,
+   "name": "TREMONT HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85479,
+   "lon": -73.89675,
+   "name": "TapCo Theater Arts Production Co",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.8586,
+   "lon": -73.90304,
+   "name": "The Counseling Center @ Walton Avenue",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.85531,
+   "lon": -73.8827,
+   "name": "The Grace Dodge Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81683,
+   "lon": -73.88982,
+   "name": "The Living Room",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.87595,
+   "lon": -73.90143,
+   "name": "The Marie Curie School for Medicine, Nursing, and Health Professions",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.81196,
+   "lon": -73.92523,
+   "name": "Third Avenue Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 58.0,
+   "lat": 40.84786,
+   "lon": -73.90063,
+   "name": "Tremont Community Health Center of Excellence",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84687,
+   "lon": -73.89624,
+   "name": "Tremont Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84628,
+   "lon": -73.89723,
+   "name": "Tremont Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 40.811,
+   "lon": -73.92684,
+   "name": "Tres Puentes",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85197,
+   "lon": -73.89156,
+   "name": "UNION COMM HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85061,
+   "lon": -73.86565,
+   "name": "UNION COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86075,
+   "lon": -73.89594,
+   "name": "UNION COMMUNITY HEALTH CENTER INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8534,
+   "lon": -73.89201,
+   "name": "UNION COMMUNITY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86075,
+   "lon": -73.89594,
+   "name": "UNION COMMUNITY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86077,
+   "lon": -73.89011,
+   "name": "UNION COMMUNITY HEALTH CENTER, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85198,
+   "lon": -73.90457,
+   "name": "UNION COMMUNITY HLTH CTR GRAND CONCOURSE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81546,
+   "lon": -73.88556,
+   "name": "URBAN HEALTH PLAN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81472,
+   "lon": -73.90545,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81934,
+   "lon": -73.88938,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.85196,
+   "lon": -73.89312,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82505,
+   "lon": -73.89213,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82232,
+   "lon": -73.88923,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83182,
+   "lon": -73.8787,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81424,
+   "lon": -73.88689,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.83122,
+   "lon": -73.88673,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84292,
+   "lon": -73.88635,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.81987,
+   "lon": -73.89875,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.8109,
+   "lon": -73.9258,
+   "name": "URBAN HEALTH PLAN INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.82776,
+   "lon": -73.90067,
+   "name": "URBAN HEALTH PLAN, X158",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 40.83649,
+   "lon": -73.91904,
+   "name": "URBAN HORIZONS FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 61.5,
+   "lat": 40.86075,
+   "lon": -73.89594,
+   "name": "Union Community Health Center #1",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 41.0,
+   "lat": 40.85198,
+   "lon": -73.90457,
+   "name": "Union Community Health Center #2",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.0,
+   "lat": 40.85061,
+   "lon": -73.86565,
+   "name": "Union Community Health Center #6",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 43.0,
+   "lat": 40.8534,
+   "lon": -73.89201,
+   "name": "Union Community Health Center Rehabilitation Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 40.86433,
+   "lon": -73.90423,
+   "name": "University Avenue Family Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.86868,
+   "lon": -73.905,
+   "name": "VA HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.85196,
+   "lon": -73.89312,
+   "name": "VIDA Guidance Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.84273,
+   "lon": -73.89227,
+   "name": "VIP Satellite",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84552,
+   "lon": -73.89316,
+   "name": "VOCATIONAL INSTRUCTION PROJECT COMM SRV INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 40.84552,
+   "lon": -73.89316,
+   "name": "VOCATIONAL INSTRUCTION PROJECT COMMUNITY SERVICES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 42.5,
+   "lat": 40.81925,
+   "lon": -73.91229,
+   "name": "Via Verde Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 40.8496,
+   "lon": -73.90915,
+   "name": "WALTON FAMILY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.5,
+   "lat": 40.87069,
+   "lon": -73.89759,
+   "name": "Walton Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83429,
+   "lon": -73.85239,
+   "name": "West Farm Family Practice II",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 40.83921,
+   "lon": -73.88569,
+   "name": "West Farms Family Practice",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 40.82776,
+   "lon": -73.90067,
+   "name": "X-158",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  }
+ ]
+}

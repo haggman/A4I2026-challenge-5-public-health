@@ -1,0 +1,6 @@
+# Uploaded to Cloud Build by deploy.sh. Never upload the local key file.
+.gcloudignore
+config.local.js
+deploy.sh
+serve.py
+__pycache__/
