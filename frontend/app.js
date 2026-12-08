@@ -656,6 +656,8 @@
   function reportData() {
     if (!S.plan || !S.plan.final.length) return null;
     const visitors = avgVisitors();
+    // Same Saturdays as the flyers and the overview PDF: stop 1 is the coming Saturday.
+    const sats = window.HVP_PDF ? window.HVP_PDF.nextSaturdays(S.plan.final.length) : [];
     const stops = S.plan.final.map((g, i) => {
       const t = S.tracts[g] || {};
       const { rec, back } = pickSites(g);
@@ -681,7 +683,9 @@
       }
       const street = rec && rec.address ? rec.address.split(",")[0].replace(/^\d+\s*/, "") : "";
       const confirm = `Site permission, Saturday gate hours, sidewalk access, and safe turn-in${street ? ` off ${street}` : ""}.`;
-      return { n: i + 1, g, tract: tractLabel(g), title: rec ? rec.name : tractLabel(g), rec, back, why, focus, confirm };
+      const date = sats[i] || null;
+      const day = date ? date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) : `Saturday ${i + 1}`;
+      return { n: i + 1, g, date, day, tract: tractLabel(g), title: rec ? rec.name : tractLabel(g), rec, back, why, focus, confirm };
     });
     return { county: C.name, verdict: S.plan.verdict, stops };
   }
@@ -691,7 +695,7 @@
 
   function reportText(d) {
     return d.stops.map((s) => [
-      `Saturday ${s.n} · ${s.title} (Tract ${s.g})`, "",
+      `${s.day} · ${s.title} (Tract ${s.g})`, "",
       s.rec ? `Park at: ${parkText(s)}` : "",
       s.back ? `Backup lot: ${backText(s)}` : "",
       s.why ? `Why this lane: ${s.why}` : "",
@@ -755,8 +759,10 @@
     const row = (label, html) => (html ? `<div class="rp-row"><dt>${label}</dt><dd>${html}</dd></div>` : "");
     const cards = d.stops.map((s) => `
       <article class="rp-card" data-geo="${esc(s.g)}" tabindex="0">
-        <div class="rp-top"><span class="rp-n">${s.n}</span>
-          <div class="rp-id"><div class="rp-eyebrow">Saturday ${s.n}</div><h3>${esc(s.title)}</h3>
+        <div class="rp-top">${s.date
+          ? `<span class="rp-n rp-date" title="${esc(s.day)}"><small>${esc(s.date.toLocaleDateString("en-US", { month: "short" }).toUpperCase())}</small>${s.date.getDate()}</span>`
+          : `<span class="rp-n">${s.n}</span>`}
+          <div class="rp-id"><div class="rp-eyebrow">${esc(s.day)}</div><h3>${esc(s.title)}</h3>
             <div class="rp-tract">Tract ${esc(s.g)} · ${esc(s.tract)}</div></div></div>
         <dl class="rp-rows">
           ${row("Park at", s.rec ? `${esc(s.rec.address || s.rec.name)}${s.rec.bus !== null && s.rec.bus !== undefined ? `<small>Bus stop ${esc(String(s.rec.bus))} km away</small>` : ""}` : `<span class="rp-wait">${S.planning ? "Finding a spot…" : "No parking spot found"}</span>`)}
