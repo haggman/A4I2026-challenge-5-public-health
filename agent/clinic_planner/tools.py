@@ -11,6 +11,7 @@ Every result carries a "scale" note so agents can say what kind of area a number
 import datetime
 import math
 import os
+import re
 
 from google.adk.tools.tool_context import ToolContext
 from google.cloud import bigquery
@@ -25,6 +26,11 @@ TRACT_NOTE = (
     "bounds. Scores are ranks within the county (0-1). pct_uninsured and approx_uninsured_people "
     "cover adults aged 18-64 only: call them uninsured adults aged 18-64, not uninsured residents."
 )
+
+
+# Field reports and plan spots live in one shared dataset for every county (tract IDs carry the
+# county FIPS), so the agent needs write access to only these two tables.
+SHARED_DATASET = "a4i_health"
 
 
 def _project() -> str:
@@ -286,7 +292,18 @@ def tract_profile(geo_id: str, tool_context: ToolContext = None) -> dict:
     if not rows:
         return {"found": False, "geo_id": geo_id,
                 "note": f"Not a {_county(tool_context)['label']} tract in our data."}
-    return {"found": True, "tract": rows[0], "scale": TRACT_NOTE}
+    try:
+        reports = _rows(f"""
+            SELECT visit_date, site_name, patients_seen, worked, avoid_site, access_problems,
+                   unmet_needs, suggested_alternative
+            FROM `{_project()}.{SHARED_DATASET}.field_reports` WHERE geo_id = @g
+            ORDER BY visit_date DESC LIMIT 5""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+    except Exception:  # noqa: BLE001
+        reports = []
+    return {"found": True, "tract": rows[0], "scale": TRACT_NOTE,
+            "field_reports": reports,
+            "field_reports_note": ("What the van's nurse reported here. A spot with avoid_site true must "
+                                   "never be suggested again." if reports else "No field reports for this tract yet.")}
 
 
 def regional_illness_trend(weeks: int = 8, tool_context: ToolContext = None) -> dict:
@@ -384,97 +401,445 @@ def _places(body: dict, field_mask: str) -> list[dict]:
     return r.json().get("places", [])
 
 
-def find_parking_sites(geo_id: str, radius_m: int = 1500, tool_context: ToolContext = None) -> dict:
-    """Find candidate places to park the van in or near one census tract: libraries, community
-    centers, schools and churches (places people already know and walk to, usually with a lot),
-    plus how far each is from the tract's center and from the nearest bus stop or transit station.
+def _avoided_sites(geo_id: str | None = None) -> list[dict]:
+    """Spots a field report said never to use again (all tracts, or one), newest first."""
+    try:
+        return _rows(f"""
+            SELECT site_name, geo_id, visit_date, access_problems
+            FROM `{_project()}.{SHARED_DATASET}.field_reports`
+            WHERE avoid_site AND (@g IS NULL OR geo_id = @g OR geo_id IS NULL)
+            ORDER BY visit_date DESC""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+    except Exception:  # noqa: BLE001  (no table or no access: nothing to exclude)
+        return []
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", "", (name or "").lower().split(" on ")[0].split(",")[0]).strip()
+
+
+def _is_avoided(name: str, avoided: list[dict]) -> dict | None:
+    n = _norm(name)
+    for a in avoided:
+        k = _norm(a["site_name"])
+        if n and k and (n == k or n in k or k in n):
+            return a
+    return None
+
+
+def find_parking_sites(geo_id: str, tool_context: ToolContext = None) -> dict:
+    """Find candidate places to park the van INSIDE one census tract: libraries, community centers,
+    schools and places of worship (places people already know and walk to, usually with a lot),
+    each checked against the tract's real 2020 boundary, plus the nearest bus or transit stop.
 
     Args:
         geo_id: 11-digit census tract ID from the approved plan.
-        radius_m: search radius around the tract center, in meters (max 5000).
 
-    Returns candidates ranked best-first, the transit stops found, and what to check on the ground.
+    Returns candidates ranked best-first (inside the tract first), how many are inside, the
+    transit stops found, and what to check on the ground.
     """
-    # Tract centers come from CDC PLACES (2020 tracts). The public tract-boundary tables in BigQuery
-    # use the 2010 tract map, whose IDs differ, so we rank by distance from the 2020 center instead
-    # of testing "inside the tract".
+    # Tract boundary: 2020 Census TIGERweb (a4i_health.tract_shapes). The search circle is sized to
+    # cover the whole tract; every candidate is then tested against the boundary itself.
     tract = _rows(f"""
-        SELECT geo_id, latitude, longitude, total_pop, pct_no_vehicle
-        FROM `{_ds(tool_context)}.burden_tracts` WHERE geo_id = @g""",
-        [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+        SELECT b.geo_id, b.latitude, b.longitude, b.pct_no_vehicle,
+               ST_MAXDISTANCE(ST_GEOGPOINT(b.longitude, b.latitude), s.geom) AS reach_m
+        FROM `{_ds(tool_context)}.burden_tracts` b
+        JOIN `{_ds(tool_context)}.tract_shapes` s USING (geo_id)
+        WHERE b.geo_id = @g""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
     if not tract:
         return {"found": False, "geo_id": geo_id,
                 "note": f"Not a {_county(tool_context)['label']} tract in our data."}
     t = tract[0]
     center = {"latitude": t["latitude"], "longitude": t["longitude"]}
-    circle = {"circle": {"center": center, "radius": float(min(max(radius_m, 300), 5000))}}
-
-    # Search each kind of place separately, so a cluster of nearby churches cannot crowd out a
-    # library a little farther away. Preferred kinds get a wider radius.
+    radius = float(min(max(t["reach_m"] + 300, 600), 5000))  # whole tract plus a margin
     fields = ("places.id,places.displayName,places.formattedAddress,places.location,"
               "places.primaryType,places.types,places.businessStatus")
-    base = float(min(max(radius_m, 300), 5000))
     anchors, seen = [], set()
-    for types_, radius in ((["library", "community_center"], max(base, 2500.0)),
-                           (["school", "primary_school", "secondary_school"], base),
-                           (["church", "mosque", "synagogue", "hindu_temple"], min(base, 1000.0))):
-        for p in _places({"includedTypes": types_, "maxResultCount": 10, "rankPreference": "DISTANCE",
+    for types_ in (["library", "community_center"], ["school", "primary_school", "secondary_school"],
+                   ["church", "mosque", "synagogue", "hindu_temple"]):
+        for p in _places({"includedTypes": types_, "maxResultCount": 20, "rankPreference": "DISTANCE",
                           "locationRestriction": {"circle": {"center": center, "radius": radius}}}, fields):
             if p["id"] not in seen:
                 seen.add(p["id"])
                 anchors.append(p)
     transit = _places({"includedTypes": ["bus_stop", "bus_station", "transit_station", "subway_station"],
-                       "maxResultCount": 20, "rankPreference": "DISTANCE", "locationRestriction": circle},
+                       "maxResultCount": 20, "rankPreference": "DISTANCE",
+                       "locationRestriction": {"circle": {"center": center, "radius": radius}}},
                       "places.displayName,places.location,places.primaryType")
-    pts = [p for p in anchors if p.get("location")]
+    pts = [p for p in anchors if p.get("location")
+           and p.get("businessStatus") in (None, "OPERATIONAL")
+           and not _not_a_venue(p.get("displayName", {}).get("text"))]
+    # Enforced in code, not left to a prompt: spots a field report marked "avoid" are removed here,
+    # so no agent can suggest them.
+    # Matched by name AND by street address, because one building can have several Google listings
+    # (Love Center Atlanta and Love Life Ministries are both 1680 Campbellton Rd SW).
+    avoided = _avoided_sites(geo_id)
+    street = lambda p: (p.get("formattedAddress") or "").split(",")[0].strip().lower()  # noqa: E731
+    bad_streets = {}
+    for p in pts:
+        hit = _is_avoided(p.get("displayName", {}).get("text"), avoided)
+        if hit and street(p):
+            bad_streets[street(p)] = hit
+    for a in avoided:  # an avoided spot that is not among today's candidates: look up its address
+        if not any(_is_avoided(p.get("displayName", {}).get("text"), [a]) for p in pts):
+            try:
+                found = _places_text(f"{a['site_name']}, {_county(tool_context)['label']}", tool_context)
+                if found and found[0].get("formattedAddress"):
+                    bad_streets.setdefault(found[0]["formattedAddress"].split(",")[0].strip().lower(), a)
+            except Exception:  # noqa: BLE001
+                pass
+    excluded, kept = [], []
+    for p in pts:
+        hit = _is_avoided(p.get("displayName", {}).get("text"), avoided) or bad_streets.get(street(p))
+        if hit:
+            excluded.append({"name": p.get("displayName", {}).get("text"), "address": p.get("formattedAddress"),
+                             "report_date": str(hit["visit_date"]), "reported_site": hit["site_name"],
+                             "problem": hit["access_problems"]})
+        else:
+            kept.append(p)
+    pts = kept
+
+    # Inside the boundary? And if not, how far outside its edge (meters)?
+    edge = {}
+    if pts:
+        for r in _rows(f"""
+                SELECT pid, ROUND(ST_DISTANCE(ST_GEOGPOINT(lon, lat), s.geom)) AS m_outside
+                FROM UNNEST(@ids) AS pid WITH OFFSET i
+                JOIN UNNEST(@lats) AS lat WITH OFFSET j ON i = j
+                JOIN UNNEST(@lons) AS lon WITH OFFSET k ON i = k
+                CROSS JOIN (SELECT geom FROM `{_ds(tool_context)}.tract_shapes` WHERE geo_id = @g) s""", [
+                bigquery.ArrayQueryParameter("ids", "STRING", [p["id"] for p in pts]),
+                bigquery.ArrayQueryParameter("lats", "FLOAT64", [p["location"]["latitude"] for p in pts]),
+                bigquery.ArrayQueryParameter("lons", "FLOAT64", [p["location"]["longitude"] for p in pts]),
+                bigquery.ScalarQueryParameter("g", "STRING", geo_id)]):
+            edge[r["pid"]] = r["m_outside"]
 
     def ll(p):
         return {"latitude": p["location"]["latitude"], "longitude": p["location"]["longitude"]}
 
     cands = []
     for p in pts:
-        if p.get("businessStatus") not in (None, "OPERATIONAL"):
-            continue
-        if _not_a_venue(p.get("displayName", {}).get("text")):
-            continue
         kind = p.get("primaryType") or next((x for x in p.get("types", []) if x in _PRIORITY), "other")
         loc = ll(p)
         nearest = min((_km(loc, ll(s)) for s in transit if s.get("location")), default=None)
+        m_out = edge.get(p["id"])
         cands.append({
             "name": p.get("displayName", {}).get("text"),
             "address": p.get("formattedAddress"),
             "kind": kind,
             "latitude": round(loc["latitude"], 5), "longitude": round(loc["longitude"], 5),
-            "within_walk_of_center": _km(loc, center) <= 0.8,
+            "inside_tract": m_out == 0,
+            "m_outside_tract_edge": m_out,
             "km_from_tract_center": round(_km(loc, center), 2),
             "km_to_nearest_transit_stop": round(nearest, 2) if nearest is not None else None,
         })
-    # Best first by one score: straight-line km from the tract center, plus a penalty by kind
-    # (library 0, community center 0.3, school 0.5, place of worship 1.0) and 0.5 if the nearest
-    # bus stop is over 0.8 km away. A library 2 km away does not beat a school next door.
+
+    # Best first: inside the tract, then by kind (library > community center > school > place of
+    # worship) plus 0.5 if no bus stop within 0.8 km. Outside spots are ranked by how far past the
+    # edge they are. Keep one place per address.
     def _score(c):
         bus = c["km_to_nearest_transit_stop"]
-        return (c["km_from_tract_center"] + _KIND_PENALTY.get(c["kind"], 1.5)
-                + (0.5 if bus is None or bus > 0.8 else 0.0))
+        out = (c["m_outside_tract_edge"] or 0) / 1000
+        return (_KIND_PENALTY.get(c["kind"], 1.5) + (0.5 if bus is None or bus > 0.8 else 0.0)
+                + 0.2 * c["km_from_tract_center"] + 3 * out)
     for c in cands:
         c["site_score"] = round(_score(c), 2)
-    cands.sort(key=lambda c: c["site_score"])
+    cands.sort(key=lambda c: (not c["inside_tract"], c["site_score"]))
     by_address = {}
     for c in cands:
         key = (c["address"] or c["name"] or "").split(",")[0].strip().lower()
         by_address.setdefault(key, c)
     cands = list(by_address.values())
+    n_inside = sum(c["inside_tract"] for c in cands)
     return {
         "found": True,
         "geo_id": geo_id,
         "tract_center": center,
         "pct_households_no_car": t["pct_no_vehicle"],
+        "candidates_inside_tract": n_inside,
+        "excluded_by_field_report": excluded,
         "candidates": cands[:8],
         "transit_stops_found": len(transit),
-        "scale": ("Distances are straight-line from the tract's center point (CDC PLACES, 2020 tracts), "
-                  "not walking routes. 'within_walk_of_center' means within 0.8 km."),
+        "note": ("" if n_inside else
+                 "No library, community center, school or place of worship is inside this tract. "
+                 "The candidates are just outside it: say so, with how far past the edge."),
+        "scale": ("Boundaries: 2020 census tracts (Census TIGERweb). Distances are straight-line, "
+                  "not walking routes."),
         "check_on_the_ground": ("Not visible in this data: whether the lot is next to a highway or "
                                 "busy arterial, sidewalk access, Saturday hours, and permission from "
                                 "the site. Confirm before booking."),
         "source": "Places data from Google Maps. Shown to the user, not stored.",
     }
+
+
+# --------------------------------------------------------------------------- what we can and cannot see
+
+_SAFETY_NET = "site_kind IN ('FQHC', 'Health Center site')"
+
+
+def nearby_care(geo_ids: list[str], tool_context: ToolContext = None) -> dict:
+    """For each tract: the nearest clinics that take uninsured patients, with how many hours a week
+    each is open where the federal data says (HRSA publishes hours for Health Center sites only).
+    A clinic open 8 hours a week is not the same supply as one open 60.
+
+    Args:
+        geo_ids: 11-digit census tract IDs.
+
+    Returns, per tract, the 3 nearest safety-net sites (name, kind, km, weekly hours or null) and
+    the weekly hours known within 5 km, plus how many sites have no published hours.
+    """
+    rows = _rows(f"""
+        WITH t AS (
+          SELECT geo_id, ST_GEOGPOINT(longitude, latitude) AS pt
+          FROM `{_ds(tool_context)}.burden_tracts` WHERE geo_id IN UNNEST(@ids)),
+        s AS (
+          SELECT FACILITY_NM AS name, site_kind AS kind, TOT_OPER_HR_PER_WEEK AS hours,
+                 ST_GEOGPOINT(longitude, latitude) AS pt
+          FROM `{_ds(tool_context)}.care_sites` WHERE {_SAFETY_NET}),
+        d AS (
+          SELECT t.geo_id, s.name, s.kind, s.hours, ROUND(ST_DISTANCE(t.pt, s.pt) / 1000, 2) AS km,
+                 ROW_NUMBER() OVER (PARTITION BY t.geo_id ORDER BY ST_DISTANCE(t.pt, s.pt)) AS rk
+          FROM t CROSS JOIN s)
+        SELECT geo_id,
+               ARRAY_AGG(IF(rk <= 3, STRUCT(name, kind, km, hours), NULL) IGNORE NULLS ORDER BY rk) AS nearest,
+               SUM(IF(km <= 5, hours, 0)) AS known_hours_within_5km,
+               COUNTIF(km <= 5) AS sites_within_5km,
+               COUNTIF(km <= 5 AND hours IS NULL) AS sites_within_5km_without_hours
+        FROM d GROUP BY geo_id""",
+        [bigquery.ArrayQueryParameter("ids", "STRING", list(geo_ids))])
+    by_id = {r["geo_id"]: r for r in rows}
+    return {
+        "tracts": [by_id[g] for g in geo_ids if g in by_id],
+        "scale": ("Facility points; straight-line km from the tract center. Weekly hours come from "
+                  "HRSA and exist only for Health Center sites; FQHC records carry no hours, so "
+                  "'hours: null' means not published, not closed."),
+    }
+
+
+def data_gaps(tool_context: ToolContext = None) -> dict:
+    """Count what this data cannot see for the session's county, computed live: missing values, coverage
+    and scale. 'No signal' is not 'no problem': use this to say what an answer is blind to.
+
+    Returns a list of plain-language gap statements, each with its numbers.
+    """
+    ds, label = _ds(tool_context), _county(tool_context)["label"]
+    r = _rows(f"""
+        SELECT
+          (SELECT COUNT(*) FROM `{ds}.burden_tracts`) AS tracts,
+          (SELECT COUNTIF(pct_lack_transport IS NOT NULL) FROM `{ds}.burden_tracts`) AS tracts_with_transport,
+          (SELECT COUNT(*) FROM `{ds}.shortage_areas`) AS shortage_areas,
+          (SELECT COUNTIF({_SAFETY_NET}) FROM `{ds}.care_sites`) AS safety_net_sites,
+          (SELECT COUNTIF({_SAFETY_NET} AND TOT_OPER_HR_PER_WEEK IS NOT NULL) FROM `{ds}.care_sites`) AS safety_net_with_hours,
+          (SELECT COUNT(*) FROM `{ds}.burden_tracts` b JOIN `{ds}.exposure_tracts` e USING (geo_id)) AS tracts_with_air,
+          (SELECT MAX(week_end) FROM `{ds}.disease_weekly`) AS latest_week,
+          (SELECT ANY_VALUE(hsa_counties) FROM `{ds}.disease_weekly`) AS hsa_counties,
+          (SELECT COUNTIF(a.median_income IS NULL OR a.median_income <= 0)
+             FROM `{ds}.burden_tracts` b
+             LEFT JOIN `bigquery-public-data.census_bureau_acs.censustract_2020_5yr` a
+               ON LPAD(a.geo_id, 11, '0') = b.geo_id) AS tracts_missing_income""")[0]
+    days_old = None
+    if r["latest_week"]:
+        days_old = (datetime.date.today() - r["latest_week"].date()).days
+    n = r["tracts"]
+    gaps = [
+        (f"Shortage areas: 0 active federal shortage designations in {label}. No signal, not proof "
+         "that there is no shortage." if not r["shortage_areas"] else
+         f"Shortage areas: {r['shortage_areas']} federal shortage designations in {label}. They mark "
+         "where the government says providers are lacking; our ranking does not use them."),
+        f"Clinic hours: published for {r['safety_net_with_hours']} of {r['safety_net_sites']} clinics "
+        "that take uninsured patients (Health Center sites only). For the rest we cannot tell an "
+        "8-hour-a-week site from a 60-hour one.",
+        f"Income: missing for {r['tracts_missing_income']} of {n} tracts in the census table, so "
+        "income figures in the audit cover only the tracts that report it.",
+        f"Transportation: 'lacked reliable transportation' is published for {r['tracts_with_transport']} "
+        f"of {n} tracts. Our score uses households without a car, which is not the same as having no ride.",
+        f"Illness trend: one series for {r['hsa_counties'] or 'a multi-county region'}; latest week "
+        f"{r['latest_week'].date() if r['latest_week'] else 'unknown'}"
+        + (f" ({days_old} days ago)" if days_old is not None else "")
+        + ". It cannot describe a neighborhood.",
+        f"Air quality: {r['tracts_with_air']} of {n} tracts have a 2021 PM2.5 estimate, from a 12 km "
+        "grid. Too coarse to choose between neighborhoods, so it is not used for siting.",
+        "Free and county clinics are in no national list, and distances are straight lines, not "
+        "travel time. The real nearest option may be closer, or harder to reach.",
+    ]
+    return {"gaps": gaps, "counts": {k: (str(v) if k == "latest_week" else v) for k, v in r.items()}}
+
+
+# --------------------------------------------------------------------------- field reports (ground truth from the van)
+
+import uuid  # noqa: E402
+
+_FIELD_TABLE = "field_reports"
+
+
+def _last_saturday() -> datetime.date:
+    today = datetime.date.today()
+    return today - datetime.timedelta(days=(today.weekday() - 5) % 7 or 7) if today.weekday() != 5 else today
+
+
+def _tract_for_site(site_name: str, plan_sites: str, tool_context: ToolContext = None) -> tuple[str, str]:
+    """Which tract a named site belongs to: from the plan's site list if it is there, otherwise
+    via Google Maps text search and the nearest tract center."""
+    name = (site_name or "").strip().lower()
+    for line in (plan_sites or "").splitlines():
+        m = re.match(r"\s*(\d{11})\s*:", line)
+        if m and name and name.split(",")[0] in line.lower():
+            return m.group(1), "matched to the plan's site list"
+    try:  # spots chosen by recent plans (any session)
+        for r in _rows(f"""
+                SELECT geo_id, site_name FROM `{_project()}.{SHARED_DATASET}.plan_sites`
+                WHERE created_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 120 DAY)
+                ORDER BY created_at DESC LIMIT 200"""):
+            known = r["site_name"].lower()
+            if name and (known in name or name.split(" on ")[0].split(",")[0].strip() in known):
+                return r["geo_id"], "matched to a spot chosen by a recent plan"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        found = _places_text(f"{site_name}, {_county(tool_context)['label']}", tool_context)
+    except Exception:  # noqa: BLE001
+        found = []
+    if not found:
+        return "", "could not locate the site"
+    loc = found[0]["location"]
+    row = _rows(f"""
+        SELECT geo_id FROM `{_ds(tool_context)}.tract_shapes`
+        WHERE ST_CONTAINS(geom, ST_GEOGPOINT(@lon, @lat)) LIMIT 1""",
+        [bigquery.ScalarQueryParameter("lat", "FLOAT64", loc["latitude"]),
+         bigquery.ScalarQueryParameter("lon", "FLOAT64", loc["longitude"])])
+    return (row[0]["geo_id"], "Google Maps location inside the 2020 tract boundary") if row else ("", f"outside {_county(tool_context)['label']} tracts")
+
+
+_centers: dict = {}
+
+
+def _county_center(tool_context: ToolContext = None) -> dict:
+    """Average tract center of the session's county, to bias Google Maps text search."""
+    ds = _ds(tool_context)
+    if ds not in _centers:
+        r = _rows(f"SELECT AVG(latitude) AS lat, AVG(longitude) AS lon FROM `{ds}.burden_tracts`")[0]
+        _centers[ds] = {"latitude": r["lat"], "longitude": r["lon"]}
+    return _centers[ds]
+
+
+def _places_text(query: str, tool_context: ToolContext = None) -> list[dict]:
+    global _places_creds
+    import google.auth
+    import google.auth.transport.requests
+    if _places_creds is None:
+        _places_creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    if not _places_creds.valid:
+        _places_creds.refresh(google.auth.transport.requests.Request())
+    r = _requests.post(
+        "https://places.googleapis.com/v1/places:searchText",
+        headers={"Authorization": f"Bearer {_places_creds.token}", "X-Goog-User-Project": _project(),
+                 "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location"},
+        json={"textQuery": query, "maxResultCount": 1,
+              "locationBias": {"circle": {"center": _county_center(tool_context), "radius": 50000.0}}},
+        timeout=20)
+    r.raise_for_status()
+    return r.json().get("places", [])
+
+
+def save_field_report(site_name: str, patients_seen: int, worked: str, avoid_site: bool,
+                      access_problems: str, where_people_came_from: str, unmet_needs: str,
+                      suggested_alternative: str, summary: str, tool_context: ToolContext,
+                      visit_date: str = "", geo_id: str = "") -> dict:
+    """Save the nurse's report on one clinic day to BigQuery, so the next plan can use it.
+    Counts and places only: never names, ages or any one person's health details.
+
+    Args:
+        site_name: where the van parked, as the nurse said it (e.g. "Love Center Atlanta").
+        patients_seen: roughly how many people were seen.
+        worked: "yes", "partly" or "no": did the spot work for the people it was meant for?
+        avoid_site: True if the van should not park at this exact spot again.
+        access_problems: what got in the way (busy road, highway, crossing, hours, signage, safety).
+        where_people_came_from: where people walked or came from, and how.
+        unmet_needs: what people asked for that the van could not give (e.g. Medicaid, dental).
+        suggested_alternative: a better spot nearby, if the nurse named one ("" if none).
+        summary: two or three plain sentences for the next planner.
+        visit_date: YYYY-MM-DD; leave "" for the most recent Saturday.
+        geo_id: the tract, if known; leave "" to work it out from the site name.
+    """
+    gid, source = (geo_id, "given") if re.fullmatch(r"\d{11}", geo_id or "") else \
+        _tract_for_site(site_name, tool_context.state.get("sites", ""), tool_context)
+    try:
+        vdate = datetime.date.fromisoformat(visit_date) if visit_date else _last_saturday()
+    except ValueError:
+        vdate = _last_saturday()
+    worked_norm = (worked or "").strip().lower()
+    worked_norm = worked_norm if worked_norm in ("yes", "partly", "no") else "partly"
+    rid = uuid.uuid4().hex[:12]
+    params = [
+        bigquery.ScalarQueryParameter("report_id", "STRING", rid),
+        bigquery.ScalarQueryParameter("visit_date", "DATE", vdate),
+        bigquery.ScalarQueryParameter("geo_id", "STRING", gid or None),
+        bigquery.ScalarQueryParameter("geo_id_source", "STRING", source),
+        bigquery.ScalarQueryParameter("site_name", "STRING", site_name),
+        bigquery.ScalarQueryParameter("patients_seen", "INT64", int(patients_seen or 0)),
+        bigquery.ScalarQueryParameter("worked", "STRING", worked_norm),
+        bigquery.ScalarQueryParameter("avoid_site", "BOOL", bool(avoid_site)),
+        bigquery.ScalarQueryParameter("access_problems", "STRING", access_problems),
+        bigquery.ScalarQueryParameter("where_people_came_from", "STRING", where_people_came_from),
+        bigquery.ScalarQueryParameter("unmet_needs", "STRING", unmet_needs),
+        bigquery.ScalarQueryParameter("suggested_alternative", "STRING", suggested_alternative),
+        bigquery.ScalarQueryParameter("summary", "STRING", summary),
+    ]
+    _bq().query(f"""
+        INSERT `{_project()}.{SHARED_DATASET}.{_FIELD_TABLE}`
+          (report_id, created_at, visit_date, geo_id, geo_id_source, site_name, patients_seen, worked,
+           avoid_site, access_problems, where_people_came_from, unmet_needs, suggested_alternative, summary)
+        VALUES (@report_id, CURRENT_TIMESTAMP(), @visit_date, @geo_id, @geo_id_source, @site_name,
+                @patients_seen, @worked, @avoid_site, @access_problems, @where_people_came_from,
+                @unmet_needs, @suggested_alternative, @summary)""",
+        job_config=bigquery.QueryJobConfig(query_parameters=params)).result()
+    tool_context.state["last_field_report"] = {"report_id": rid, "geo_id": gid, "site_name": site_name,
+                                               "visit_date": str(vdate), "avoid_site": bool(avoid_site)}
+    return {"saved": True, "report_id": rid, "visit_date": str(vdate), "geo_id": gid or None,
+            "how_tract_was_found": source,
+            "note": "The next plan will read this: the site scout will not return to a spot marked avoid."}
+
+
+def field_notes(county_fips: str | None = None, days: int = 120, limit: int = 12) -> str:
+    """Recent field reports as plain lines for the planner and site scout ('' if none)."""
+    try:
+        rows = _rows(f"""
+            SELECT visit_date, geo_id, site_name, patients_seen, worked, avoid_site, access_problems,
+                   where_people_came_from, unmet_needs, suggested_alternative
+            FROM `{_project()}.{SHARED_DATASET}.{_FIELD_TABLE}`
+            WHERE visit_date >= DATE_SUB(CURRENT_DATE(), INTERVAL @d DAY)
+              AND (@f IS NULL OR STARTS_WITH(geo_id, @f))
+            ORDER BY visit_date DESC, created_at DESC LIMIT @n""",
+            [bigquery.ScalarQueryParameter("d", "INT64", days), bigquery.ScalarQueryParameter("n", "INT64", limit),
+             bigquery.ScalarQueryParameter("f", "STRING", county_fips)])
+    except Exception:  # noqa: BLE001  (no table yet, or no access: plan without field notes)
+        return ""
+    return "\n".join(
+        f"- {r['visit_date']} | tract {r['geo_id'] or 'unknown'} | parked at {r['site_name']} | "
+        f"{r['patients_seen']} seen | worked: {r['worked']} | AVOID THIS SITE: {'yes' if r['avoid_site'] else 'no'} | "
+        f"problems: {r['access_problems'] or '-'} | people came from: {r['where_people_came_from'] or '-'} | "
+        f"asked for: {r['unmet_needs'] or '-'} | nurse suggests: {r['suggested_alternative'] or '-'}"
+        for r in rows)
+
+
+def remember_plan_sites(sites_text: str) -> int:
+    """Save the spots a plan chose (main and backup per tract), so a later field report naming the
+    spot can be matched to the right tract. Called by code, not by a model."""
+    rows = []
+    for line in (sites_text or "").splitlines():
+        m = re.match(r"\s*(\d{11})\s*:\s*([^,]+),", line)
+        if not m:
+            continue
+        rows.append({"geo_id": m.group(1), "site_name": m.group(2).strip(), "role": "main"})
+        b = re.search(r"Backup:\s*([^,]+),", line)
+        if b:
+            rows.append({"geo_id": m.group(1), "site_name": b.group(1).strip(), "role": "backup"})
+    if not rows:
+        return 0
+    _bq().query(f"""
+        INSERT `{_project()}.{SHARED_DATASET}.plan_sites` (created_at, geo_id, site_name, role)
+        SELECT CURRENT_TIMESTAMP(), r.geo_id, r.site_name, r.role FROM UNNEST(@rows) r""",
+        job_config=bigquery.QueryJobConfig(query_parameters=[bigquery.ArrayQueryParameter(
+            "rows", "STRUCT", [bigquery.StructQueryParameter(
+                None, *[bigquery.ScalarQueryParameter(k, "STRING", v) for k, v in r.items()]) for r in rows])])).result()
+    return len(rows)
+
