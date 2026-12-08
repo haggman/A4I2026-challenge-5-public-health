@@ -56,11 +56,13 @@ the nearest care. What every column means, and its caveats:
 
 ```
 README.md                  this file
-DEPLOY.md                  how to deploy the agent and the UI to Cloud Run
+deploy.sh                  deploys the agent and the UI to Cloud Run
+DEPLOY.md                  what the deploy does, settings, gotchas
 CHALLENGE.md               the original challenge brief
 agent/
   clinic_planner/          the ADK agents and their tools
   data/data_dictionary.md  what every table and column means (read by the agent)
+  deploy.sh                deploys the agent (./deploy.sh agent)
   smoke_test.py            run the coordinator end to end
   mcp_test.py              check the BigQuery MCP connection
 frontend/                  the nurse's chat + map page, and deploy.sh
@@ -96,9 +98,15 @@ To load the data into a fresh project, run `notebooks/c5_01_load_explore.ipynb`,
 
 ## Deploy
 
-Both parts run on Cloud Run in the lab project. Redeploy the UI with `./frontend/deploy.sh`;
-the agent with one `adk deploy cloud_run` command. Everything, including the gotchas and moving
-to another project, is in **[DEPLOY.md](DEPLOY.md)**.
+Both parts run on Cloud Run in the lab project. From your laptop or Cloud Shell:
+
+```bash
+gcloud auth login
+./deploy.sh            # agent, then UI;  ./deploy.sh agent  or  ./deploy.sh ui  for one
+```
+
+What each step does, the settings, the gotchas and moving to another project are in
+**[DEPLOY.md](DEPLOY.md)**.
 
 ## Honest limits
 

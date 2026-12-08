@@ -12,11 +12,16 @@ browser ──► health-van-ui (nginx) ──/agent/*──► clinic-planner (
               static page + Maps key
 ```
 
-Deploy the agent first; the UI looks it up by name. Both can be redeployed independently, and
-redeploying one does not touch the other.
+```bash
+gcloud auth login      # your lab account, once
+./deploy.sh            # both: the agent first (the UI looks it up by name), then the UI
+./deploy.sh agent      # only the agent   (same as ./agent/deploy.sh)
+./deploy.sh ui         # only the UI      (same as ./frontend/deploy.sh)
+```
 
-Before either: `gcloud auth login` with your lab account. Nothing below changes your default
-gcloud project; every command names the project.
+Run them from your laptop or Cloud Shell; each needs only `gcloud` and Python 3. Redeploying one
+service does not touch the other. `PROJECT` and `REGION` apply to both; nothing changes your
+default gcloud project, since every command names the project.
 
 ## 1. The agent (`clinic-planner`)
 
@@ -25,7 +30,16 @@ with only: BigQuery Job User, BigQuery Data Viewer, MCP Tool User, Vertex AI Use
 Consumer (so it can call the Places API (New), which is enabled on the project, with its own
 OAuth identity: no API key).
 
-Redeploy from the `agent/` folder (one warm instance so the demo never hits a cold start):
+Redeploy with `./agent/deploy.sh`. It:
+1. Uses `adk` 2.7.0 from your PATH, or installs it into `agent/.venv` (git-ignored) the first time.
+2. Enables Cloud Run, Cloud Build, Artifact Registry, Vertex AI, BigQuery, Places and IAM.
+3. Creates the `clinic-agent` service account with the five roles above if it doesn't exist (an
+   existing one is left as it is).
+4. Runs `adk deploy cloud_run` with one warm instance, so the demo never hits a cold start.
+
+Settings, all optional: `PROJECT`, `REGION`, `SERVICE`, `SA_NAME`, `MIN_INSTANCES`, `PRIVATE=1`,
+and `DRY_RUN=1` to print the commands without running them. The deploy command it runs, by hand
+from the `agent/` folder:
 
 ```bash
 cd agent
@@ -107,7 +121,7 @@ Both services, the service account and the Maps key live in the Qwiklabs project
 deleted when the lab ends. To move to another project:
 1. Load the data there: `bash scripts/load.sh` in Cloud Shell (or run the notebook), which creates
    the `a4i_health` dataset, then `bq query --use_legacy_sql=false < sql/van_need_v1.sql`.
-2. Enable the Places API (New) and create the service account with the roles above.
-3. Deploy the agent with the new project ID in the command above. `clinic_planner/__init__.py`
-   defaults `GOOGLE_CLOUD_PROJECT` to the lab project, so change that default too.
-4. `PROJECT=<new project> ./frontend/deploy.sh` (it creates a new Maps key there).
+2. `clinic_planner/__init__.py` defaults `GOOGLE_CLOUD_PROJECT` to the lab project; change that
+   default.
+3. `PROJECT=<new project> ./deploy.sh`: it enables the APIs, creates the service account and a
+   new Maps key, and deploys both services.
