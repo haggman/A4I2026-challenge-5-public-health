@@ -141,6 +141,14 @@ Every deploy replaces the running revision and **erases all open sessions** (the
 Two people deploying different branches also overwrite each other's code. Agree who deploys, from
 `main`, with `agent/deploy.sh`, and announce it before running it.
 
+`agent/deploy.sh` enforces this: it refuses to deploy anything but a clean `main` that matches
+GitHub (override: `ALLOW_ANY_BRANCH=1`), and labels each revision with its commit. To see what is
+live and who deployed it:
+
+    gcloud run revisions list --service clinic-planner --region us-east1 \
+      --format='table(metadata.name,metadata.labels.commit,metadata.labels.branch,metadata.annotations."serving.knative.dev/creator")'
+
+
 ## After the hackathon
 
 Both services, the service account and the Maps key live in the Qwiklabs project, which is

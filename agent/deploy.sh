@@ -86,6 +86,20 @@ for spec in \
 done
 echo "Tract boundaries: run 'agent/.venv/bin/python agent/scripts/load_tract_shapes.py' once per new county dataset."
 
+say "Checking that what you deploy is what is on GitHub main"
+# One source of truth: deploy only a clean, up-to-date main, so "what's on main" is what's live.
+# Override for emergencies with ALLOW_ANY_BRANCH=1 (the revision is still labeled with its commit).
+BRANCH="$(git -C "$DIR" rev-parse --abbrev-ref HEAD)"
+SHA="$(git -C "$DIR" rev-parse --short HEAD)"
+if [[ "${ALLOW_ANY_BRANCH:-0}" != "1" ]]; then
+  git -C "$DIR" fetch -q origin main
+  [[ "$BRANCH" == "main" ]] || { echo "Refusing: on branch '$BRANCH'. Merge to main and deploy from main (or ALLOW_ANY_BRANCH=1)."; exit 1; }
+  [[ -z "$(git -C "$DIR" status --porcelain --untracked-files=no)" ]] || { echo "Refusing: uncommitted changes. Commit and merge them first."; exit 1; }
+  [[ "$(git -C "$DIR" rev-parse HEAD)" == "$(git -C "$DIR" rev-parse origin/main)" ]] || { echo "Refusing: local main is not origin/main. Run 'git pull' first."; exit 1; }
+fi
+LABEL="commit=${SHA},branch=$(echo "$BRANCH" | tr -c 'a-z0-9_-' '-' | cut -c1-60)"
+echo "Deploying $BRANCH @ $SHA. Tell the team: 'deploying the agent ($SHA)'."
+
 say "Deploying $SERVICE (builds the container; takes a few minutes)"
 ACCESS=(--allow-unauthenticated)
 [[ "${PRIVATE:-0}" == "1" ]] && ACCESS=(--no-allow-unauthenticated)
@@ -94,7 +108,8 @@ run "$ADK" deploy cloud_run --project "$PROJECT" --region "$REGION" \
   --service_name "$SERVICE" --with_ui \
   --allow_origins "regex:https://.*\.run\.app" --allow_origins "http://localhost:8080" \
   ./clinic_planner -- \
-  --service-account "$SA" "${ACCESS[@]}" --min-instances "$MIN_INSTANCES" --memory 1Gi
+  --service-account "$SA" "${ACCESS[@]}" --min-instances "$MIN_INSTANCES" --memory 1Gi \
+  --labels "$LABEL"
 
 if [[ "${DRY_RUN:-0}" != "1" ]]; then
   URL="$(gcloud run services describe "$SERVICE" --region "$REGION" "${G[@]}" --format='value(status.url)')"
