@@ -160,22 +160,68 @@ FROM grouped GROUP BY grp ORDER BY grp DESC
 """
 
 
-def equity_audit(stop_geo_ids: list[str]) -> dict:
+def equity_audit(stop_geo_ids: list[str], tool_context: ToolContext) -> dict:
     """Compare who lives in the planned stop tracts with Fulton County as a whole, including
-    race/ethnicity, which the planner is forbidden to use.
+    race/ethnicity, which the planner is forbidden to use. From the second round on, it also
+    compares this plan with the previous round's plan (vs_previous_plan): what the revision
+    gained, what it cost, and which tracts were dropped or added.
 
     Args:
         stop_geo_ids: 11-digit census tract IDs from the plan.
 
-    Returns population-weighted plan vs county rows, and caveats.
+    Returns population-weighted plan vs county rows, the comparison with the previous plan
+    (None on the first round), and caveats.
     """
     rows = _rows(_AUDIT_SQL.format(project=_project()),
                  [bigquery.ArrayQueryParameter("stops", "STRING", stop_geo_ids)])
+    plan_row = next((r for r in rows if r["grp"] == "plan"), {})
+
+    vs_previous = None
+    prev = tool_context.state.get("last_audit")
+    if prev and sorted(prev["stops"]) != sorted(stop_geo_ids):
+        keys = ["people", "pct_uninsured_18_64", "pct_no_vehicle", "pct_age_65_plus",
+                "avg_km_to_safety_net", "pop_weighted_median_income"]
+        changes = {}
+        for k in keys:
+            a, b = prev["plan"].get(k), plan_row.get(k)
+            if a is not None and b is not None:
+                changes[k] = {"previous": a, "now": b, "change": round(b - a, 1)}
+        dropped = sorted(set(prev["stops"]) - set(stop_geo_ids))
+        added = sorted(set(stop_geo_ids) - set(prev["stops"]))
+        detail = _rows(f"""
+            SELECT geo_id, approx_uninsured_people, pct_uninsured, pct_no_vehicle,
+                   pct_age_65_plus, km_to_safety_net, van_score
+            FROM `{_project()}.{DATASET}.van_need_v1` WHERE geo_id IN UNNEST(@ids)""",
+            [bigquery.ArrayQueryParameter("ids", "STRING", dropped + added)])
+        vs_previous = {
+            "changes": changes,
+            "dropped_tracts": [d for d in detail if d["geo_id"] in dropped],
+            "added_tracts": [d for d in detail if d["geo_id"] in added],
+            "direction": {
+                "people": "higher is better (more residents reached)",
+                "pct_uninsured_18_64": "higher is better (reaches more uninsured adults aged 18-64)",
+                "pct_no_vehicle": "higher is better (reaches more households without a car)",
+                "pct_age_65_plus": "higher is better (reaches more older residents)",
+                "avg_km_to_safety_net": ("higher is better: the van should go where clinics are FAR. "
+                                         "A DROP means the stops are now closer to existing clinics, "
+                                         "which is a COST"),
+                "pop_weighted_median_income": "lower is better (reaches lower-income tracts)",
+            },
+            "note": ("Report this as 'What this revision gained and what it cost', using "
+                     "'direction' to decide which changes are gains and which are costs. A drop in "
+                     "uninsured share, people reached, no-vehicle share or distance to clinics is a "
+                     "cost, even if the plan is approved. You have no map: never say where a tract "
+                     "is (north, south, downtown)."),
+        }
+    tool_context.state["last_audit"] = {"stops": list(stop_geo_ids), "plan": plan_row}
+
     return {
         "comparison": rows,
+        "vs_previous_plan": vs_previous,
         "caveats": ("ACS 2016-2020 5-year sample estimates, census tract level, with margins of "
                     "error. Median income is missing for many tracts in this public table; check "
-                    "tracts_missing_income before quoting it."),
+                    "tracts_missing_income before quoting it. Uninsured figures cover adults aged "
+                    "18-64 only."),
     }
 
 
@@ -192,6 +238,8 @@ def record_audit(verdict: str, report_for_humans: str, feedback_for_planner: str
             tracts to drop). Must not mention race or ethnicity. Empty when approving.
     """
     approved = verdict.strip().lower().startswith("approve")
+    # Keep the previous round's report, so the next audit can say what the revision gained and cost.
+    tool_context.state["previous_audit_report"] = tool_context.state.get("audit_report", "")
     tool_context.state["audit_report"] = report_for_humans
     tool_context.state["audit_feedback"] = "" if approved else feedback_for_planner
     tool_context.state["audit_verdict"] = "approved" if approved else "rejected"

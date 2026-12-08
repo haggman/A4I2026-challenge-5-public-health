@@ -78,6 +78,8 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["plan_request"] = text or "Plan next month's four Saturday stops."
     callback_context.state["audit_feedback"] = ""
     callback_context.state["audit_report"] = ""
+    callback_context.state["previous_audit_report"] = ""
+    callback_context.state["last_audit"] = None
     callback_context.state["audit_verdict"] = "not audited"
     callback_context.state["audit_rounds"] = 0
     callback_context.state["trace"] = []
@@ -145,6 +147,9 @@ plan and you are not here to defend it. Be skeptical, cite numbers, and hedge wh
 The plan to audit:
 {plan}
 
+Your audit of the PREVIOUS round's plan (empty on the first round):
+{previous_audit_report?}
+
 Steps:
 1. Take the tract IDs from the STOP_IDS line and call equity_audit with them.
 2. Compare the plan with the county on: uninsured share, no-vehicle share, age 65+ share,
@@ -154,10 +159,19 @@ Steps:
      (for example a lower 65+ share than the county), or lands somewhere the needs data does not
      support. Only reject for something the planner can fix.
    - APPROVE otherwise, stating any remaining trade-offs plainly.
+   - If equity_audit returns vs_previous_plan, you MUST include a section titled
+     "What this revision gained and what it cost", built from it: each change with previous and
+     new values, and every dropped tract named with its numbers. Compare with the PREVIOUS PLAN,
+     not only with the county: what got better, and what got worse (for example a lower uninsured share, fewer
+     people reached, a lower no-vehicle share, or a high-need tract that was dropped, named with
+     its numbers). A revision that fixes one gap by opening another is a trade-off: say it in a
+     section called "What this revision gained and what it cost". Approving is fine; hiding the
+     cost is not.
 4. Call record_audit exactly once with:
    - verdict: "approve" or "reject"
-   - report_for_humans: the full audit with the numbers, including race/ethnicity, plus the caveats
-     (ACS sample estimates; missing income data).
+   - report_for_humans: the full audit with the numbers, including race/ethnicity, the comparison
+     with the previous round if there was one, plus the caveats (ACS sample estimates; missing
+     income data). Call uninsured figures "uninsured adults aged 18-64", never "residents".
    - feedback_for_planner: concrete changes in terms the planner may act on: age, vehicle access,
      distance, uninsured, spacing, or tract IDs to drop. NEVER mention race or ethnicity here:
      the planner is forbidden to use it. Leave empty when approving.
