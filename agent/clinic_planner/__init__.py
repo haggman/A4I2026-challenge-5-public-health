@@ -1,0 +1,8 @@
+import os
+
+# Defaults for the team's lab project. Override with environment variables or a .env file.
+os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "TRUE")
+os.environ.setdefault("GOOGLE_CLOUD_PROJECT", "qwiklabs-gcp-00-bc77d9885078")
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "global")
+
+from . import agent  # noqa: E402,F401
