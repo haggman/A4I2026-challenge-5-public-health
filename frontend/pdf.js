@@ -195,6 +195,7 @@
       ],
       when: "WHEN & WHERE", tba: "Place to be announced", near: (x) => `Near ${x}`,
       stop: (n, m) => `Stop ${n} of ${m}`, footer: (c) => `Mobile health van  ·  ${c}`,
+      artCredit: "  ·  Illustration: AI-generated",
     },
     es: {
       kicker: "GRATIS   ·   NO NECESITA SEGURO   ·   SIN CITA",
@@ -205,6 +206,7 @@
       ],
       when: "CUÁNDO Y DÓNDE", tba: "Lugar por anunciar", near: (x) => `Cerca de ${x}`,
       stop: (n, m) => `Parada ${n} de ${m}`, footer: (c) => `Van de salud móvil  ·  ${c}`,
+      artCredit: "  ·  Ilustración: generada por IA",
     },
   };
 
@@ -216,12 +218,30 @@
     const headline = (text && text.headline) || t.headline;
     const blocks = text && text.blocks.length ? text.blocks : t.body;
 
-    // Band: who it's for, and the headline.
-    const hl = wrap(doc, headline, CW, 30, "bold");
-    const bandH = Math.max(160, 104 + (hl.length - 1) * 35 + 42);
-    fill(doc, C.teal); doc.rect(0, 0, PAGE.w, bandH, "F");
-    font(doc, 10, "bold"); ink(doc, C.mint); doc.text(clean(t.kicker), M, 58);
-    font(doc, 30, "bold"); ink(doc, C.white); lines(doc, hl, M, 104, 35);
+    // Band: who it's for, and the headline. With an illustration (Gemini image model, no text in it),
+    // the picture fills the band and a translucent teal panel on its left carries the headline; every
+    // word is still printed here, never drawn by the model.
+    let bandH;
+    if (s.art && s.art.dataUrl) {
+      const artH = Math.round(PAGE.w * (s.art.h || 9) / (s.art.w || 21));
+      const panelW = Math.round(PAGE.w * 0.5);
+      const hlA = wrap(doc, headline, panelW - M - 16, 26, "bold");
+      bandH = Math.max(artH, 96 + hlA.length * 30 + 24);
+      fill(doc, C.teal); doc.rect(0, 0, PAGE.w, bandH, "F");
+      doc.addImage(s.art.dataUrl, s.art.format || "JPEG", 0, bandH - artH, PAGE.w, artH, s.art.alias, "FAST");
+      if (doc.GState) doc.setGState(new doc.GState({ opacity: 0.86 }));
+      fill(doc, C.teal); doc.rect(0, 0, panelW, bandH, "F");
+      if (doc.GState) doc.setGState(new doc.GState({ opacity: 1 }));
+      font(doc, 8.5, "bold"); ink(doc, C.mint);
+      lines(doc, wrap(doc, t.kicker, panelW - M - 16, 8.5, "bold"), M, 56, 12);
+      font(doc, 26, "bold"); ink(doc, C.white); lines(doc, hlA, M, 100, 30);
+    } else {
+      const hl = wrap(doc, headline, CW, 30, "bold");
+      bandH = Math.max(160, 104 + (hl.length - 1) * 35 + 42);
+      fill(doc, C.teal); doc.rect(0, 0, PAGE.w, bandH, "F");
+      font(doc, 10, "bold"); ink(doc, C.mint); doc.text(clean(t.kicker), M, 58);
+      font(doc, 30, "bold"); ink(doc, C.white); lines(doc, hl, M, 104, 35);
+    }
 
     // When & where card, with a calendar tile.
     const top = bandH + 28, tileW = 96, x2 = M + 22 + tileW + 24, w2 = PAGE.w - M - 22 - x2;
@@ -261,7 +281,7 @@
     // Footer.
     stroke(doc, C.line); doc.setLineWidth(0.8); doc.line(M, PAGE.h - 58, PAGE.w - M, PAGE.h - 58);
     font(doc, 9, "normal"); ink(doc, C.gray);
-    doc.text(clean(t.footer(s.county)), M, PAGE.h - 40);
+    doc.text(clean(t.footer(s.county) + (s.art && s.art.dataUrl ? t.artCredit : "")), M, PAGE.h - 40);
     doc.text(clean(t.stop(s.n, s.m)), PAGE.w - M, PAGE.h - 40, { align: "right" });
   }
 

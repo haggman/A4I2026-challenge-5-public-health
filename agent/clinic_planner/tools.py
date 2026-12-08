@@ -843,3 +843,79 @@ def remember_plan_sites(sites_text: str) -> int:
                 None, *[bigquery.ScalarQueryParameter(k, "STRING", v) for k, v in r.items()]) for r in rows])])).result()
     return len(rows)
 
+
+
+# --------------------------------------------------------------------------- flyer illustrations (Nano Banana)
+# Gemini image models draw the ART only. Every word on a flyer (date, place, address, English and
+# Spanish) is printed by the PDF code, so an image model can never misspell an address.
+
+IMAGE_MODELS = [m for m in os.environ.get("FLYER_IMAGE_MODELS",
+                                          "gemini-3.1-flash-image,gemini-2.5-flash-image").split(",") if m]
+
+_PLACE_WORDS = {
+    "library": "a small public library", "community_center": "a neighborhood community center",
+    "school": "a neighborhood school", "primary_school": "an elementary school",
+    "secondary_school": "a high school", "preschool": "a small preschool",
+    "church": "a neighborhood church", "mosque": "a neighborhood mosque",
+    "synagogue": "a neighborhood synagogue", "hindu_temple": "a neighborhood temple",
+}
+
+
+def _season(d: datetime.date) -> str:
+    return {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
+            6: "summer", 7: "summer", 8: "summer"}.get(d.month, "autumn")
+
+
+def _as_jpeg(data: bytes, mime: str) -> tuple[bytes, str]:
+    """PNG from the model is ~1 MB; a JPEG at 1600 px wide is ~150 KB and prints the same."""
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        if im.width > 1600:
+            im = im.resize((1600, round(im.height * 1600 / im.width)))
+        out = io.BytesIO()
+        im.save(out, "JPEG", quality=82, optimize=True)
+        return out.getvalue(), "image/jpeg"
+    except Exception:  # noqa: BLE001  (keep the original if Pillow is missing)
+        return data, mime
+
+
+def flyer_illustration(kind: str, county_label: str, when: datetime.date | None = None) -> tuple[bytes, str, str]:
+    """One header illustration for a stop's flyer. Returns (image bytes, mime type, model used).
+
+    Generic on purpose: it shows the KIND of place (a school, a church), never the real building,
+    and contains no text of any kind.
+    """
+    from google import genai
+    from google.genai import types as gtypes
+    when = when or _last_saturday() + datetime.timedelta(days=7)
+    place = _PLACE_WORDS.get(kind, "a neighborhood gathering place")
+    prompt = (
+        f"Warm, friendly flat vector illustration for the top banner of a free community health "
+        f"flyer. A white mobile health clinic van with a simple green cross on its side is parked "
+        f"in front of {place} (generic, not a real building) in a {county_label} neighborhood, on a "
+        f"bright {_season(when)} Saturday morning. Neighbors of different ages and backgrounds walk "
+        f"up: an older adult with a cane, a parent holding a child's hand, a young adult. A nurse "
+        f"in scrubs smiles at the van's open door. Soft optimistic colors, teal and mint accents, "
+        f"simple shapes, gentle shadows. Keep the LEFT THIRD of the picture calm and plain (sky "
+        f"and soft background, no people or objects) so a headline can sit there; put the van and "
+        f"people in the right two thirds. Absolutely no text, letters, numbers, words, signs with "
+        f"writing, logos or brand names anywhere in the image.")
+    client = genai.Client()
+    last = None
+    for model in IMAGE_MODELS:
+        try:
+            r = client.models.generate_content(
+                model=model, contents=prompt,
+                config=gtypes.GenerateContentConfig(
+                    response_modalities=["IMAGE"],
+                    image_config=gtypes.ImageConfig(aspect_ratio="21:9")))
+            for p in r.candidates[0].content.parts:
+                if p.inline_data and p.inline_data.data:
+                    data, mime = _as_jpeg(p.inline_data.data, p.inline_data.mime_type or "image/png")
+                    return data, mime, model
+            last = RuntimeError(f"{model} returned no image")
+        except Exception as e:  # noqa: BLE001  (try the next model)
+            last = e
+    raise last or RuntimeError("no image model configured")

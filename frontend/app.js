@@ -308,6 +308,8 @@
     // The parking spots and the flyer text, for the printable PDFs (pdf.js).
     if (S.run && typeof delta.sites === "string") { S.run.sites = delta.sites; renderList(); }
     if (S.run && typeof delta.flyer === "string") { S.run.flyer = delta.flyer; renderList(); }
+    // Header illustrations from a Gemini image model, saved by the agent as ADK artifacts.
+    if (S.run && delta.flyer_art && typeof delta.flyer_art === "object") { S.run.flyerArt = delta.flyer_art; renderList(); }
     if (delta.audit_verdict && S.run && delta.audit_verdict !== "not audited") {
       S.run.verdict = delta.audit_verdict;
       showPlan(S.run);
@@ -411,17 +413,44 @@
     };
   }
 
+  // Load the stops' illustrations (ADK artifacts) as data URLs for jsPDF. A stop without one gets
+  // the plain teal header, so an illustrated PDF never fails because of the image model.
+  const artCache = {};
+  async function loadArt(stops) {
+    const names = (S.plan && S.plan.flyerArt) || {};
+    await Promise.all(stops.map(async (st) => {
+      const name = names[st.geo_id];
+      if (!name || !S.sessionId) return;
+      if (!artCache[name]) {
+        artCache[name] = (async () => {
+          const res = await api(`/apps/${APP}/users/${encodeURIComponent(S.userId)}/sessions/${encodeURIComponent(S.sessionId)}/artifacts/${encodeURIComponent(name)}`);
+          if (!res.ok) throw new Error(`artifact ${name}: ${res.status}`);
+          const part = await res.json();
+          const blob = part.inlineData || part.inline_data;
+          if (!blob || !blob.data) throw new Error(`artifact ${name} has no image`);
+          const mime = blob.mimeType || blob.mime_type || "image/jpeg";
+          const b64 = String(blob.data).replace(/-/g, "+").replace(/_/g, "/");
+          return { dataUrl: `data:${mime};base64,${b64}`, format: mime.includes("png") ? "PNG" : "JPEG", w: 21, h: 9, alias: name };
+        })().catch((e) => { console.warn("illustration failed:", e); delete artCache[name]; return null; });
+      }
+      st.art = await artCache[name];
+    }));
+  }
+
   async function downloadPdf(kind, n, btn) {
     const data = planDocData();
     if (!data) return;
+    const illustrated = kind === "illustrated";
+    if (illustrated) kind = "flyers";
     const label = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = "Making PDF…"; }
     try {
       const jsPDF = await loadJsPDF();
+      if (illustrated) await loadArt(n ? data.stops.filter((st) => st.n === n) : data.stops);
       const P = window.HVP_PDF, county = P.slug(C.name), first = P.isoDate(data.stops[0].date);
       if (kind === "overview") P.overview(jsPDF, data).save(`van-stops-${county}-${first}.pdf`);
-      else if (n) P.flyers(jsPDF, data, n).save(`flyer-stop-${n}-${P.isoDate(data.stops[n - 1].date)}-${county}.pdf`);
-      else P.flyers(jsPDF, data).save(`flyers-${county}-${first}.pdf`);
+      else if (n) P.flyers(jsPDF, data, n).save(`flyer-stop-${n}-${P.isoDate(data.stops[n - 1].date)}-${county}${illustrated ? "-illustrated" : ""}.pdf`);
+      else P.flyers(jsPDF, data).save(`flyers-${county}-${first}${illustrated ? "-illustrated" : ""}.pdf`);
       if (btn) btn.textContent = label;
     } catch (e) {
       console.warn("PDF failed:", e);
@@ -430,6 +459,8 @@
       if (btn) btn.disabled = false;
     }
   }
+
+  const hasArt = (plan) => !!(plan && plan.flyerArt && Object.keys(plan.flyerArt).length);
 
   function downloadsHtml(plan) {
     if (!plan || !plan.final.length) return "";
@@ -440,7 +471,11 @@
       <div class="dl-row"><span class="dl-label">Flyers</span>
         <button type="button" class="btn" data-pdf="flyers" title="One flyer per stop, English and Spanish">All (PDF)</button>
         ${plan.final.map((g, i) => `<button type="button" class="btn num" data-pdf="flyers" data-n="${i + 1}" title="Flyer for stop ${i + 1}: ${esc(tractLabel(g))}">${i + 1}</button>`).join("")}
-      </div></div>`;
+      </div>${hasArt(plan) ? `
+      <div class="dl-row"><span class="dl-label">Illustrated</span>
+        <button type="button" class="btn" data-pdf="illustrated" title="Flyers with a header illustration made by a Gemini image model (Nano Banana). Every word is printed by us, not drawn by the model.">All (PDF)</button>
+        ${plan.final.map((g, i) => (plan.flyerArt || {})[g] ? `<button type="button" class="btn num" data-pdf="illustrated" data-n="${i + 1}" title="Illustrated flyer for stop ${i + 1}">${i + 1}</button>` : "").join("")}
+      </div>` : ""}</div>`;
   }
 
   function wireDownloads(root) {
@@ -744,6 +779,7 @@
       <div class="actions">
         ${inCounty ? `<button type="button" class="btn serve${served ? " on" : ""}" id="serve-btn">${served ? "✓ Serving this tract" : "Serve this tract"}</button>` : ""}
         ${st && st.kind === "stop" && !S.running ? `<button type="button" class="btn" data-pdf="flyers" data-n="${st.n}" title="English and Spanish, ready to print">Flyer for stop ${st.n} (PDF)</button>` : ""}
+        ${st && st.kind === "stop" && !S.running && S.plan && (S.plan.flyerArt || {})[g] ? `<button type="button" class="btn" data-pdf="illustrated" data-n="${st.n}" title="With a header illustration made by a Gemini image model">Illustrated flyer (PDF)</button>` : ""}
         ${inCounty ? `<button type="button" class="btn" id="ask-btn">Ask the coordinator</button>` : ""}
         ${mapsLink ? `<a class="btn" href="${mapsLink}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}
       </div>`;
