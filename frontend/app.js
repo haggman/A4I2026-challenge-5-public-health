@@ -682,17 +682,19 @@
 
   async function loadTracts() {
     const fips = C.fips;
-    S.all = []; S.rank = {};
+    S.all = []; S.rank = {}; S.allState = "loading";
     renderList();
-    let all = [];
+    let all = null;
     try {
       // counties/<fips>.tracts.json: every tract in the chosen county (fetch_tracts.py).
-      const r = await fetch(`counties/${encodeURIComponent(fips)}.tracts.json`);
-      const d = await r.json();
-      all = d.tracts || [];
-    } catch (e) { all = []; }
+      // no-cache: revalidate, so a redeploy with new data is picked up straight away.
+      const r = await fetch(`counties/${encodeURIComponent(fips)}.tracts.json`, { cache: "no-cache" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      all = (await r.json()).tracts || [];
+    } catch (e) { all = null; }
     if (fips !== C.fips) return;  // the nurse picked another county meanwhile
-    S.all = all;
+    S.allState = all ? "ok" : "error";
+    S.all = all || [];
     S.all.forEach((t) => {
       S.tracts[t.geo_id] = Object.assign({}, t, S.tracts[t.geo_id] || {});
       if (t.name) S.names[t.geo_id] = t.name;
@@ -896,7 +898,12 @@
     const rows = listItems();
     $("tl-count").textContent = rows.length === S.all.length ? `${rows.length} tracts` : `${rows.length} of ${S.all.length}`;
     if (!rows.length) {
-      ul.innerHTML = `<li class="tl-empty">${S.all.length ? "No neighborhoods match." : "Loading neighborhoods…"}</li>`;
+      ul.innerHTML = S.all.length ? `<li class="tl-empty">No neighborhoods match.</li>`
+        : S.allState === "error"
+          ? `<li class="tl-empty">Couldn't load the neighborhood list. <button type="button" class="btn ghost" id="tl-retry">Try again</button></li>`
+          : `<li class="tl-empty">Loading neighborhoods…</li>`;
+      const retry = $("tl-retry");
+      if (retry) retry.onclick = () => loadTracts();
       return;
     }
     ul.innerHTML = rows.map((t) => {
@@ -1258,7 +1265,7 @@
   async function setCounty(fips) {
     if (C.fips === fips && C.loaded) return;
     try {
-      const r = await fetch(`counties/${encodeURIComponent(fips)}.json`);
+      const r = await fetch(`counties/${encodeURIComponent(fips)}.json`, { cache: "no-cache" });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       C = Object.assign(await r.json(), { loaded: true });
     } catch (e) {
@@ -1270,8 +1277,9 @@
     renderSuggestions();
     renderCountyPicker();
     S.reports = []; S.visits = {}; S.reportsState = "idle";
-    M.showCounty();
+    // The list first: it doesn't need the map, so a map error must not leave it empty.
     loadTracts();
+    try { M.showCounty(); } catch (e) { console.warn("Map couldn't switch county:", e); }
     loadReports();
   }
 
@@ -1385,9 +1393,10 @@
       }
     }
     if (!restored) {
-      try { await api("/list-apps"); setConn(true); } catch (e) { setConn(false, e.message); }
+      // Show the county right away; check the coordinator in the background.
+      api("/list-apps").then(() => setConn(true), (e) => setConn(false, e.message));
+      await setCounty(store.get("hvp.county") || DEFAULT_FIPS);
     }
-    if (!restored) await setCounty(store.get("hvp.county") || DEFAULT_FIPS);
     M.init();
   }
 
