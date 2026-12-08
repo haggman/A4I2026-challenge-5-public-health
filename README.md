@@ -597,7 +597,7 @@ own. Review before you accept.
    class-demo/a4i-2026/notebooks/challenge-5-public-health/c5_01_load_explore.ipynb
    ```
 
-   *(If the Cloud Storage option is missing or rejects the path, open https://storage.googleapis.com/class-demo/a4i-2026/notebooks/challenge-5-public-health/c5_01_load_explore.ipynb in a browser tab to download the notebook, then use* ***Import → Upload****. The same file is in this repo at `notebooks/c5_01_load_explore.ipynb`.)*
+   *(If the Cloud Storage option is missing or rejects the path, download the notebook from this repo at [`notebooks/c5_01_load_explore.ipynb`](https://github.com/izalamea/A4I2026-challenge-5-public-health/blob/main/notebooks/c5_01_load_explore.ipynb) (use the download button on that page), then use* ***Import → Upload****.)*
 
 4. Click **Import**, open the notebook, set `COUNTY_FIPS` at the top (and the matching
    `COUNTY_NAME` and `STATE_ABBR`—the cell checks them), and run the cells top to bottom. It takes
