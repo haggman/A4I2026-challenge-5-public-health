@@ -149,7 +149,7 @@ the race rule is enforced by design rather than by trust.
 | `save_field_report` | field_reporter | Saves one clinic day's report (counts and places only) to BigQuery; finds the tract from the plan's site list or Google Maps |
 | `nearby_care` | coordinator, assembler | The 3 nearest clinics that take uninsured patients per stop, with weekly hours where HRSA publishes them |
 | `data_gaps` | coordinator, assembler | Live counts of what the data cannot see (0 shortage areas, clinic hours for 23 of 47 sites, missing income...) |
-| `find_parking_sites` | site_scout | Libraries, community centers, schools and places of worship near the tract center, scored by kind, distance and nearest bus stop |
+| `find_parking_sites` | site_scout | Libraries, community centers, schools and places of worship, each tested against the tract's real 2020 boundary (inside first; otherwise labeled "just outside, N m past its edge"), scored by kind and nearest bus stop |
 | `tract_profile` | coordinator | All numbers for one tract |
 | `regional_illness_trend` | coordinator | Weekly flu/COVID/RSV share of ED visits for the four-county region, with how old the latest week is |
 | `air_quality_summary` | coordinator | PM2.5 across the county, with why it can't be used to site a van |
@@ -169,6 +169,7 @@ the race rule is enforced by design rather than by trust.
 | CDC NSSP | `a4i_health.disease_weekly` | Regional illness trend (four counties) |
 | CDC/EPA PM2.5 model (2021) | `a4i_health.exposure_tracts` | Air quality (12 km grid; context, not siting) |
 | Google Maps Places API | live calls | Parking candidates and bus stops (shown, not stored) |
+| Census TIGERweb 2020 tract boundaries | `a4i_health.tract_shapes` (our table) | Keeps parking spots inside the chosen tract; matches field reports to the right tract |
 | Nurse field reports | `a4i_health.field_reports` (our table) | Ground truth from each clinic day, written by the field reporter |
 
 The full column list is in [`data/data_dictionary.md`](data/data_dictionary.md).
@@ -197,6 +198,7 @@ flowchart LR
 - **Rates are modeled estimates** (CDC PLACES), not counts. Tracts a point or two apart may be the same.
 - **Distances are straight-line** to federally listed sites only (field reports are how we learn real access). Free and county clinics aren't
   in any national list, so the real nearest option may be closer.
+- **Some neighborhoods have no library, school, community center or place of worship inside them;** the spot is then just outside and labeled so.
 - **Parking spots are suggestions.** A person still checks highway frontage, sidewalks, Saturday
   access and the site's permission.
 - **The illness trend describes a four-county region**, never a neighborhood.

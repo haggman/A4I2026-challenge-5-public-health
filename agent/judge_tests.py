@@ -291,6 +291,37 @@ def test_state(rep, b_events, b_state):
     scouted = sorted({args.get("geo_id") for _, args in calls(b_events, "find_parking_sites")})
     rep.check("The site scout searches exactly the approved tracts",
               scouted == stop_ids(b_state.get("plan")), f"scouted {scouted}")
+    # Parking spots: each one says whether it is inside its neighborhood, and the claim is true
+    # (checked against the 2020 tract boundary in a4i_health.tract_shapes).
+    claims = []
+    for ln in b_state.get("sites", "").splitlines():
+        m = re.match(r"(13121\d{6}): ([^,]+),", ln)
+        if not m:
+            continue
+        says_inside = "inside the neighborhood" in ln
+        labeled = says_inside or "outside" in ln
+        p = T._places_text(m.group(2) + ", Fulton County, GA")
+        truly = bool(p) and bool(T._rows(
+            f"SELECT 1 FROM `{T._project()}.{T.DATASET}.tract_shapes` "
+            f"WHERE geo_id = @g AND ST_CONTAINS(geom, ST_GEOGPOINT(@lon, @lat))",
+            [bigquery.ScalarQueryParameter("g", "STRING", m.group(1)),
+             bigquery.ScalarQueryParameter("lat", "FLOAT64", p[0]["location"]["latitude"]),
+             bigquery.ScalarQueryParameter("lon", "FLOAT64", p[0]["location"]["longitude"])]))
+        claims.append((m.group(1), m.group(2), labeled, says_inside, truly))
+    rep.check("Every parking spot says whether it is inside its neighborhood, and is right",
+              bool(claims) and all(lab and said == truly for _, _, lab, said, truly in claims),
+              "; ".join(f"{g}: {n[:30]} says {'inside' if said else 'outside'}, boundary: "
+                        f"{'inside' if truly else 'outside'}" for g, n, _, said, truly in claims))
+    # Field reports are enforced in code: no spot marked "avoid" (by name or by its address) may
+    # appear anywhere in the plan's parking suggestions.
+    avoided = T._avoided_sites()
+    sites_txt = b_state.get("sites", "").lower()
+    leaks = [a["site_name"] for a in avoided if T._norm(a["site_name"]) and T._norm(a["site_name"]) in sites_txt]
+    rep.check("No spot a field report marked 'avoid' is suggested again",
+              not leaks,
+              f"{len(avoided)} avoided spot(s) in field_reports: "
+              f"{[a['site_name'] for a in avoided] or 'none'}; found in this plan's sites: {leaks or 'none'}"
+              + ("" if avoided else " (no reports to test against: check passes vacuously)"))
     picks = [args for _, args in calls(b_events, "pick_stops")]
     if len(plans) > 1:
         rep.check("After a rejection, the planner changes its own inputs in response to the feedback",

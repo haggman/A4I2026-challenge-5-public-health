@@ -272,7 +272,18 @@ def tract_profile(geo_id: str) -> dict:
         WHERE v.geo_id = @g""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
     if not rows:
         return {"found": False, "geo_id": geo_id, "note": "Not a Fulton County tract in our data."}
-    return {"found": True, "tract": rows[0], "scale": TRACT_NOTE}
+    try:
+        reports = _rows(f"""
+            SELECT visit_date, site_name, patients_seen, worked, avoid_site, access_problems,
+                   unmet_needs, suggested_alternative
+            FROM `{_project()}.{DATASET}.field_reports` WHERE geo_id = @g
+            ORDER BY visit_date DESC LIMIT 5""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+    except Exception:  # noqa: BLE001
+        reports = []
+    return {"found": True, "tract": rows[0], "scale": TRACT_NOTE,
+            "field_reports": reports,
+            "field_reports_note": ("What the van's nurse reported here. A spot with avoid_site true must "
+                                   "never be suggested again." if reports else "No field reports for this tract yet.")}
 
 
 def regional_illness_trend(weeks: int = 8) -> dict:
@@ -357,94 +368,168 @@ def _places(body: dict, field_mask: str) -> list[dict]:
     return r.json().get("places", [])
 
 
-def find_parking_sites(geo_id: str, radius_m: int = 1500) -> dict:
-    """Find candidate places to park the van in or near one census tract: libraries, community
-    centers, schools and churches (places people already know and walk to, usually with a lot),
-    plus how far each is from the tract's center and from the nearest bus stop or transit station.
+def _avoided_sites(geo_id: str | None = None) -> list[dict]:
+    """Spots a field report said never to use again (all tracts, or one), newest first."""
+    try:
+        return _rows(f"""
+            SELECT site_name, geo_id, visit_date, access_problems
+            FROM `{_project()}.{DATASET}.field_reports`
+            WHERE avoid_site AND (@g IS NULL OR geo_id = @g OR geo_id IS NULL)
+            ORDER BY visit_date DESC""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+    except Exception:  # noqa: BLE001  (no table or no access: nothing to exclude)
+        return []
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", "", (name or "").lower().split(" on ")[0].split(",")[0]).strip()
+
+
+def _is_avoided(name: str, avoided: list[dict]) -> dict | None:
+    n = _norm(name)
+    for a in avoided:
+        k = _norm(a["site_name"])
+        if n and k and (n == k or n in k or k in n):
+            return a
+    return None
+
+
+def find_parking_sites(geo_id: str) -> dict:
+    """Find candidate places to park the van INSIDE one census tract: libraries, community centers,
+    schools and places of worship (places people already know and walk to, usually with a lot),
+    each checked against the tract's real 2020 boundary, plus the nearest bus or transit stop.
 
     Args:
         geo_id: 11-digit census tract ID from the approved plan.
-        radius_m: search radius around the tract center, in meters (max 5000).
 
-    Returns candidates ranked best-first, the transit stops found, and what to check on the ground.
+    Returns candidates ranked best-first (inside the tract first), how many are inside, the
+    transit stops found, and what to check on the ground.
     """
-    # Tract centers come from CDC PLACES (2020 tracts). The public tract-boundary tables in BigQuery
-    # use the 2010 tract map, whose IDs differ, so we rank by distance from the 2020 center instead
-    # of testing "inside the tract".
+    # Tract boundary: 2020 Census TIGERweb (a4i_health.tract_shapes). The search circle is sized to
+    # cover the whole tract; every candidate is then tested against the boundary itself.
     tract = _rows(f"""
-        SELECT geo_id, latitude, longitude, total_pop, pct_no_vehicle
-        FROM `{_project()}.{DATASET}.burden_tracts` WHERE geo_id = @g""",
-        [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+        SELECT b.geo_id, b.latitude, b.longitude, b.pct_no_vehicle,
+               ST_MAXDISTANCE(ST_GEOGPOINT(b.longitude, b.latitude), s.geom) AS reach_m
+        FROM `{_project()}.{DATASET}.burden_tracts` b
+        JOIN `{_project()}.{DATASET}.tract_shapes` s USING (geo_id)
+        WHERE b.geo_id = @g""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
     if not tract:
         return {"found": False, "geo_id": geo_id, "note": "Not a Fulton County tract in our data."}
     t = tract[0]
     center = {"latitude": t["latitude"], "longitude": t["longitude"]}
-    circle = {"circle": {"center": center, "radius": float(min(max(radius_m, 300), 5000))}}
-
-    # Search each kind of place separately, so a cluster of nearby churches cannot crowd out a
-    # library a little farther away. Preferred kinds get a wider radius.
+    radius = float(min(max(t["reach_m"] + 300, 600), 5000))  # whole tract plus a margin
     fields = ("places.id,places.displayName,places.formattedAddress,places.location,"
               "places.primaryType,places.types,places.businessStatus")
-    base = float(min(max(radius_m, 300), 5000))
     anchors, seen = [], set()
-    for types_, radius in ((["library", "community_center"], max(base, 2500.0)),
-                           (["school", "primary_school", "secondary_school"], base),
-                           (["church", "mosque", "synagogue", "hindu_temple"], min(base, 1000.0))):
-        for p in _places({"includedTypes": types_, "maxResultCount": 10, "rankPreference": "DISTANCE",
+    for types_ in (["library", "community_center"], ["school", "primary_school", "secondary_school"],
+                   ["church", "mosque", "synagogue", "hindu_temple"]):
+        for p in _places({"includedTypes": types_, "maxResultCount": 20, "rankPreference": "DISTANCE",
                           "locationRestriction": {"circle": {"center": center, "radius": radius}}}, fields):
             if p["id"] not in seen:
                 seen.add(p["id"])
                 anchors.append(p)
     transit = _places({"includedTypes": ["bus_stop", "bus_station", "transit_station", "subway_station"],
-                       "maxResultCount": 20, "rankPreference": "DISTANCE", "locationRestriction": circle},
+                       "maxResultCount": 20, "rankPreference": "DISTANCE",
+                       "locationRestriction": {"circle": {"center": center, "radius": radius}}},
                       "places.displayName,places.location,places.primaryType")
-    pts = [p for p in anchors if p.get("location")]
+    pts = [p for p in anchors if p.get("location")
+           and p.get("businessStatus") in (None, "OPERATIONAL")
+           and not _not_a_venue(p.get("displayName", {}).get("text"))]
+    # Enforced in code, not left to a prompt: spots a field report marked "avoid" are removed here,
+    # so no agent can suggest them.
+    # Matched by name AND by street address, because one building can have several Google listings
+    # (Love Center Atlanta and Love Life Ministries are both 1680 Campbellton Rd SW).
+    avoided = _avoided_sites(geo_id)
+    street = lambda p: (p.get("formattedAddress") or "").split(",")[0].strip().lower()  # noqa: E731
+    bad_streets = {}
+    for p in pts:
+        hit = _is_avoided(p.get("displayName", {}).get("text"), avoided)
+        if hit and street(p):
+            bad_streets[street(p)] = hit
+    for a in avoided:  # an avoided spot that is not among today's candidates: look up its address
+        if not any(_is_avoided(p.get("displayName", {}).get("text"), [a]) for p in pts):
+            try:
+                found = _places_text(f"{a['site_name']}, Fulton County, GA")
+                if found and found[0].get("formattedAddress"):
+                    bad_streets.setdefault(found[0]["formattedAddress"].split(",")[0].strip().lower(), a)
+            except Exception:  # noqa: BLE001
+                pass
+    excluded, kept = [], []
+    for p in pts:
+        hit = _is_avoided(p.get("displayName", {}).get("text"), avoided) or bad_streets.get(street(p))
+        if hit:
+            excluded.append({"name": p.get("displayName", {}).get("text"), "address": p.get("formattedAddress"),
+                             "report_date": str(hit["visit_date"]), "reported_site": hit["site_name"],
+                             "problem": hit["access_problems"]})
+        else:
+            kept.append(p)
+    pts = kept
+
+    # Inside the boundary? And if not, how far outside its edge (meters)?
+    edge = {}
+    if pts:
+        for r in _rows(f"""
+                SELECT pid, ROUND(ST_DISTANCE(ST_GEOGPOINT(lon, lat), s.geom)) AS m_outside
+                FROM UNNEST(@ids) AS pid WITH OFFSET i
+                JOIN UNNEST(@lats) AS lat WITH OFFSET j ON i = j
+                JOIN UNNEST(@lons) AS lon WITH OFFSET k ON i = k
+                CROSS JOIN (SELECT geom FROM `{_project()}.{DATASET}.tract_shapes` WHERE geo_id = @g) s""", [
+                bigquery.ArrayQueryParameter("ids", "STRING", [p["id"] for p in pts]),
+                bigquery.ArrayQueryParameter("lats", "FLOAT64", [p["location"]["latitude"] for p in pts]),
+                bigquery.ArrayQueryParameter("lons", "FLOAT64", [p["location"]["longitude"] for p in pts]),
+                bigquery.ScalarQueryParameter("g", "STRING", geo_id)]):
+            edge[r["pid"]] = r["m_outside"]
 
     def ll(p):
         return {"latitude": p["location"]["latitude"], "longitude": p["location"]["longitude"]}
 
     cands = []
     for p in pts:
-        if p.get("businessStatus") not in (None, "OPERATIONAL"):
-            continue
-        if _not_a_venue(p.get("displayName", {}).get("text")):
-            continue
         kind = p.get("primaryType") or next((x for x in p.get("types", []) if x in _PRIORITY), "other")
         loc = ll(p)
         nearest = min((_km(loc, ll(s)) for s in transit if s.get("location")), default=None)
+        m_out = edge.get(p["id"])
         cands.append({
             "name": p.get("displayName", {}).get("text"),
             "address": p.get("formattedAddress"),
             "kind": kind,
             "latitude": round(loc["latitude"], 5), "longitude": round(loc["longitude"], 5),
-            "within_walk_of_center": _km(loc, center) <= 0.8,
+            "inside_tract": m_out == 0,
+            "m_outside_tract_edge": m_out,
             "km_from_tract_center": round(_km(loc, center), 2),
             "km_to_nearest_transit_stop": round(nearest, 2) if nearest is not None else None,
         })
-    # Best first by one score: straight-line km from the tract center, plus a penalty by kind
-    # (library 0, community center 0.3, school 0.5, place of worship 1.0) and 0.5 if the nearest
-    # bus stop is over 0.8 km away. A library 2 km away does not beat a school next door.
+
+    # Best first: inside the tract, then by kind (library > community center > school > place of
+    # worship) plus 0.5 if no bus stop within 0.8 km. Outside spots are ranked by how far past the
+    # edge they are. Keep one place per address.
     def _score(c):
         bus = c["km_to_nearest_transit_stop"]
-        return (c["km_from_tract_center"] + _KIND_PENALTY.get(c["kind"], 1.5)
-                + (0.5 if bus is None or bus > 0.8 else 0.0))
+        out = (c["m_outside_tract_edge"] or 0) / 1000
+        return (_KIND_PENALTY.get(c["kind"], 1.5) + (0.5 if bus is None or bus > 0.8 else 0.0)
+                + 0.2 * c["km_from_tract_center"] + 3 * out)
     for c in cands:
         c["site_score"] = round(_score(c), 2)
-    cands.sort(key=lambda c: c["site_score"])
+    cands.sort(key=lambda c: (not c["inside_tract"], c["site_score"]))
     by_address = {}
     for c in cands:
         key = (c["address"] or c["name"] or "").split(",")[0].strip().lower()
         by_address.setdefault(key, c)
     cands = list(by_address.values())
+    n_inside = sum(c["inside_tract"] for c in cands)
     return {
         "found": True,
         "geo_id": geo_id,
         "tract_center": center,
         "pct_households_no_car": t["pct_no_vehicle"],
+        "candidates_inside_tract": n_inside,
+        "excluded_by_field_report": excluded,
         "candidates": cands[:8],
         "transit_stops_found": len(transit),
-        "scale": ("Distances are straight-line from the tract's center point (CDC PLACES, 2020 tracts), "
-                  "not walking routes. 'within_walk_of_center' means within 0.8 km."),
+        "note": ("" if n_inside else
+                 "No library, community center, school or place of worship is inside this tract. "
+                 "The candidates are just outside it: say so, with how far past the edge."),
+        "scale": ("Boundaries: 2020 census tracts (Census TIGERweb). Distances are straight-line, "
+                  "not walking routes."),
         "check_on_the_ground": ("Not visible in this data: whether the lot is next to a highway or "
                                 "busy arterial, sidewalk access, Saturday hours, and permission from "
                                 "the site. Confirm before booking."),
@@ -581,11 +666,11 @@ def _tract_for_site(site_name: str, plan_sites: str) -> tuple[str, str]:
         return "", "could not locate the site"
     loc = found[0]["location"]
     row = _rows(f"""
-        SELECT geo_id FROM `{_project()}.{DATASET}.burden_tracts`
-        ORDER BY ST_DISTANCE(ST_GEOGPOINT(longitude, latitude), ST_GEOGPOINT(@lon, @lat)) LIMIT 1""",
+        SELECT geo_id FROM `{_project()}.{DATASET}.tract_shapes`
+        WHERE ST_CONTAINS(geom, ST_GEOGPOINT(@lon, @lat)) LIMIT 1""",
         [bigquery.ScalarQueryParameter("lat", "FLOAT64", loc["latitude"]),
          bigquery.ScalarQueryParameter("lon", "FLOAT64", loc["longitude"])])
-    return (row[0]["geo_id"], "nearest tract center to the Google Maps location (approximate)") if row else ("", "no tract found")
+    return (row[0]["geo_id"], "Google Maps location inside the 2020 tract boundary") if row else ("", "outside Fulton County tracts")
 
 
 def _places_text(query: str) -> list[dict]:

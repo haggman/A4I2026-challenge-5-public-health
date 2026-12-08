@@ -239,11 +239,12 @@ Field reports from the van's nurse (empty if none):
 {field_notes?}
 
 For EACH tract in the STOP_IDS line, call find_parking_sites. Then pick:
-- a recommended spot and one backup AT A DIFFERENT ADDRESS. Candidates come ranked best-first
-  by site_score, which already weighs the kind of place (library, then community center, then
-  school, then place of worship) against walking distance and the nearest bus stop. Take the
-  first suitable one. Skip places that are clearly not public-facing (corporate training centers, private
-  offices). If nothing within walking distance fits, call it again with radius_m=2500 and say so.
+- a recommended spot and one backup AT A DIFFERENT ADDRESS, INSIDE the tract (inside_tract true).
+  Candidates come ranked best-first: inside the tract, then library, community center, school
+  (a public school lot is usually free on Saturdays), place of worship, near a bus stop. Take the
+  first suitable one. Only if no suitable candidate is inside, use one just outside and say
+  "just outside the neighborhood, <m_outside_tract_edge> m past its edge". Skip places that are
+  clearly not public-facing (corporate training centers, private offices, businesses).
 - Never recommend a spot a field report marks AVOID THIS SITE. If the nurse suggested a better
   spot and a candidate matches it, prefer that one. If the report names a road as the barrier
   (a busy road people had to cross), do not pick a spot whose address is on that same road when
@@ -254,7 +255,7 @@ For EACH tract in the STOP_IDS line, call find_parking_sites. Then pick:
 
 Output exactly this, and nothing else:
 WHERE TO PARK
-<geo_id>: <name>, <address> (<kind>; <km_from_tract_center> km from the neighborhood center; bus stop <km_to_nearest_transit_stop> km). Backup: <name>, <address>. Why: <one plain sentence>
+<geo_id>: <name>, <address> (<kind>; inside the neighborhood OR just outside, <m> m past its edge; bus stop <km_to_nearest_transit_stop> km). Backup: <name>, <address>. Why: <one plain sentence>
 (one line per tract)
 Check before booking: whether the lot sits on a highway or busy road, sidewalk access, Saturday
 access, and the site's permission. Distances are straight-line, not walking routes.
@@ -473,6 +474,9 @@ never people: you do not screen, triage or advise anyone about their health.
 - Asked about clinics or capacity near a tract: call nearby_care. Say when hours are not published.
 - When someone reports on a clinic day that already happened (how a stop went, who came, what
   went wrong), transfer to field_reporter.
+- Never suggest a parking spot yourself. Where to park comes only from the plan's site scout,
+  whose tool removes spots a field report marked avoid. If asked about a tract, tract_profile
+  includes its field reports: mention them.
 - To make or change a plan, transfer to clinic_plan_pipeline. It runs a planner, an independent
   equity auditor and a flyer writer, then shows her the assembled Clinic Plan.
 - For one neighborhood (a census tract ID like 13121010214), use tract_profile.

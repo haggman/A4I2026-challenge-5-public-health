@@ -46,7 +46,7 @@ they happen, which suits the "How the plan was made" panel.
 
 ## Testing the orchestration
 
-`judge_tests.py` turns the judges' four orchestration questions into 20 automated checks: delete
+`judge_tests.py` turns the judges' four orchestration questions into 22 automated checks: delete
 each agent and show the answer gets worse, show state written by one agent and read by another,
 show conflicting instructions, and show the round-1 rejection. About 3 minutes and ~25 Gemini calls.
 
