@@ -24,6 +24,8 @@ original challenge brief is in [CHALLENGE.md](CHALLENGE.md).
 - **"Behind the scenes"**: every step the agents took, including the auditor rejecting a plan
   and the planner revising it.
 - **A bilingual flyer** (English and Spanish) with the stops and addresses.
+- **Printable PDFs** once a plan is ready: a flyer for each stop (English and Spanish) with its
+  place, address, date and time (the next four Saturdays, 9 AM to 5 PM), and a one-page map of all stops.
 
 ## How it works
 
