@@ -449,3 +449,94 @@ def find_parking_sites(geo_id: str, radius_m: int = 1500) -> dict:
                                 "the site. Confirm before booking."),
         "source": "Places data from Google Maps. Shown to the user, not stored.",
     }
+
+
+# --------------------------------------------------------------------------- what we can and cannot see
+
+_SAFETY_NET = "site_kind IN ('FQHC', 'Health Center site')"
+
+
+def nearby_care(geo_ids: list[str]) -> dict:
+    """For each tract: the nearest clinics that take uninsured patients, with how many hours a week
+    each is open where the federal data says (HRSA publishes hours for Health Center sites only).
+    A clinic open 8 hours a week is not the same supply as one open 60.
+
+    Args:
+        geo_ids: 11-digit census tract IDs.
+
+    Returns, per tract, the 3 nearest safety-net sites (name, kind, km, weekly hours or null) and
+    the weekly hours known within 5 km, plus how many sites have no published hours.
+    """
+    rows = _rows(f"""
+        WITH t AS (
+          SELECT geo_id, ST_GEOGPOINT(longitude, latitude) AS pt
+          FROM `{_project()}.{DATASET}.burden_tracts` WHERE geo_id IN UNNEST(@ids)),
+        s AS (
+          SELECT FACILITY_NM AS name, site_kind AS kind, TOT_OPER_HR_PER_WEEK AS hours,
+                 ST_GEOGPOINT(longitude, latitude) AS pt
+          FROM `{_project()}.{DATASET}.care_sites` WHERE {_SAFETY_NET}),
+        d AS (
+          SELECT t.geo_id, s.name, s.kind, s.hours, ROUND(ST_DISTANCE(t.pt, s.pt) / 1000, 2) AS km,
+                 ROW_NUMBER() OVER (PARTITION BY t.geo_id ORDER BY ST_DISTANCE(t.pt, s.pt)) AS rk
+          FROM t CROSS JOIN s)
+        SELECT geo_id,
+               ARRAY_AGG(IF(rk <= 3, STRUCT(name, kind, km, hours), NULL) IGNORE NULLS ORDER BY rk) AS nearest,
+               SUM(IF(km <= 5, hours, 0)) AS known_hours_within_5km,
+               COUNTIF(km <= 5) AS sites_within_5km,
+               COUNTIF(km <= 5 AND hours IS NULL) AS sites_within_5km_without_hours
+        FROM d GROUP BY geo_id""",
+        [bigquery.ArrayQueryParameter("ids", "STRING", list(geo_ids))])
+    by_id = {r["geo_id"]: r for r in rows}
+    return {
+        "tracts": [by_id[g] for g in geo_ids if g in by_id],
+        "scale": ("Facility points; straight-line km from the tract center. Weekly hours come from "
+                  "HRSA and exist only for Health Center sites; FQHC records carry no hours, so "
+                  "'hours: null' means not published, not closed."),
+    }
+
+
+def data_gaps() -> dict:
+    """Count what this data cannot see for Fulton County, computed live: missing values, coverage
+    and scale. 'No signal' is not 'no problem': use this to say what an answer is blind to.
+
+    Returns a list of plain-language gap statements, each with its numbers.
+    """
+    p, d = _project(), DATASET
+    r = _rows(f"""
+        SELECT
+          (SELECT COUNT(*) FROM `{p}.{d}.burden_tracts`) AS tracts,
+          (SELECT COUNTIF(pct_lack_transport IS NOT NULL) FROM `{p}.{d}.burden_tracts`) AS tracts_with_transport,
+          (SELECT COUNT(*) FROM `{p}.{d}.shortage_areas`) AS shortage_areas,
+          (SELECT COUNTIF({_SAFETY_NET}) FROM `{p}.{d}.care_sites`) AS safety_net_sites,
+          (SELECT COUNTIF({_SAFETY_NET} AND TOT_OPER_HR_PER_WEEK IS NOT NULL) FROM `{p}.{d}.care_sites`) AS safety_net_with_hours,
+          (SELECT COUNT(*) FROM `{p}.{d}.burden_tracts` b JOIN `{p}.{d}.exposure_tracts` e USING (geo_id)) AS tracts_with_air,
+          (SELECT MAX(week_end) FROM `{p}.{d}.disease_weekly`) AS latest_week,
+          (SELECT ANY_VALUE(hsa_counties) FROM `{p}.{d}.disease_weekly`) AS hsa_counties,
+          (SELECT COUNTIF(a.median_income IS NULL OR a.median_income <= 0)
+             FROM `{p}.{d}.burden_tracts` b
+             LEFT JOIN `bigquery-public-data.census_bureau_acs.censustract_2020_5yr` a
+               ON LPAD(a.geo_id, 11, '0') = b.geo_id) AS tracts_missing_income""")[0]
+    days_old = None
+    if r["latest_week"]:
+        days_old = (datetime.date.today() - r["latest_week"].date()).days
+    n = r["tracts"]
+    gaps = [
+        f"Shortage areas: {r['shortage_areas']} active federal shortage designations in Fulton. "
+        "No signal, not proof that there is no shortage.",
+        f"Clinic hours: published for {r['safety_net_with_hours']} of {r['safety_net_sites']} clinics "
+        "that take uninsured patients (Health Center sites only). For the rest we cannot tell an "
+        "8-hour-a-week site from a 60-hour one.",
+        f"Income: missing for {r['tracts_missing_income']} of {n} tracts in the census table, so "
+        "income figures in the audit cover only the tracts that report it.",
+        f"Transportation: 'lacked reliable transportation' is published for {r['tracts_with_transport']} "
+        f"of {n} tracts. Our score uses households without a car, which is not the same as having no ride.",
+        f"Illness trend: one series for {r['hsa_counties'] or 'a multi-county region'}; latest week "
+        f"{r['latest_week'].date() if r['latest_week'] else 'unknown'}"
+        + (f" ({days_old} days ago)" if days_old is not None else "")
+        + ". It cannot describe a neighborhood.",
+        f"Air quality: {r['tracts_with_air']} of {n} tracts have a 2021 PM2.5 estimate, from a 12 km "
+        "grid. Too coarse to choose between neighborhoods, so it is not used for siting.",
+        "Free and county clinics are in no national list, and distances are straight lines, not "
+        "travel time. The real nearest option may be closer, or harder to reach.",
+    ]
+    return {"gaps": gaps, "counts": {k: (str(v) if k == "latest_week" else v) for k, v in r.items()}}

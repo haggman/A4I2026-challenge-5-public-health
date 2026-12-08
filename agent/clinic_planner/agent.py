@@ -33,12 +33,16 @@ from google.adk.agents.readonly_context import ReadonlyContext
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 import google.auth
 import google.auth.transport.requests
+import asyncio
 import os
+import re
 
 from .tools import (
     air_quality_summary,
+    data_gaps,
     equity_audit,
     find_parking_sites,
+    nearby_care,
     pick_stops,
     record_audit,
     regional_illness_trend,
@@ -279,12 +283,32 @@ FLYER (Español)
 
 _LIMITS = """- Health rates are CDC PLACES modeled estimates, not counts. Tracts a point or two apart may be the same.
 - Uninsured figures cover adults aged 18-64 only (Medicare covers most people over 65).
-- Distances are straight-line km to federally recognized sites only. Free and county clinics are
-  not in any national list, so the real nearest option may be closer.
-- Transport means households without a car, not whether people can get a ride.
-- Fulton has no active federal shortage areas (all are proposed for withdrawal): no signal, not proof of no problem.
-- Respiratory illness trends cover a four-county region and cannot describe a neighborhood.
 - The plan chooses where the van goes, not which Saturday each stop gets."""
+
+
+def _care_table(geo_ids: list[str]) -> str:
+    """Care already near each stop, from code (no model): nearest safety-net sites and their hours."""
+    if not geo_ids:
+        return "(no stops)"
+    out = ["| Stop | Nearest clinics that take uninsured patients (km, hours/week) | Known hours/week within 5 km |",
+           "|---|---|---|"]
+    for t in nearby_care(geo_ids)["tracts"]:
+        near = "; ".join(f"{n['name'].title()} ({n['kind']}, {n['km']} km, "
+                         f"{'%g h' % n['hours'] if n['hours'] is not None else 'hours not published'})"
+                         for n in t["nearest"])
+        within = (f"{t['known_hours_within_5km']:g} h at {t['sites_within_5km']} site(s)"
+                  + (f", {t['sites_within_5km_without_hours']} with no published hours"
+                     if t["sites_within_5km_without_hours"] else "")
+                  if t["sites_within_5km"] else "none within 5 km")
+        out.append(f"| {t['geo_id']} | {near} | {within} |")
+    out.append("\nHours come from HRSA and exist only for Health Center sites. Check what each site "
+               "actually offers: a listed site may not be a primary-care clinic.")
+    return "\n".join(out)
+
+
+def _stop_ids(plan: str) -> list[str]:
+    line = next((ln for ln in (plan or "").splitlines() if "STOP_IDS" in ln), "")
+    return list(dict.fromkeys(re.findall(r"\b13121\d{6}\b", line)))
 
 
 class ClinicPlanAssembler(BaseAgent):
@@ -305,12 +329,24 @@ class ClinicPlanAssembler(BaseAgent):
             else:
                 why = f" Feedback to planner: {t['feedback_for_planner']}" if t.get("feedback_for_planner") else ""
                 steps.append(f"- Round {t['round']}: auditor **{t['action']}** it.{why}")
+        ids = _stop_ids(st.get("plan", ""))
+        try:
+            care = await asyncio.to_thread(_care_table, ids)
+        except Exception as e:  # never lose the whole plan over one table
+            care = f"(could not load nearby care: {e})"
+        try:
+            gaps = "\n".join(f"- {g}" for g in (await asyncio.to_thread(data_gaps))["gaps"])
+        except Exception as e:
+            gaps = f"- (could not compute data gaps: {e})"
         warning = "" if verdict == "approved" else (
             f"\n**Warning: the auditor did not approve this plan after {rounds} round(s).**\n")
         text = f"""## Clinic Plan: Fulton County mobile clinic
 
 ### 1. Where the van goes
 {st.get("plan", "(no plan)")}
+
+### 1b. Care already near each stop
+{care}
 
 ### 2. How the plan was made
 {rounds} round(s); final verdict: **{verdict}**.{warning}
@@ -323,6 +359,10 @@ class ClinicPlanAssembler(BaseAgent):
 {st.get("audit_report", "(no audit)")}
 
 ### 4. What we could not tell you
+Counted live from the data:
+{gaps}
+
+Always true:
 {_LIMITS}
 
 ### 5. The flyer for the neighborhood
@@ -361,6 +401,9 @@ root_agent = LlmAgent(
 where the single mobile clinic van parks on Saturdays, and why. You plan PLACES (census tracts),
 never people: you do not screen, triage or advise anyone about their health.
 
+- Asked what the data cannot see, how reliable an answer is, or about gaps: call data_gaps and
+  report the counts. 'No signal' is not 'no problem'.
+- Asked about clinics or capacity near a tract: call nearby_care. Say when hours are not published.
 - To make or change a plan, transfer to clinic_plan_pipeline. It runs a planner, an independent
   equity auditor and a flyer writer, then shows her the assembled Clinic Plan.
 - For one neighborhood (a census tract ID like 13121010214), use tract_profile.
@@ -391,7 +434,7 @@ Rules that matter more than sounding helpful:
   suggest using individual patient records.
 - Be concise. She is busy.
 """,
-    tools=[tract_profile, regional_illness_trend, air_quality_summary, bigquery_mcp],
+    tools=[tract_profile, regional_illness_trend, air_quality_summary, nearby_care, data_gaps, bigquery_mcp],
     sub_agents=[clinic_plan_pipeline],
     before_agent_callback=_set_project,
 )
