@@ -10,7 +10,8 @@ tract's outline and a panel shows its numbers, its place in the plan, and parkin
 | `config.js` | Settings (committed, no secrets) |
 | `config.local.js` | Your Maps API key (git-ignored; you create it) |
 | `serve.py` | Local server: serves the page and forwards `/agent/*` to the deployed agent |
-| `Dockerfile`, `default.conf.template`, `40-write-config.sh` | nginx container for Cloud Run |
+| `deploy.sh` | Deploys the UI to Cloud Run (see below) |
+| `Dockerfile`, `default.conf.template`, `40-write-config.sh`, `.gcloudignore` | nginx container for Cloud Run |
 | `mock_plan.json` | The agreed plan shape (below). The UI only reads its `clinics` list, for map markers |
 
 ## Run it locally
@@ -32,13 +33,25 @@ calls server-to-server, which has no Origin header, so no agent change is needed
 
 ## Deploy to Cloud Run
 
+Live: https://health-van-ui-214780842367.us-east1.run.app
+
+Anyone on the team can redeploy from their own laptop:
+
 ```bash
-cd frontend
-gcloud run deploy health-van-ui --source . --region us-east1 --allow-unauthenticated \
-  --set-env-vars MAPS_API_KEY=AIza...,AGENT_URL=https://clinic-planner-214780842367.us-east1.run.app
+gcloud auth login            # your lab account
+./frontend/deploy.sh
 ```
 
-Then add the service's URL to the Maps key's allowed referrers.
+It enables the APIs it needs, finds the project's "Health Van Planner UI" Maps key (or creates
+it), builds `frontend/Dockerfile` with Cloud Build, deploys the `health-van-ui` service in
+front of the `clinic-planner` agent, and adds the service's URLs to the key's allowed websites.
+Override with `PROJECT`, `REGION`, `SERVICE` or `AGENT_URL`; `PRIVATE=1` deploys without public
+access (open it with `gcloud run services proxy health-van-ui --region us-east1`).
+
+**No secret goes into git.** The script reads the key from Google Cloud on each run and passes
+it to Cloud Run as an environment variable; `.gcloudignore` keeps `config.local.js` out of the
+upload. A Maps JavaScript key is visible to every browser that loads the page by design; what
+protects it is the restriction to the Maps JavaScript API and to these sites.
 
 ## Where the map data comes from
 
