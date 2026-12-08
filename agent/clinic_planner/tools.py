@@ -11,6 +11,7 @@ Every result carries a "scale" note so agents can say what kind of area a number
 import datetime
 import math
 import os
+import re
 
 from google.adk.tools.tool_context import ToolContext
 from google.cloud import bigquery
@@ -540,3 +541,170 @@ def data_gaps() -> dict:
         "travel time. The real nearest option may be closer, or harder to reach.",
     ]
     return {"gaps": gaps, "counts": {k: (str(v) if k == "latest_week" else v) for k, v in r.items()}}
+
+
+# --------------------------------------------------------------------------- field reports (ground truth from the van)
+
+import uuid  # noqa: E402
+
+_FIELD_TABLE = "field_reports"
+
+
+def _last_saturday() -> datetime.date:
+    today = datetime.date.today()
+    return today - datetime.timedelta(days=(today.weekday() - 5) % 7 or 7) if today.weekday() != 5 else today
+
+
+def _tract_for_site(site_name: str, plan_sites: str) -> tuple[str, str]:
+    """Which tract a named site belongs to: from the plan's site list if it is there, otherwise
+    via Google Maps text search and the nearest tract center."""
+    name = (site_name or "").strip().lower()
+    for line in (plan_sites or "").splitlines():
+        m = re.match(r"\s*(13121\d{6})\s*:", line)
+        if m and name and name.split(",")[0] in line.lower():
+            return m.group(1), "matched to the plan's site list"
+    try:  # spots chosen by recent plans (any session)
+        for r in _rows(f"""
+                SELECT geo_id, site_name FROM `{_project()}.{DATASET}.plan_sites`
+                WHERE created_at >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 120 DAY)
+                ORDER BY created_at DESC LIMIT 200"""):
+            known = r["site_name"].lower()
+            if name and (known in name or name.split(" on ")[0].split(",")[0].strip() in known):
+                return r["geo_id"], "matched to a spot chosen by a recent plan"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        found = _places_text(f"{site_name}, Fulton County, GA")
+    except Exception:  # noqa: BLE001
+        found = []
+    if not found:
+        return "", "could not locate the site"
+    loc = found[0]["location"]
+    row = _rows(f"""
+        SELECT geo_id FROM `{_project()}.{DATASET}.burden_tracts`
+        ORDER BY ST_DISTANCE(ST_GEOGPOINT(longitude, latitude), ST_GEOGPOINT(@lon, @lat)) LIMIT 1""",
+        [bigquery.ScalarQueryParameter("lat", "FLOAT64", loc["latitude"]),
+         bigquery.ScalarQueryParameter("lon", "FLOAT64", loc["longitude"])])
+    return (row[0]["geo_id"], "nearest tract center to the Google Maps location (approximate)") if row else ("", "no tract found")
+
+
+def _places_text(query: str) -> list[dict]:
+    global _places_creds
+    import google.auth
+    import google.auth.transport.requests
+    if _places_creds is None:
+        _places_creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    if not _places_creds.valid:
+        _places_creds.refresh(google.auth.transport.requests.Request())
+    r = _requests.post(
+        "https://places.googleapis.com/v1/places:searchText",
+        headers={"Authorization": f"Bearer {_places_creds.token}", "X-Goog-User-Project": _project(),
+                 "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location"},
+        json={"textQuery": query, "maxResultCount": 1,
+              "locationBias": {"circle": {"center": {"latitude": 33.79, "longitude": -84.47}, "radius": 50000.0}}},
+        timeout=20)
+    r.raise_for_status()
+    return r.json().get("places", [])
+
+
+def save_field_report(site_name: str, patients_seen: int, worked: str, avoid_site: bool,
+                      access_problems: str, where_people_came_from: str, unmet_needs: str,
+                      suggested_alternative: str, summary: str, tool_context: ToolContext,
+                      visit_date: str = "", geo_id: str = "") -> dict:
+    """Save the nurse's report on one clinic day to BigQuery, so the next plan can use it.
+    Counts and places only: never names, ages or any one person's health details.
+
+    Args:
+        site_name: where the van parked, as the nurse said it (e.g. "Love Center Atlanta").
+        patients_seen: roughly how many people were seen.
+        worked: "yes", "partly" or "no": did the spot work for the people it was meant for?
+        avoid_site: True if the van should not park at this exact spot again.
+        access_problems: what got in the way (busy road, highway, crossing, hours, signage, safety).
+        where_people_came_from: where people walked or came from, and how.
+        unmet_needs: what people asked for that the van could not give (e.g. Medicaid, dental).
+        suggested_alternative: a better spot nearby, if the nurse named one ("" if none).
+        summary: two or three plain sentences for the next planner.
+        visit_date: YYYY-MM-DD; leave "" for the most recent Saturday.
+        geo_id: the tract, if known; leave "" to work it out from the site name.
+    """
+    gid, source = (geo_id, "given") if re.fullmatch(r"13121\d{6}", geo_id or "") else \
+        _tract_for_site(site_name, tool_context.state.get("sites", ""))
+    try:
+        vdate = datetime.date.fromisoformat(visit_date) if visit_date else _last_saturday()
+    except ValueError:
+        vdate = _last_saturday()
+    worked_norm = (worked or "").strip().lower()
+    worked_norm = worked_norm if worked_norm in ("yes", "partly", "no") else "partly"
+    rid = uuid.uuid4().hex[:12]
+    params = [
+        bigquery.ScalarQueryParameter("report_id", "STRING", rid),
+        bigquery.ScalarQueryParameter("visit_date", "DATE", vdate),
+        bigquery.ScalarQueryParameter("geo_id", "STRING", gid or None),
+        bigquery.ScalarQueryParameter("geo_id_source", "STRING", source),
+        bigquery.ScalarQueryParameter("site_name", "STRING", site_name),
+        bigquery.ScalarQueryParameter("patients_seen", "INT64", int(patients_seen or 0)),
+        bigquery.ScalarQueryParameter("worked", "STRING", worked_norm),
+        bigquery.ScalarQueryParameter("avoid_site", "BOOL", bool(avoid_site)),
+        bigquery.ScalarQueryParameter("access_problems", "STRING", access_problems),
+        bigquery.ScalarQueryParameter("where_people_came_from", "STRING", where_people_came_from),
+        bigquery.ScalarQueryParameter("unmet_needs", "STRING", unmet_needs),
+        bigquery.ScalarQueryParameter("suggested_alternative", "STRING", suggested_alternative),
+        bigquery.ScalarQueryParameter("summary", "STRING", summary),
+    ]
+    _bq().query(f"""
+        INSERT `{_project()}.{DATASET}.{_FIELD_TABLE}`
+          (report_id, created_at, visit_date, geo_id, geo_id_source, site_name, patients_seen, worked,
+           avoid_site, access_problems, where_people_came_from, unmet_needs, suggested_alternative, summary)
+        VALUES (@report_id, CURRENT_TIMESTAMP(), @visit_date, @geo_id, @geo_id_source, @site_name,
+                @patients_seen, @worked, @avoid_site, @access_problems, @where_people_came_from,
+                @unmet_needs, @suggested_alternative, @summary)""",
+        job_config=bigquery.QueryJobConfig(query_parameters=params)).result()
+    tool_context.state["last_field_report"] = {"report_id": rid, "geo_id": gid, "site_name": site_name,
+                                               "visit_date": str(vdate), "avoid_site": bool(avoid_site)}
+    return {"saved": True, "report_id": rid, "visit_date": str(vdate), "geo_id": gid or None,
+            "how_tract_was_found": source,
+            "note": "The next plan will read this: the site scout will not return to a spot marked avoid."}
+
+
+def field_notes(days: int = 120, limit: int = 12) -> str:
+    """Recent field reports as plain lines for the planner and site scout ('' if none)."""
+    try:
+        rows = _rows(f"""
+            SELECT visit_date, geo_id, site_name, patients_seen, worked, avoid_site, access_problems,
+                   where_people_came_from, unmet_needs, suggested_alternative
+            FROM `{_project()}.{DATASET}.{_FIELD_TABLE}`
+            WHERE visit_date >= DATE_SUB(CURRENT_DATE(), INTERVAL @d DAY)
+            ORDER BY visit_date DESC, created_at DESC LIMIT @n""",
+            [bigquery.ScalarQueryParameter("d", "INT64", days), bigquery.ScalarQueryParameter("n", "INT64", limit)])
+    except Exception:  # noqa: BLE001  (no table yet, or no access: plan without field notes)
+        return ""
+    return "\n".join(
+        f"- {r['visit_date']} | tract {r['geo_id'] or 'unknown'} | parked at {r['site_name']} | "
+        f"{r['patients_seen']} seen | worked: {r['worked']} | AVOID THIS SITE: {'yes' if r['avoid_site'] else 'no'} | "
+        f"problems: {r['access_problems'] or '-'} | people came from: {r['where_people_came_from'] or '-'} | "
+        f"asked for: {r['unmet_needs'] or '-'} | nurse suggests: {r['suggested_alternative'] or '-'}"
+        for r in rows)
+
+
+def remember_plan_sites(sites_text: str) -> int:
+    """Save the spots a plan chose (main and backup per tract), so a later field report naming the
+    spot can be matched to the right tract. Called by code, not by a model."""
+    rows = []
+    for line in (sites_text or "").splitlines():
+        m = re.match(r"\s*(13121\d{6})\s*:\s*([^,]+),", line)
+        if not m:
+            continue
+        rows.append({"geo_id": m.group(1), "site_name": m.group(2).strip(), "role": "main"})
+        b = re.search(r"Backup:\s*([^,]+),", line)
+        if b:
+            rows.append({"geo_id": m.group(1), "site_name": b.group(1).strip(), "role": "backup"})
+    if not rows:
+        return 0
+    _bq().query(f"""
+        INSERT `{_project()}.{DATASET}.plan_sites` (created_at, geo_id, site_name, role)
+        SELECT CURRENT_TIMESTAMP(), r.geo_id, r.site_name, r.role FROM UNNEST(@rows) r""",
+        job_config=bigquery.QueryJobConfig(query_parameters=[bigquery.ArrayQueryParameter(
+            "rows", "STRUCT", [bigquery.StructQueryParameter(
+                None, *[bigquery.ScalarQueryParameter(k, "STRING", v) for k, v in r.items()]) for r in rows])])).result()
+    return len(rows)
+

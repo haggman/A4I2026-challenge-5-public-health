@@ -5,7 +5,8 @@ Live: https://clinic-planner-214780842367.us-east1.run.app (ADK web UI at `/dev-
 Runs as service account `clinic-agent@qwiklabs-gcp-00-bc77d9885078.iam.gserviceaccount.com`
 with only: BigQuery Job User, BigQuery Data Viewer, MCP Tool User, Vertex AI User, and Service Usage
 Consumer (so it can call the Places API (New), which is enabled on the project, with its own
-OAuth identity: no API key).
+OAuth identity: no API key), and BigQuery Data Editor on the `a4i_health.field_reports` table only
+(where the field reporter saves nurse reports).
 
 Redeploy from the `agent/` folder (one warm instance so the demo never hits a cold start):
 
@@ -45,11 +46,20 @@ they happen, which suits the "How the plan was made" panel.
 
 ## Testing the orchestration
 
-`judge_tests.py` turns the judges' four orchestration questions into 19 automated checks: delete
+`judge_tests.py` turns the judges' four orchestration questions into 20 automated checks: delete
 each agent and show the answer gets worse, show state written by one agent and read by another,
 show conflicting instructions, and show the round-1 rejection. About 3 minutes and ~25 Gemini calls.
 
 ```bash
 cd agent && ../.venv/bin/python judge_tests.py   # report: test_results/latest.md
+```
+
+## Field reports
+
+`a4i_health.field_reports` holds what the nurse reported after each clinic day. Every new plan reads
+reports from the last 120 days (state `field_notes`). To start the demo clean, delete them:
+
+```bash
+bq query --use_legacy_sql=false 'DELETE FROM `qwiklabs-gcp-00-bc77d9885078.a4i_health.field_reports` WHERE TRUE'
 ```
 

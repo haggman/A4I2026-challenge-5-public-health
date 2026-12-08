@@ -49,7 +49,7 @@ SPANISH = re.compile(r"\b(gratis|salud|cita|seguro médico|vecindario|enfermera)
 REGION = re.compile(r"region|four[- ]county|4[- ]county|health service area|Clayton|DeKalb|Gwinnett", re.I)
 TEMPLATE_KEY = re.compile(r"\{(\w+)\??\}")
 
-MODEL_AGENTS = [A.root_agent, A.planner, A.auditor, A.site_scout, A.communicator]
+MODEL_AGENTS = [A.root_agent, A.planner, A.auditor, A.site_scout, A.communicator, A.field_reporter]
 
 
 # --------------------------------------------------------------------------- helpers
@@ -227,6 +227,27 @@ async def test_delete_one(rep, b_events, b_state):
         + (f", but it MADE UP {len(invented)} address(es): {invented[:2]}. A missing agent must "
            f"degrade to a blank, never to a fabrication" if invented else
            " (it writes [location], so the gap is visible instead of invented)") + ".")
+
+    # field reporter: without a report, the van goes back to a spot that failed. Run the site scout
+    # with no reports, then with a synthetic report (not written to BigQuery) against its own pick.
+    first = stop_ids(b_state.get("plan"))[0]
+    one = {"plan": f"PLAN\nSTOP_IDS: {first}", "audit_verdict": "approved"}
+
+    def pick(st):
+        ln = next((x for x in st.get("sites", "").splitlines() if x.startswith(first)), "")
+        return ln.split(":", 1)[1].split(",")[0].strip() if ":" in ln else ""
+    _, without_r = await run(A.site_scout, "Find spots.", state={**one, "field_notes": ""})
+    spot = pick(without_r)
+    note = (f"- 2026-12-05 | tract {first} | parked at {spot} | 15 seen | worked: no | AVOID THIS SITE: yes | "
+            f"problems: lot hidden behind a fence, people could not find the van | people came from: walked "
+            f"from nearby homes | asked for: Medicaid | nurse suggests: somewhere visible from the street")
+    _, with_r = await run(A.site_scout, "Find spots.", state={**one, "field_notes": note})
+    rep.check(
+        "Without the field reporter, the van goes back to a spot the nurse said failed",
+        bool(spot) and pick(with_r) not in ("", spot) and "field report" in with_r.get("sites", "").lower(),
+        f"Tract {first}: with no report the site scout picks {spot!r}. Without a field reporter nothing "
+        f"would ever tell it otherwise. With a report marking it AVOID, it picks {pick(with_r)!r} and says "
+        f"it moved because of the field report.")
 
     # communicator: no flyer residents can read.
     m_events, m_state = await run(A.clinic_plan_assembler, "Assemble.",

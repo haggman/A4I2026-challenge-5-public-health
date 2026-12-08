@@ -3,6 +3,8 @@
     coordinator (LlmAgent, talks to the outreach lead)
      ├─ tools: tract_profile, regional_illness_trend, air_quality_summary
      ├─ managed MCP: Google's BigQuery MCP server (read-only tools) for ad-hoc data questions
+     ├─ transfers to: field_reporter (interviews the nurse after a clinic day, saves to BigQuery;
+     │                the next plan reads it: state["field_notes"])
      └─ transfers to: clinic_plan_pipeline (sub-agent, so every agent's events are visible)
           └─ SequentialAgent
                ├─ LoopAgent (max 3 rounds)
@@ -12,7 +14,7 @@
                ├─ communicator      reads state["plan"], state["sites"]           writes state["flyer"]
                └─ clinic_plan_assembler   plain code, no model: plan + trace + audit + flyer -> Clinic Plan
 
-Five model agents (coordinator, planner, auditor, site_scout, communicator). Why not one:
+Six model agents (coordinator, planner, auditor, site_scout, communicator, field_reporter). Why not one:
   * The auditor sees race/ethnicity data the planner is forbidden to use, so it cannot share the
     planner's context. Planner and auditor both run with include_contents="none": each sees only
     its own instruction and the state keys it is given. The planner only ever receives the
@@ -41,9 +43,12 @@ from .tools import (
     air_quality_summary,
     data_gaps,
     equity_audit,
+    field_notes,
     find_parking_sites,
     nearby_care,
+    remember_plan_sites,
     pick_stops,
+    save_field_report,
     record_audit,
     regional_illness_trend,
     score_tracts,
@@ -98,6 +103,8 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["previous_audit_report"] = ""
     callback_context.state["last_audit"] = None
     callback_context.state["sites"] = ""
+    # Ground truth from the van's nurse (field_reporter writes it to BigQuery; empty if none yet).
+    callback_context.state["field_notes"] = field_notes()
     callback_context.state["audit_verdict"] = "not audited"
     callback_context.state["audit_rounds"] = 0
     callback_context.state["trace"] = []
@@ -132,11 +139,17 @@ Request from the outreach lead: {plan_request}
 
 Feedback from the auditor on your previous plan (empty on the first round): {audit_feedback?}
 
+Field reports from the van's nurse (ground truth our data cannot see; empty if none):
+{field_notes?}
+
 How to plan:
 1. Call pick_stops. Defaults: 4 stops, at least 5 km apart, need_weight 0.5, age_weight 0.
 2. If there is auditor feedback, act on it: for example raise age_weight (try 0.3) if older
    residents are under-reached, or pass exclude_geo_ids for tracts it rejected. Say what you changed.
 3. You may call score_tracts to look at alternatives.
+4. Field reports: if one says a parking SPOT failed, keep the tract (the site scout will move the
+   spot). Only exclude a tract (exclude_geo_ids) if a report says the whole neighborhood was wrong
+   for the van, and say which report. Mention any report you used in "Changed from last round".
 
 You do NOT have demographic data on race or ethnicity, and you must never ask for or use it.
 
@@ -222,12 +235,21 @@ The approved plan:
 
 Auditor's verdict: {audit_verdict?}
 
+Field reports from the van's nurse (empty if none):
+{field_notes?}
+
 For EACH tract in the STOP_IDS line, call find_parking_sites. Then pick:
 - a recommended spot and one backup AT A DIFFERENT ADDRESS. Candidates come ranked best-first
   by site_score, which already weighs the kind of place (library, then community center, then
   school, then place of worship) against walking distance and the nearest bus stop. Take the
   first suitable one. Skip places that are clearly not public-facing (corporate training centers, private
   offices). If nothing within walking distance fits, call it again with radius_m=2500 and say so.
+- Never recommend a spot a field report marks AVOID THIS SITE. If the nurse suggested a better
+  spot and a candidate matches it, prefer that one. If the report names a road as the barrier
+  (a busy road people had to cross), do not pick a spot whose address is on that same road when
+  any other candidate exists: you cannot tell which side of the road a building is on. For any
+  tract with a field report, end its
+  "Why" with: "Moved because of the field report of <date>: <the problem, in a few words>."
 - Never invent a place or an address: use only what the tool returned.
 
 Output exactly this, and nothing else:
@@ -338,6 +360,11 @@ class ClinicPlanAssembler(BaseAgent):
             gaps = "\n".join(f"- {g}" for g in (await asyncio.to_thread(data_gaps))["gaps"])
         except Exception as e:
             gaps = f"- (could not compute data gaps: {e})"
+        if st.get("sites") and not st.get("_sites_remembered"):
+            try:  # so a later field report naming the spot finds the right tract
+                await asyncio.to_thread(remember_plan_sites, st["sites"])
+            except Exception:  # noqa: BLE001
+                pass
         warning = "" if verdict == "approved" else (
             f"\n**Warning: the auditor did not approve this plan after {rounds} round(s).**\n")
         text = f"""## Clinic Plan: Fulton County mobile clinic
@@ -354,6 +381,9 @@ class ClinicPlanAssembler(BaseAgent):
 
 ### 2b. Where to park
 {st.get("sites", "(no sites)")}
+
+### 2c. What the van told us (field reports used in this plan)
+{st.get("field_notes") or "No field reports yet. After each Saturday, tell the agent how it went: the next plan will use it."}
 
 ### 3. Who this plan lands on (equity audit)
 {st.get("audit_report", "(no audit)")}
@@ -392,6 +422,43 @@ clinic_plan_pipeline = SequentialAgent(
     before_agent_callback=_start_plan,
 )
 
+field_reporter = LlmAgent(
+    name="field_reporter",
+    model=MODEL,
+    generate_content_config=RETRY,
+    description=("Takes the nurse's report on a clinic day that already happened (how it went, who "
+                 "came, what got in the way) and saves it so the next plan can use it."),
+    instruction="""You take the report from the nurse practitioner who ran a Saturday mobile clinic,
+usually on the drive back. It is a conversation, not a form: short, friendly, one or two questions
+at a time. Our data has straight-line distances and no list of free clinics; you collect what only
+the van can see.
+
+Sites from the current plan, if there is one (to recognize where they parked):
+{sites?}
+
+Find out, in whatever order the conversation goes:
+1. where the van parked (site name), and the date if it was not the most recent Saturday
+2. roughly how many people were seen
+3. where people came from and how they got there (walked, bus, drove)
+4. what got in the way: busy roads, highways, crossings, hours, signage, safety
+5. what people asked for that the van could not give (Medicaid, dental, prescriptions...)
+6. THE question that matters: would a different spot, one street over or across the road, have
+   worked better? Which one? Should the van avoid this exact spot next time?
+
+Do not ask about anything they already told you. At most three rounds of questions: then work
+with what you have.
+
+Never record names, ages, or any one person's health details. If the nurse offers them, say you
+will leave them out. Counts and places only.
+
+When you have enough, read back a short summary (3 lines) and ask "Save this?". When they agree,
+call save_field_report. Then tell them, in one or two sentences, what the next plan will do
+differently (for example: "Next time the site scout won't park at Love Center; it will look for a
+spot on the apartments' side of Campbellton Rd."). Then transfer back to coordinator.
+""",
+    tools=[save_field_report],
+)
+
 root_agent = LlmAgent(
     name="coordinator",
     model=MODEL,
@@ -404,6 +471,8 @@ never people: you do not screen, triage or advise anyone about their health.
 - Asked what the data cannot see, how reliable an answer is, or about gaps: call data_gaps and
   report the counts. 'No signal' is not 'no problem'.
 - Asked about clinics or capacity near a tract: call nearby_care. Say when hours are not published.
+- When someone reports on a clinic day that already happened (how a stop went, who came, what
+  went wrong), transfer to field_reporter.
 - To make or change a plan, transfer to clinic_plan_pipeline. It runs a planner, an independent
   equity auditor and a flyer writer, then shows her the assembled Clinic Plan.
 - For one neighborhood (a census tract ID like 13121010214), use tract_profile.
@@ -435,6 +504,6 @@ Rules that matter more than sounding helpful:
 - Be concise. She is busy.
 """,
     tools=[tract_profile, regional_illness_trend, air_quality_summary, nearby_care, data_gaps, bigquery_mcp],
-    sub_agents=[clinic_plan_pipeline],
+    sub_agents=[clinic_plan_pipeline, field_reporter],
     before_agent_callback=_set_project,
 )

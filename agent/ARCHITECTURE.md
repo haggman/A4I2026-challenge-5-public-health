@@ -2,6 +2,7 @@
 
 One mobile clinic van, four Saturdays, Fulton County, GA. The agent picks four census tracts,
 checks who the plan reaches, suggests where to park in each, and writes a flyer for residents.
+After each Saturday, it interviews the nurse, and the next plan learns from what the van saw.
 
 Live: https://clinic-planner-214780842367.us-east1.run.app/dev-ui/?app=clinic_planner
 Code: [`clinic_planner/agent.py`](clinic_planner/agent.py) (agents),
@@ -25,7 +26,11 @@ flowchart TD
             CO --> AS[clinic_plan_assembler<br/><i>plain code, no model</i>]
         end
         C -- transfer --> P
+        C -- transfer --> FR[field_reporter<br/><i>interviews the nurse after a clinic day</i>]
     end
+    FR -- save_field_report --> FRT[(BigQuery<br/>a4i_health.field_reports)]
+    FRT -. "state: field_notes<br/>(next plan)" .-> PL
+    FRT -.-> SS
 
     C -. ad-hoc SQL .-> MCP[(BigQuery MCP server<br/>managed by Google)]
     C --> BQ[(BigQuery<br/>a4i_health)]
@@ -37,7 +42,7 @@ flowchart TD
     AS --> OUT([Clinic Plan])
 ```
 
-**Five model agents and one code step.** Every model agent passes the "delete it" test: remove any
+**Six model agents and one code step.** Every model agent passes the "delete it" test: remove any
 one and the answer gets worse in a specific way.
 
 | Agent | Kind | Job | Remove it and... |
@@ -47,6 +52,7 @@ one and the answer gets worse in a specific way.
 | `auditor` | LlmAgent | Compares who the plan reaches with the whole county, race included. Rejects or approves, and states what each revision gained and cost | Under-served groups go unnoticed (in testing it caught older residents at 8.6% vs 12.3% county-wide) |
 | `site_scout` | LlmAgent | Suggests a parking spot and a backup in each tract | The flyer has no real place to go |
 | `communicator` | LlmAgent | Plain-language flyer in English and Spanish | Nothing residents can read |
+| `field_reporter` | LlmAgent | After a clinic day, interviews the nurse (a conversation, not a form), saves the report to BigQuery; the next plan's site scout and planner read it | The van goes back to a spot the nurse said failed: nothing ever tells the system what the data can't see |
 | `clinic_plan_assembler` | BaseAgent, no model | Assembles the final Clinic Plan from shared state | Formatting needs no judgment, so it is code, not a model |
 
 ## 2. Why it is split this way
@@ -64,6 +70,11 @@ requires it to audit the output. One agent cannot do both. So:
 
 The planner therefore never learns race, even indirectly, while the outreach lead still sees, in
 the audit report, exactly who the plan reaches.
+
+**The field reporter closes the loop on our biggest limitation.** Distances are straight lines and
+no national list has the free clinics people use. Only the van sees that people had to cross six
+lanes to reach it. The field reporter is conversational (multi-turn, follow-up questions), unlike
+every other agent, which works from state alone; and it must never record patient details.
 
 **The other splits are about conflicting instructions.** The auditor must hedge, cite numbers and
 caveats. The communicator must be warm, short and plain, at a sixth-grade reading level, in two
@@ -116,6 +127,7 @@ also the front end's API: everything below can be read with `GET /apps/clinic_pl
 | `previous_audit_report`, `last_audit` | auditor | auditor | Last round's audit, for the round-to-round comparison |
 | `audit_verdict`, `audit_rounds` | auditor | site_scout, assembler | approved / rejected, and how many rounds ran |
 | `trace` | planner (callback), auditor | assembler, front end | Every proposal and verdict, in order: the "how the plan was made" history |
+| `field_notes` | pipeline start, from BigQuery `field_reports` (written by field_reporter) | planner, site_scout, assembler | Recent nurse reports: where the van parked, what went wrong, whether to avoid the spot |
 | `sites` | site_scout | communicator, assembler | Spot and backup per tract, with what to check on the ground |
 | `flyer` | communicator | assembler | English and Spanish flyer |
 | `clinic_plan` | assembler | front end | The finished Clinic Plan as markdown |
@@ -134,6 +146,9 @@ the race rule is enforced by design rather than by trust.
 | `score_tracts` | planner | The top-ranked tracts, to explain choices |
 | `equity_audit` | auditor | Population-weighted plan vs county: race and ethnicity, income, uninsured adults 18–64, no vehicle, 65+, distance. From round 2, the change since the last plan, each labeled a gain or a cost, with dropped and added tracts |
 | `record_audit` | auditor | Saves the verdict, the report and the race-free feedback; ends the loop on approval |
+| `save_field_report` | field_reporter | Saves one clinic day's report (counts and places only) to BigQuery; finds the tract from the plan's site list or Google Maps |
+| `nearby_care` | coordinator, assembler | The 3 nearest clinics that take uninsured patients per stop, with weekly hours where HRSA publishes them |
+| `data_gaps` | coordinator, assembler | Live counts of what the data cannot see (0 shortage areas, clinic hours for 23 of 47 sites, missing income...) |
 | `find_parking_sites` | site_scout | Libraries, community centers, schools and places of worship near the tract center, scored by kind, distance and nearest bus stop |
 | `tract_profile` | coordinator | All numbers for one tract |
 | `regional_illness_trend` | coordinator | Weekly flu/COVID/RSV share of ED visits for the four-county region, with how old the latest week is |
@@ -154,6 +169,7 @@ the race rule is enforced by design rather than by trust.
 | CDC NSSP | `a4i_health.disease_weekly` | Regional illness trend (four counties) |
 | CDC/EPA PM2.5 model (2021) | `a4i_health.exposure_tracts` | Air quality (12 km grid; context, not siting) |
 | Google Maps Places API | live calls | Parking candidates and bus stops (shown, not stored) |
+| Nurse field reports | `a4i_health.field_reports` (our table) | Ground truth from each clinic day, written by the field reporter |
 
 The full column list is in [`data/data_dictionary.md`](data/data_dictionary.md).
 
@@ -170,7 +186,8 @@ flowchart LR
 
 - **Runtime:** `adk deploy cloud_run`, with the ADK web UI and REST API (`/run`, `/run_sse`).
 - **Identity:** service account `clinic-agent`, least privilege: BigQuery Job User, BigQuery Data
-  Viewer, MCP Tool User, Vertex AI User, Service Usage Consumer. Places is called with this same
+  Viewer, MCP Tool User, Vertex AI User, Service Usage Consumer, and BigQuery Data Editor on the
+  `field_reports` table only. Places is called with this same
   OAuth identity, so there is no API key.
 - **Resilience:** every model call retries with backoff on 429/5xx, because the Gemini quota is
   shared across the team's lab project. One warm instance avoids cold starts during the demo.
@@ -178,7 +195,7 @@ flowchart LR
 ## 8. What it does not do
 
 - **Rates are modeled estimates** (CDC PLACES), not counts. Tracts a point or two apart may be the same.
-- **Distances are straight-line** to federally listed sites only. Free and county clinics aren't
+- **Distances are straight-line** to federally listed sites only (field reports are how we learn real access). Free and county clinics aren't
   in any national list, so the real nearest option may be closer.
 - **Parking spots are suggestions.** A person still checks highway frontage, sidewalks, Saturday
   access and the site's permission.
