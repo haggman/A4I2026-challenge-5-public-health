@@ -4,6 +4,8 @@
 #   gcloud auth login          # your lab account, once
 #   ./frontend/deploy.sh       # from anywhere in the repo
 #
+# Full deploy notes (agent and UI): DEPLOY.md at the repo root.
+#
 # Settings (env vars, all optional):
 #   PROJECT      default qwiklabs-gcp-00-bc77d9885078
 #   REGION       default us-east1
