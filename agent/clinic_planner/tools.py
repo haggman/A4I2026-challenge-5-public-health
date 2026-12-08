@@ -402,13 +402,18 @@ def _places(body: dict, field_mask: str) -> list[dict]:
 
 
 def _avoided_sites(geo_id: str | None = None) -> list[dict]:
-    """Spots a field report said never to use again (all tracts, or one), newest first."""
+    """Spots a field report said never to use again, anywhere in the county of geo_id, newest first.
+
+    County-wide on purpose: a "do not visit" is about a physical place, and a search from a
+    neighboring tract reaches past its edge and can find the same place (it did: 13121011204
+    suggested Love Center Atlanta, reported under 13121007603). The report's tract is approximate too.
+    """
     try:
         return _rows(f"""
             SELECT site_name, geo_id, visit_date, access_problems
             FROM `{_project()}.{SHARED_DATASET}.field_reports`
-            WHERE avoid_site AND (@g IS NULL OR geo_id = @g OR geo_id IS NULL)
-            ORDER BY visit_date DESC""", [bigquery.ScalarQueryParameter("g", "STRING", geo_id)])
+            WHERE avoid_site AND (@f IS NULL OR geo_id IS NULL OR STARTS_WITH(geo_id, @f))
+            ORDER BY visit_date DESC""", [bigquery.ScalarQueryParameter("f", "STRING", (geo_id or "")[:5] or None)])
     except Exception:  # noqa: BLE001  (no table or no access: nothing to exclude)
         return []
 
