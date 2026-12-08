@@ -240,7 +240,10 @@ county in the Health Service Area. Never say "rising in this neighborhood". Some
 - **Distances are straight-line, federal-only, within the county.** Say so.
 - **Missing is not zero.** Empty `shortage_areas`, NULL `pct_lack_transport`, NULL disease trends
   all mean "no data", and the answer must say that.
-- **The output is a neighborhood (tract), not a parking spot.** The exact location (a church,
-  school or grocery lot) needs local knowledge from the nurse.
+- **The plan picks a neighborhood (tract); the site scout only suggests where to park.** The
+  `site_scout` agent proposes a spot and a backup per tract from Google Maps places (library,
+  community center, school, then place of worship, near the tract center and a bus stop). Those
+  are suggestions: a person still confirms highway frontage, sidewalks, Saturday access and the
+  site's permission before booking.
 - **No patient-level advice.** The agent plans where the van goes; it does not diagnose, triage
   or treat anyone.
