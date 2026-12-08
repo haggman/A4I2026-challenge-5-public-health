@@ -1,0 +1,32 @@
+[
+ {
+  "fips": "13121",
+  "name": "Fulton County, GA",
+  "blurb": "Atlanta. Widest gap between any clinic and one that takes uninsured patients."
+ },
+ {
+  "fips": "17031",
+  "name": "Cook County, IL",
+  "blurb": "Chicago. The only county with every data layer, including 498 shortage areas."
+ },
+ {
+  "fips": "48201",
+  "name": "Harris County, TX",
+  "blurb": "Houston. Highest uninsured rates: about 41% in the hardest-hit tracts."
+ },
+ {
+  "fips": "48453",
+  "name": "Travis County, TX",
+  "blurb": "Austin. Smallest county in the set; 31% of tracts have a safety-net gap."
+ },
+ {
+  "fips": "06085",
+  "name": "Santa Clara County, CA",
+  "blurb": "San Jos\u00e9. No respiratory illness data: CDC reports it as unavailable."
+ },
+ {
+  "fips": "36005",
+  "name": "Bronx County, NY",
+  "blurb": "Dense: every tract is within 5 km of a safety-net clinic. No illness data."
+ }
+]
