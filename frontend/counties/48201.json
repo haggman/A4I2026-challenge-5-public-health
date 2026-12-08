@@ -1,0 +1,2378 @@
+{
+ "fips": "48201",
+ "name": "Harris County, TX",
+ "dataset": "a4i_health_harris_tx",
+ "center": {
+  "lat": 29.7987,
+  "lng": -95.4191
+ },
+ "bounds": {
+  "s": 29.5124,
+  "n": 30.1475,
+  "w": -95.8554,
+  "e": -94.9323
+ },
+ "example_tract": "48201540503",
+ "clinics": [
+  {
+   "hours_per_week": null,
+   "lat": 29.77113,
+   "lon": -95.2003,
+   "name": "AD HOSPITAL EAST, LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.85036,
+   "lon": -95.38398,
+   "name": "AIRLINE CHILDREN'S CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71146,
+   "lon": -95.55619,
+   "name": "ALTUS HOUSTON HOSPITAL, LP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.93464,
+   "lon": -95.35294,
+   "name": "ASIAN AMERICAN HEALTH COALITION GREATER HOUSTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.90198,
+   "lon": -95.34324,
+   "name": "ASIAN AMERICAN HEALTH COALITION OF THE GREATER HOU",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.80136,
+   "lon": -95.43699,
+   "name": "AVENUE 360 HEALTH AND WELLNESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78027,
+   "lon": -95.54773,
+   "name": "AVENUE 360 HEALTH AND WELLNESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.63467,
+   "lon": -95.49604,
+   "name": "AVENUE 360 HEALTH AND WELLNESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.01075,
+   "lon": -95.45961,
+   "name": "AVENUE 360 HEALTH AND WELLNESS - SPRING CYPRESS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.74264,
+   "lon": -95.37536,
+   "name": "AVENUE 360 HEALTH AND WELLNESS MIDTOWN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.99417,
+   "lon": -95.27483,
+   "name": "AVENUE 360 NORTHEAST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.63467,
+   "lon": -95.49604,
+   "name": "AVENUE 360 Southwest",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.85036,
+   "lon": -95.38398,
+   "name": "Airline Women and Children's Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 62.0,
+   "lat": 29.70335,
+   "lon": -95.55086,
+   "name": "Asian American Health Coalition of the Greater Houston Area",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.74264,
+   "lon": -95.37536,
+   "name": "Avenue 360 Health and Wellness Midtown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.99341,
+   "lon": -95.27568,
+   "name": "Avenue 360 Health and Wellness-Humble",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77183,
+   "lon": -94.98146,
+   "name": "BAYTOWN MEDICAL CENTER LP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.67456,
+   "lon": -95.55409,
+   "name": "BEE BUSY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65525,
+   "lon": -95.53111,
+   "name": "BEE BUSY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.55967,
+   "lon": -95.11525,
+   "name": "BEE BUSY WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70749,
+   "lon": -95.47337,
+   "name": "BEHAVIORAL HOSPITAL OF BELLAIRE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73391,
+   "lon": -95.4271,
+   "name": "BODY POSITIVE WELLNESS CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 80.0,
+   "lat": 29.65525,
+   "lon": -95.53111,
+   "name": "Bee Busy Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.55967,
+   "lon": -95.11525,
+   "name": "Bee Busy Wellness Center - Bay Area",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.67459,
+   "lon": -95.55414,
+   "name": "Bee Busy Wellness Center - Bissonnet",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.84829,
+   "lon": -95.50681,
+   "name": "Bee Busy Wellness Center - North",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.74824,
+   "lon": -95.3684,
+   "name": "CAROLINE STREET CLINIC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 28.0,
+   "lat": 29.75923,
+   "lon": -95.35981,
+   "name": "CATHEDRAL CLINIC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.63476,
+   "lon": -95.49579,
+   "name": "CENTRAL CARE COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.93839,
+   "lon": -95.28581,
+   "name": "CENTRAL CARE INTEGRATED HEALTH SERVICES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.83721,
+   "lon": -95.3765,
+   "name": "CENTRAL CARE INTEGRATED HEALTH SERVICES",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70871,
+   "lon": -95.39996,
+   "name": "CHI ST LUKE'S HEALTH BAYLOR COLLEGE OF MEDICINE CT",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70871,
+   "lon": -95.39996,
+   "name": "CHI ST LUKE'S HEALTH BAYLOR COLLEGE OF MEDICINE ME",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.53726,
+   "lon": -95.12935,
+   "name": "CLEAR LAKE-AMG SPECIALTY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.76918,
+   "lon": -94.96167,
+   "name": "CLEARSKY REHABILITATION HOSPITAL OF BAYTOWN LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.00501,
+   "lon": -95.2897,
+   "name": "CLEVELAND EMERGENCY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.02458,
+   "lon": -95.44535,
+   "name": "CYPRESS CREEK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 20.0,
+   "lat": 29.78064,
+   "lon": -95.30986,
+   "name": "Denver Harbor Ancillary Services",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 52.0,
+   "lat": 29.78064,
+   "lon": -95.30986,
+   "name": "Denver Harbor Family Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.80709,
+   "lon": -95.17001,
+   "name": "EAST HOUSTON MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73773,
+   "lon": -95.33291,
+   "name": "EASTWOOD CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.75068,
+   "lon": -95.32181,
+   "name": "EL CENTRO DE CORAZON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.73459,
+   "lon": -95.30105,
+   "name": "EL CENTRO DE CORAZON - MAGNOLIA",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.75303,
+   "lon": -95.34467,
+   "name": "EL CENTRO DE CORAZON - RUSK CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73579,
+   "lon": -95.28697,
+   "name": "EL CENTRO DE CORAZON CLINICA",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.69501,
+   "lon": -95.32439,
+   "name": "EL CENTRO DE CORAZON SOUTHEAST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.92037,
+   "lon": -95.61332,
+   "name": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF CYPRES",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.99394,
+   "lon": -95.27716,
+   "name": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF HUMBL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.76657,
+   "lon": -95.77855,
+   "name": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF KATY",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.99008,
+   "lon": -95.57098,
+   "name": "ENCOMPASS HEALTH REHABILITATION HOSPITAL THE VINTA",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.6988,
+   "lon": -95.38044,
+   "name": "ENCOMPASS HEALTH REHABILITATION OF HOUSTON AT THE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 29.73579,
+   "lon": -95.28697,
+   "name": "El Centro de Corazon- John S. Dunn",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 30.03793,
+   "lon": -95.60589,
+   "name": "Elevate Community Health",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.75357,
+   "lon": -95.34894,
+   "name": "Emancipation Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77351,
+   "lon": -95.39693,
+   "name": "GOOD NEIGHBOR HEALTHCARE CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.77612,
+   "lon": -95.17684,
+   "name": "Galena Park - ACT",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.73586,
+   "lon": -95.23836,
+   "name": "Galena Park Middle School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.79147,
+   "lon": -95.18854,
+   "name": "Green Valley Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 29.78026,
+   "lon": -95.54685,
+   "name": "HACS: Bautista",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.80113,
+   "lon": -95.43733,
+   "name": "HACS: Main Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.01075,
+   "lon": -95.45961,
+   "name": "HACS: Spring-Cypress",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71022,
+   "lon": -95.39334,
+   "name": "HARRIS HEALTH",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.53981,
+   "lon": -95.12621,
+   "name": "HCA HOUSTON HEALTHCARE CLEAR LAKE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72273,
+   "lon": -95.38755,
+   "name": "HCA HOUSTON HEALTHCARE MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.02042,
+   "lon": -95.44194,
+   "name": "HCA HOUSTON HEALTHCARE NORTHWEST",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.66117,
+   "lon": -95.18375,
+   "name": "HCA HOUSTON HEALTHCARE SOUTHEAST",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.08733,
+   "lon": -95.62367,
+   "name": "HCA HOUSTON HEALTHCARE TOMBALL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7292,
+   "lon": -95.59444,
+   "name": "HCA HOUSTON HEALTHCARE WEST",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73257,
+   "lon": -95.58009,
+   "name": "HEALTHBRIDGE CHILDRENS'S HOSPITAL OF HOUSTON",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.74824,
+   "lon": -95.3684,
+   "name": "HEALTHCARE FOR THE HOMELESS -HOUSTON SEARCH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.75923,
+   "lon": -95.35981,
+   "name": "HEALTHCARE FOR THE HOMELESS-HOUSTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.76056,
+   "lon": -95.35133,
+   "name": "HEALTHCARE FOR THE HOMELESS-HOUSTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65772,
+   "lon": -95.39053,
+   "name": "HEALTHCARE FOR THE HOMELESS-HOUSTON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.90198,
+   "lon": -95.34324,
+   "name": "HOPE Aldine",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.93464,
+   "lon": -95.35286,
+   "name": "HOPE Aldine Meadows School Based Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70335,
+   "lon": -95.55086,
+   "name": "HOPE CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70413,
+   "lon": -95.64198,
+   "name": "HOPE CLINIC ALIEF",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73499,
+   "lon": -95.59383,
+   "name": "HOPE CLINIC WEST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.70445,
+   "lon": -95.62842,
+   "name": "HOPE Clinic Alief",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.73623,
+   "lon": -95.59385,
+   "name": "HOPE Clinic WEST",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7802,
+   "lon": -95.54773,
+   "name": "HOUSTON AREA COMMUNITY SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.82405,
+   "lon": -95.54617,
+   "name": "HOUSTON BEHAVIORAL HEALTHCARE HOSPITAL LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78064,
+   "lon": -95.30986,
+   "name": "HOUSTON COMMUNITY HEALTH CENTE, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72324,
+   "lon": -95.38702,
+   "name": "HOUSTON MEDICAL CENTER-AMG SPECIALTY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.76907,
+   "lon": -94.97904,
+   "name": "HOUSTON METHODIST BAYTOWN HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.54949,
+   "lon": -95.08705,
+   "name": "HOUSTON METHODIST CLEAR LAKE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7774,
+   "lon": -95.71663,
+   "name": "HOUSTON METHODIST CONTINUING CARE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.96169,
+   "lon": -95.68219,
+   "name": "HOUSTON METHODIST CYPRESS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70903,
+   "lon": -95.40033,
+   "name": "HOUSTON METHODIST HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78721,
+   "lon": -95.69791,
+   "name": "HOUSTON METHODIST WEST HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.9666,
+   "lon": -95.55113,
+   "name": "HOUSTON METHODIST WILLOWBROOK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.76777,
+   "lon": -95.3645,
+   "name": "Harmony House Respite Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 29.79295,
+   "lon": -95.25296,
+   "name": "J.W. Oates Elementary School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71224,
+   "lon": -95.37436,
+   "name": "JOHN S DUNN BEHAVIORAL SCIENCES CENTER AT UTHEALTH",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.54361,
+   "lon": -95.12755,
+   "name": "KINDRED HOSPITAL CLEAR LAKE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71297,
+   "lon": -95.39904,
+   "name": "KINDRED HOSPITAL HOUSTON MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.92497,
+   "lon": -95.58801,
+   "name": "KINDRED HOSPITAL HOUSTON NW",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.04457,
+   "lon": -95.22966,
+   "name": "KINGWOOD PINES HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.66712,
+   "lon": -95.25986,
+   "name": "KIPP - Climb",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.7059,
+   "lon": -95.50187,
+   "name": "KIPP CONNECT",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.72698,
+   "lon": -95.32208,
+   "name": "KIPP East End Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.85081,
+   "lon": -95.26075,
+   "name": "KIPP Legacy Preparatory School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.63513,
+   "lon": -95.4916,
+   "name": "KIPP Mosaic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.82939,
+   "lon": -95.45975,
+   "name": "KIPP Nexus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.84411,
+   "lon": -95.36883,
+   "name": "KIPP North Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.72501,
+   "lon": -95.51281,
+   "name": "KIPP SHARP",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.2,
+   "lat": 29.72286,
+   "lon": -95.51277,
+   "name": "KIPP Sharpstown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.66999,
+   "lon": -95.56557,
+   "name": "KIPP Southwest Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.63765,
+   "lon": -95.36914,
+   "name": "KIPP Sunnyside Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.70234,
+   "lon": -95.33573,
+   "name": "KIPP Third Ward Campus",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65692,
+   "lon": -95.25956,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7444,
+   "lon": -95.38351,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.62725,
+   "lon": -95.49496,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.81097,
+   "lon": -95.17458,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70747,
+   "lon": -95.47504,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.76069,
+   "lon": -94.97843,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.85186,
+   "lon": -95.38541,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES INC.",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.60112,
+   "lon": -95.44364,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.63993,
+   "lon": -95.20502,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.63847,
+   "lon": -95.2072,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.84411,
+   "lon": -95.36883,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72698,
+   "lon": -95.32208,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.767,
+   "lon": -94.97999,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.80756,
+   "lon": -95.34348,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70674,
+   "lon": -95.49818,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.63765,
+   "lon": -95.36914,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.82939,
+   "lon": -95.45975,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70981,
+   "lon": -95.47425,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.84631,
+   "lon": -95.39294,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7059,
+   "lon": -95.50187,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71548,
+   "lon": -95.55325,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.79272,
+   "lon": -95.36104,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.69172,
+   "lon": -95.18556,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65717,
+   "lon": -95.53426,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.6876,
+   "lon": -95.33591,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.74498,
+   "lon": -95.38259,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.67625,
+   "lon": -95.59689,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.89835,
+   "lon": -95.29168,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73586,
+   "lon": -95.23836,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.91364,
+   "lon": -95.35616,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70234,
+   "lon": -95.33573,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71634,
+   "lon": -95.27307,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72286,
+   "lon": -95.51277,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70747,
+   "lon": -95.47504,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.66999,
+   "lon": -95.56557,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72973,
+   "lon": -95.37105,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7161,
+   "lon": -95.27474,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.87154,
+   "lon": -95.37572,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.91579,
+   "lon": -95.35775,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.66816,
+   "lon": -95.25987,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65816,
+   "lon": -95.25935,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.79147,
+   "lon": -95.18854,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.84901,
+   "lon": -95.47163,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77398,
+   "lon": -95.32972,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.68843,
+   "lon": -95.33643,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.85081,
+   "lon": -95.26075,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.6768,
+   "lon": -95.60185,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.68033,
+   "lon": -95.12351,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72625,
+   "lon": -95.31714,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77612,
+   "lon": -95.17684,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.72468,
+   "lon": -95.51239,
+   "name": "LEGACY COMMUNITY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.89835,
+   "lon": -95.29168,
+   "name": "LEGACY COMMUNIY HEALTH SERVICES, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70998,
+   "lon": -95.46267,
+   "name": "LEGENT NORTH HOUSTON SURGICAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.02428,
+   "lon": -95.66277,
+   "name": "LONE STAR BEHAVIORAL HEALTH CYPRESS",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 70.0,
+   "lat": 29.88266,
+   "lon": -95.45516,
+   "name": "Legacy Acres Homes - LAW",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.67625,
+   "lon": -95.59689,
+   "name": "Legacy Alief Bissonnet",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.71053,
+   "lon": -95.4983,
+   "name": "Legacy Baker Ripley",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.76069,
+   "lon": -94.97843,
+   "name": "Legacy Baytown Garth",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 29.6768,
+   "lon": -95.60185,
+   "name": "Legacy Bissonnet Street",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.67993,
+   "lon": -95.12466,
+   "name": "Legacy Deer Park",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 48.2,
+   "lat": 29.77629,
+   "lon": -95.33154,
+   "name": "Legacy Fifth Ward Lyons",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.72962,
+   "lon": -95.37088,
+   "name": "Legacy Greater Third Ward Cleburne",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.70747,
+   "lon": -95.47504,
+   "name": "Legacy Gulfton Dashwood 200",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.70798,
+   "lon": -95.47504,
+   "name": "Legacy Gulfton Dashwood Ste 100",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.70798,
+   "lon": -95.47504,
+   "name": "Legacy Gulfton Dashwood Ste 102",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 62.5,
+   "lat": 29.74491,
+   "lon": -95.39425,
+   "name": "Legacy Montrose Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.79272,
+   "lon": -95.36146,
+   "name": "Legacy North Irvington",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.84796,
+   "lon": -95.39364,
+   "name": "Legacy Northside/Northline \u2013 North Freeway",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.69281,
+   "lon": -95.18485,
+   "name": "Legacy Pasadena Southmore",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.76769,
+   "lon": -94.97963,
+   "name": "Legacy San Jacinto",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.72638,
+   "lon": -95.31687,
+   "name": "Legacy Santa Clara Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.67548,
+   "lon": -95.42769,
+   "name": "Legacy South Main St",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 78.0,
+   "lat": 29.71043,
+   "lon": -95.49457,
+   "name": "Legacy Southwest Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 36.0,
+   "lat": 29.74498,
+   "lon": -95.38259,
+   "name": "Legacy Wellness Bar",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.73951,
+   "lon": -95.37706,
+   "name": "Lord of the Streets",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73459,
+   "lon": -95.30105,
+   "name": "MAGNOLIA HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77284,
+   "lon": -95.31174,
+   "name": "MCREYNOLDS MIDDLE SCHOOL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.55544,
+   "lon": -95.11637,
+   "name": "MEDICAL BEHAVIORAL HOSPITAL OF CLEAR LAKE, LLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71405,
+   "lon": -95.39617,
+   "name": "MEMORIAL HERMANN HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.81227,
+   "lon": -95.43041,
+   "name": "MEMORIAL HERMANN HOSPITAL SYSTEM",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.53461,
+   "lon": -95.12555,
+   "name": "MEMORIAL HERMANN HOUSTON PHYSICIANS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78709,
+   "lon": -95.78619,
+   "name": "MEMORIAL HERMANN KATY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78109,
+   "lon": -95.54597,
+   "name": "MEMORIAL HERMANN MEMORIAL CITY MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.99558,
+   "lon": -95.27545,
+   "name": "MEMORIAL HERMANN NORTHEAST HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77504,
+   "lon": -95.7461,
+   "name": "MEMORIAL HERMANN REHABILITATION HOSPITAL KATY",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71405,
+   "lon": -95.39617,
+   "name": "MEMORIAL HERMANN TEXAS MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.785,
+   "lon": -95.52511,
+   "name": "MERIDIAN HOSPITAL PLLC",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77629,
+   "lon": -95.33154,
+   "name": "MONTROSE CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65041,
+   "lon": -95.14424,
+   "name": "MYCHN PASADENA",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.54066,
+   "lon": -95.12135,
+   "name": "MYCHN WEBSTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77227,
+   "lon": -95.20345,
+   "name": "MYCHN WOODFOREST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.77227,
+   "lon": -95.20345,
+   "name": "MyCHN East Houston",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 47.0,
+   "lat": 29.65945,
+   "lon": -95.18461,
+   "name": "MyCHN Pasadena Women and Childrens",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.65099,
+   "lon": -95.14427,
+   "name": "MyCHN Pasasdena",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 56.0,
+   "lat": 29.54064,
+   "lon": -95.12157,
+   "name": "MyCHN Webster",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 66.0,
+   "lat": 29.67738,
+   "lon": -95.54565,
+   "name": "MyCHN at Westwood",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.78787,
+   "lon": -95.3423,
+   "name": "Navigation Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.81097,
+   "lon": -95.17458,
+   "name": "North Shore Senior High School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.77796,
+   "lon": -95.74854,
+   "name": "OCEANS BEHAVIORAL HOSPITAL OF KATY",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65085,
+   "lon": -95.17035,
+   "name": "OCEANS BEHAVIORAL HOSPITAL OF PASADENA",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.74067,
+   "lon": -95.31682,
+   "name": "OPEN DOOR MISSION",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.80358,
+   "lon": -95.40418,
+   "name": "PAM HEALTH REHAB HOSPITAL OF HOUSTON HEIGHTS",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.54328,
+   "lon": -95.12005,
+   "name": "PAM REHABILITATION HOSPITAL OF CLEAR LAKE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.6908,
+   "lon": -95.20771,
+   "name": "PHC Dental Clinic 320",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7683,
+   "lon": -95.30738,
+   "name": "PUGH ELEMENTARY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.68963,
+   "lon": -95.20125,
+   "name": "Pasadena Health Center Inc",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.69083,
+   "lon": -95.20113,
+   "name": "Pasadena Health Center, Inc-Admin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 29.7683,
+   "lon": -95.30686,
+   "name": "Pugh Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 20.0,
+   "lat": 29.6589,
+   "lon": -95.39062,
+   "name": "Reed Family Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 29.76847,
+   "lon": -95.37999,
+   "name": "SALVATION ARMY ADULT REHAB CTR",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.02436,
+   "lon": -95.44899,
+   "name": "SANAVATE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.88995,
+   "lon": -95.74387,
+   "name": "SBCHC CY-FAIR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.58473,
+   "lon": -95.216,
+   "name": "SCARSDALE INTEGRATED HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.73126,
+   "lon": -95.36176,
+   "name": "SCHCHC - RIVERSIDE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7809,
+   "lon": -95.29895,
+   "name": "SCROGGINS ELEMENTARY SCHOOL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.84138,
+   "lon": -95.42302,
+   "name": "SOUTH CENTRAL HOUSTON ACTION COUNCIL, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71104,
+   "lon": -95.35981,
+   "name": "SOUTH CENTRAL HOUSTON COMMUNITY HEALTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71043,
+   "lon": -95.49457,
+   "name": "SOUTHWEST CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.80019,
+   "lon": -95.49456,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.7802,
+   "lon": -95.54773,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.78669,
+   "lon": -95.82055,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.8052,
+   "lon": -95.48136,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.00378,
+   "lon": -95.46196,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.83054,
+   "lon": -95.70741,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.82837,
+   "lon": -95.50162,
+   "name": "SPRING BRANCH COMMUNITY HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70529,
+   "lon": -95.46004,
+   "name": "ST HOPE COMMUNITY HEALTH CLINIC BELLAIRE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.93863,
+   "lon": -95.40393,
+   "name": "ST HOPE FOUNDATION COMMUNITY HEALTH CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.74812,
+   "lon": -95.36615,
+   "name": "ST JOSEPH MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.98918,
+   "lon": -95.5674,
+   "name": "ST LUKE'S HOSPITAL AT THE VINTAGE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.6411,
+   "lon": -95.16221,
+   "name": "ST LUKE'S PATIENTS MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.92169,
+   "lon": -95.61956,
+   "name": "ST. HOPE FOUNDATION INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 29.76264,
+   "lon": -95.35164,
+   "name": "STAR OF HOPE MEN'S SHELTER",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.69053,
+   "lon": -95.40092,
+   "name": "SUN BEHAVIORAL HOUSTON",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.65873,
+   "lon": -95.17794,
+   "name": "SURGERY SPECIALTY HOSPITALS OF AMERICA SE HOUSTON",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 29.86603,
+   "lon": -95.37527,
+   "name": "Sanchez Charter School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 63.0,
+   "lat": 29.58473,
+   "lon": -95.216,
+   "name": "Scarsdale Integrated Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 29.78095,
+   "lon": -95.29864,
+   "name": "Scroggins Elementary School",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.8052,
+   "lon": -95.48136,
+   "name": "Spring Branch CHC -  WholeLife Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.88995,
+   "lon": -95.74387,
+   "name": "Spring Branch CHC - CyFair Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.7867,
+   "lon": -95.82049,
+   "name": "Spring Branch CHC - Katy Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.78026,
+   "lon": -95.54685,
+   "name": "Spring Branch CHC - Memorial Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.00418,
+   "lon": -95.46147,
+   "name": "Spring Branch CHC - Northwest Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.83054,
+   "lon": -95.70741,
+   "name": "Spring Branch CHC - West Houston Clinc",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 49.0,
+   "lat": 29.82837,
+   "lon": -95.50162,
+   "name": "Spring Branch CHC- Pitner Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 29.70529,
+   "lon": -95.46004,
+   "name": "St. Hope Community Health Clinic- Bellaire",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 29.92169,
+   "lon": -95.61956,
+   "name": "St. Hope Community Health Clinic- Jersey Village",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 29.93863,
+   "lon": -95.40393,
+   "name": "St. Hope Foundation Community Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 29.65952,
+   "lon": -95.39309,
+   "name": "Star of Hope Cornerstone Community",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70815,
+   "lon": -95.40037,
+   "name": "TEXAS CHILDREN'S HOSPITAL TRANSPLANT",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70815,
+   "lon": -95.40037,
+   "name": "TEXAS CHILDRENS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70005,
+   "lon": -95.40907,
+   "name": "TEXAS ORTHOPEDIC HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70903,
+   "lon": -95.40033,
+   "name": "THE METHODIST HOSPITAL TRANSPLANT",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70934,
+   "lon": -95.39404,
+   "name": "TIRR MEMORIAL HERMANN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 24.0,
+   "lat": 29.99249,
+   "lon": -95.51088,
+   "name": "TOMAGWA - Champions",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.08725,
+   "lon": -95.61861,
+   "name": "TOMAGWA AT TOMBALL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 30.08725,
+   "lon": -95.61861,
+   "name": "TOMAGWA at Tomball - Main Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.01872,
+   "lon": -95.44494,
+   "name": "TOPS SURGICAL SPECIALTY HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.00487,
+   "lon": -95.25272,
+   "name": "TOWNSEN MEMORIAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.71663,
+   "lon": -95.33896,
+   "name": "UH HEALTH FAMILY CARE CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70711,
+   "lon": -95.397,
+   "name": "UNIVERSITY OF TEXAS M D ANDERSON CANCER CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.71663,
+   "lon": -95.33896,
+   "name": "University of Houston Health Family Care Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.69977,
+   "lon": -95.38877,
+   "name": "VA HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.70889,
+   "lon": -95.49792,
+   "name": "WEST OAKS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 29.6931,
+   "lon": -95.40235,
+   "name": "WOMANS HOSPITAL OF TEXAS,THE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.65717,
+   "lon": -95.53426,
+   "name": "YES Prep - Brays Oaks",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.7161,
+   "lon": -95.27474,
+   "name": "YES Prep - East End",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.89835,
+   "lon": -95.29168,
+   "name": "YES Prep - North Forest",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.60581,
+   "lon": -95.44301,
+   "name": "YES Prep - Southwest",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.84901,
+   "lon": -95.47163,
+   "name": "YES Prep - White Oak",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.77407,
+   "lon": -95.33008,
+   "name": "YES Prep Fifth Ward",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.70674,
+   "lon": -95.49818,
+   "name": "YES Prep Gulfton",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.91364,
+   "lon": -95.35616,
+   "name": "YES Prep North Central",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.91579,
+   "lon": -95.35775,
+   "name": "YES Prep North Central Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.89835,
+   "lon": -95.29168,
+   "name": "YES Prep North Forest Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.85186,
+   "lon": -95.38541,
+   "name": "YES Prep Northline",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.87154,
+   "lon": -95.37572,
+   "name": "YES Prep Northline Secondary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.65692,
+   "lon": -95.25956,
+   "name": "YES Prep Secondary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.63993,
+   "lon": -95.20502,
+   "name": "YES Prep Southeast Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.68843,
+   "lon": -95.33643,
+   "name": "YES Prep Southside",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.68748,
+   "lon": -95.33634,
+   "name": "YES Prep Southside Elementary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.71548,
+   "lon": -95.55325,
+   "name": "YES Prep West",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.71634,
+   "lon": -95.27307,
+   "name": "Yes Prep - East End (New Campus)",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.80756,
+   "lon": -95.34348,
+   "name": "Yes Prep - Northside",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.6398,
+   "lon": -95.20619,
+   "name": "Yes Prep - Southeast",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 29.65816,
+   "lon": -95.25935,
+   "name": "Yes Prep Hobby Secondary",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  }
+ ]
+}

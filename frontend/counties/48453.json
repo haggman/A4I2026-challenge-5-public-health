@@ -1,0 +1,1098 @@
+{
+ "fips": "48453",
+ "name": "Travis County, TX",
+ "dataset": "a4i_health_travis_tx",
+ "center": {
+  "lat": 30.3163,
+  "lng": -97.7494
+ },
+ "bounds": {
+  "s": 30.0729,
+  "n": 30.591,
+  "w": -98.0959,
+  "e": -97.4407
+ },
+ "example_tract": "48453002436",
+ "clinics": [
+  {
+   "hours_per_week": null,
+   "lat": 30.22658,
+   "lon": -97.89209,
+   "name": "ASCENSION SETON  SOUTHWEST",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30491,
+   "lon": -97.7454,
+   "name": "ASCENSION SETON MEDICAL CENTER AUSTIN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.4053,
+   "lon": -97.74346,
+   "name": "ASCENSION SETON NORTHWEST",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.2116,
+   "lon": -97.79238,
+   "name": "AUSTIN OAKS HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30912,
+   "lon": -97.73511,
+   "name": "AUSTIN STATE HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.34505,
+   "lon": -97.97,
+   "name": "BAYLOR SCOTT & WHITE INSTITUTE FOR REHABILITATION",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.45153,
+   "lon": -97.5911,
+   "name": "BAYLOR SCOTT & WHITE MEDICAL CENTER \u2013 PFLUGERVILLE",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.23607,
+   "lon": -97.83528,
+   "name": "BAYLOR SCOTT & WHITE MEDICAL CENTER- AUSTIN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 44.0,
+   "lat": 30.32039,
+   "lon": -97.69291,
+   "name": "BMHC",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22872,
+   "lon": -97.74303,
+   "name": "CENTRAL TEXAS COMMUNITY HEALTH CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.25245,
+   "lon": -97.68164,
+   "name": "CENTRAL TEXAS COMMUNITY HEALTH CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.26643,
+   "lon": -97.72209,
+   "name": "CENTRAL TEXAS COMMUNITY HEALTH CENTERS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31223,
+   "lon": -97.7346,
+   "name": "CENTRAL TEXAS REHABILITATION HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30535,
+   "lon": -97.71375,
+   "name": "COMMUNITY CARE - DAVID POWELL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.28241,
+   "lon": -97.62283,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.21446,
+   "lon": -97.70954,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31233,
+   "lon": -97.70779,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.25704,
+   "lon": -97.73834,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31288,
+   "lon": -97.66287,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31256,
+   "lon": -97.6638,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22872,
+   "lon": -97.76884,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.25952,
+   "lon": -97.72371,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22698,
+   "lon": -97.7787,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.14906,
+   "lon": -97.80091,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.45078,
+   "lon": -97.65688,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.15652,
+   "lon": -97.64189,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.3004,
+   "lon": -97.63604,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.19038,
+   "lon": -97.76798,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.29866,
+   "lon": -97.72022,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.36378,
+   "lon": -97.69653,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.205,
+   "lon": -97.75817,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.32082,
+   "lon": -97.69288,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22881,
+   "lon": -97.78947,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.35023,
+   "lon": -97.54651,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.08419,
+   "lon": -97.75211,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.2376,
+   "lon": -97.72677,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.23638,
+   "lon": -97.72492,
+   "name": "COMMUNITYCARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.26798,
+   "lon": -97.73762,
+   "name": "COMMUNITYCARE - ARCH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.25956,
+   "lon": -97.72779,
+   "name": "COMMUNITYCARE - EAST AUSTIN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.28654,
+   "lon": -97.74192,
+   "name": "COMMUNITYCARE - LIFE WORKS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.34011,
+   "lon": -97.56374,
+   "name": "COMMUNITYCARE - MANOR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31288,
+   "lon": -97.66287,
+   "name": "COMMUNITYCARE - NORTHEAST",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.24994,
+   "lon": -97.89418,
+   "name": "COMMUNITYCARE - OAK HILL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.44907,
+   "lon": -97.65199,
+   "name": "COMMUNITYCARE - PFLUGERVILLE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.23944,
+   "lon": -97.7607,
+   "name": "COMMUNITYCARE - SOUTH AUSTIN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.18771,
+   "lon": -97.7709,
+   "name": "COMMUNITYCARE - WILLIAM CANNON",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.20359,
+   "lon": -97.64192,
+   "name": "COMMUNITYCARE AUSTIN TRANSITIONAL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30103,
+   "lon": -97.77868,
+   "name": "COMMUNITYCARE HORNSBY BEND",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.38572,
+   "lon": -97.69411,
+   "name": "COMMUNITYCARE NORTH CENTRAL",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.35645,
+   "lon": -97.68685,
+   "name": "COMMUNITYCARE-RUNDBERG",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.31183,
+   "lon": -97.74329,
+   "name": "CORNERSTONE SPECIALTY HOSPITALS ROUND ROCK",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.33834,
+   "lon": -97.67709,
+   "name": "CROSS CREEK HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.31233,
+   "lon": -97.70779,
+   "name": "Capital Plaza - MAT Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.22872,
+   "lon": -97.76884,
+   "name": "Care Connections Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 75.5,
+   "lat": 30.38572,
+   "lon": -97.69411,
+   "name": "CommUnityCare - North Central",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 32.0,
+   "lat": 30.26798,
+   "lon": -97.73762,
+   "name": "CommUnityCare Austin Resource Center for the Homeless",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.25952,
+   "lon": -97.72371,
+   "name": "CommUnityCare Chalmers Court",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 55.0,
+   "lat": 30.15652,
+   "lon": -97.64189,
+   "name": "CommUnityCare Del Valle",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.25956,
+   "lon": -97.72779,
+   "name": "CommUnityCare East Austin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 65.0,
+   "lat": 30.36378,
+   "lon": -97.69653,
+   "name": "CommUnityCare North Lamar Pediatrics",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 30.24979,
+   "lon": -97.89395,
+   "name": "CommUnityCare Oak Hill",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 68.0,
+   "lat": 30.45078,
+   "lon": -97.65688,
+   "name": "CommUnityCare Pflugerville",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 30.23843,
+   "lon": -97.72602,
+   "name": "CommUnityCare Riverside Pediatrics",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 30.35645,
+   "lon": -97.68685,
+   "name": "CommUnityCare Rundberg",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.26643,
+   "lon": -97.72209,
+   "name": "CommUnityCare Sandra Joy Anderson Community Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 50.0,
+   "lat": 30.23944,
+   "lon": -97.7607,
+   "name": "CommUnityCare South Austin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 60.0,
+   "lat": 30.19038,
+   "lon": -97.76798,
+   "name": "CommUnityCare South Brook Pediatrics",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 77.7,
+   "lat": 30.21446,
+   "lon": -97.70954,
+   "name": "CommUnityCare Southeast Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 73.5,
+   "lat": 30.31256,
+   "lon": -97.6638,
+   "name": "CommUnityCare Springdale Pediatrics",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 55.0,
+   "lat": 30.18812,
+   "lon": -97.77258,
+   "name": "CommUnityCare William Cannon",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 4.0,
+   "lat": 30.39145,
+   "lon": -97.73729,
+   "name": "CommUnityCare at Balcones Terrace",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 6.0,
+   "lat": 30.29624,
+   "lon": -97.7203,
+   "name": "CommUnityCare at Cady Lofts",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 7.0,
+   "lat": 30.23027,
+   "lon": -97.6869,
+   "name": "CommUnityCare at Camp Esperanza",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 3.0,
+   "lat": 30.22872,
+   "lon": -97.74303,
+   "name": "CommUnityCare at Southbridge",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 8.0,
+   "lat": 30.22881,
+   "lon": -97.78947,
+   "name": "CommUnityCare at Sunrise Church",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 16.0,
+   "lat": 30.28076,
+   "lon": -97.62295,
+   "name": "Community First Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30324,
+   "lon": -97.70709,
+   "name": "DELL CHILDREN'S MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30324,
+   "lon": -97.70709,
+   "name": "DELL CHILDREN'S MEDICAL CENTER TRANSPLANT PROGRAM",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.27436,
+   "lon": -97.73358,
+   "name": "DELL SETON  MED CENTER AT THE UNIVERSITY OF TX",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.27629,
+   "lon": -97.73374,
+   "name": "DELL SETON MEDICAL CENTER AT THE UNIVERSITY OF TEX",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22573,
+   "lon": -97.76642,
+   "name": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF AUSTIN",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.20697,
+   "lon": -97.77923,
+   "name": "FAR SOUTH AUSTIN HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 91.0,
+   "lat": 30.30047,
+   "lon": -97.71965,
+   "name": "Hancock Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 30.24017,
+   "lon": -97.59092,
+   "name": "Hornsby Bend Health and Wellness Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.49268,
+   "lon": -97.9238,
+   "name": "JONESTOWN NORTHWEST RURAL HLTH CTR",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.44743,
+   "lon": -97.6389,
+   "name": "LONE STAR CIRCLE OF CARE",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.33107,
+   "lon": -97.70406,
+   "name": "LONE STAR CIRCLE OF CARE ADULT MEDICINE AT ST. JOH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22736,
+   "lon": -97.77878,
+   "name": "LONE STAR CIRCLE OF CARE AT BEN WHITE HEALTH CLINI",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.36064,
+   "lon": -97.70583,
+   "name": "LONE STAR CIRCLE OF CARE AT COLLINFIELD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.36071,
+   "lon": -97.7056,
+   "name": "LONE STAR CIRCLE OF CARE AT COLLINFIELD",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.19943,
+   "lon": -97.80225,
+   "name": "LONE STAR CIRCLE OF CARE AT EL BUEN SAMARITANO",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.51203,
+   "lon": -97.9122,
+   "name": "LONE STAR CIRCLE OF CARE AT JONESTOWN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.40545,
+   "lon": -97.7444,
+   "name": "LONE STAR CIRCLE OF CARE AT NORTHWEST AUSTIN",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.27368,
+   "lon": -97.70052,
+   "name": "LONE STAR CIRCLE OF CARE AT OAK SPRINGS",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.40966,
+   "lon": -97.70471,
+   "name": "LONE STAR CIRCLE OF CARE OB/GYN AT MOPAC NORTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.40966,
+   "lon": -97.70471,
+   "name": "LONE STAR CIRCLE OF CARE PEDIATRICS AT MOPAC NORTH",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.20906,
+   "lon": -97.78297,
+   "name": "LSCC AT STASSNEY",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.33107,
+   "lon": -97.70406,
+   "name": "Lone Star Circle of Care Adult Medicine at St. John",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.40966,
+   "lon": -97.70471,
+   "name": "Lone Star Circle of Care OB/GYN at MoPac North",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.40966,
+   "lon": -97.70471,
+   "name": "Lone Star Circle of Care Pediatrics at MoPac North",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.33107,
+   "lon": -97.70406,
+   "name": "Lone Star Circle of Care Pediatrics at St. John",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 61.0,
+   "lat": 30.22698,
+   "lon": -97.7787,
+   "name": "Lone Star Circle of Care at Ben White Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 64.0,
+   "lat": 30.22698,
+   "lon": -97.7787,
+   "name": "Lone Star Circle of Care at Ben White Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.22698,
+   "lon": -97.7787,
+   "name": "Lone Star Circle of Care at Ben White Health Clinic",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 30.36064,
+   "lon": -97.70583,
+   "name": "Lone Star Circle of Care at Collinfield",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.36071,
+   "lon": -97.70559,
+   "name": "Lone Star Circle of Care at Collinfield",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 54.0,
+   "lat": 30.19943,
+   "lon": -97.80226,
+   "name": "Lone Star Circle of Care at El Buen Samaritano",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 66.0,
+   "lat": 30.51203,
+   "lon": -97.9122,
+   "name": "Lone Star Circle of Care at Jonestown",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.40545,
+   "lon": -97.7444,
+   "name": "Lone Star Circle of Care at Northwest Austin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 30.40545,
+   "lon": -97.7444,
+   "name": "Lone Star Circle of Care at Northwest Austin",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.27353,
+   "lon": -97.70057,
+   "name": "Lone Star Circle of Care at Oak Springs",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 40.0,
+   "lat": 30.44743,
+   "lon": -97.6389,
+   "name": "Lone Star Circle of Care at Pflugerville",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.20906,
+   "lon": -97.78297,
+   "name": "Lone Star Circle of Care at Stassney",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.35023,
+   "lon": -97.54651,
+   "name": "Manor Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 20.0,
+   "lat": 30.34444,
+   "lon": -97.57218,
+   "name": "Manor Mustang Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.4122,
+   "lon": -97.70578,
+   "name": "NORTH AUSTIN MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.35073,
+   "lon": -97.75119,
+   "name": "NORTHWEST HILLS SURGICAL HOSPITAL",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 53.0,
+   "lat": 30.32414,
+   "lon": -97.69941,
+   "name": "PCC - Camino",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.29596,
+   "lon": -97.6901,
+   "name": "PEOPLE'S COMM CL OFF-SITE CL AT AUSTIN CHILDREN'S",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.32414,
+   "lon": -97.69941,
+   "name": "PEOPLE'S COMMUNITY CLINIC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.28899,
+   "lon": -97.72641,
+   "name": "PEOPLE'S COMMUNITY CLINIC OFF-SITE AT ST DAVID'S",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.23087,
+   "lon": -97.70556,
+   "name": "PEOPLE'S COMMUNITY CLINIC, INC",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.25224,
+   "lon": -97.73352,
+   "name": "REBEKAH BAINES JOHNSON HEALTH CENTER",
+   "safety_net": true,
+   "site_kind": "FQHC"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.30491,
+   "lon": -97.7454,
+   "name": "SETON MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.28991,
+   "lon": -97.72596,
+   "name": "ST DAVID'S MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.22638,
+   "lon": -97.77443,
+   "name": "ST DAVID'S SOUTH AUSTIN MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.23283,
+   "lon": -97.76552,
+   "name": "ST JUDES OAK RIDGE HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.4122,
+   "lon": -97.70578,
+   "name": "ST. DAVID'S NORTH AUSTIN MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 45.0,
+   "lat": 30.31256,
+   "lon": -97.6638,
+   "name": "Springdale Women's Health Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": 46.0,
+   "lat": 30.28852,
+   "lon": -97.72435,
+   "name": "St. David\u2019s Medical Center Pavilion",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.18617,
+   "lon": -97.80535,
+   "name": "TEXAS NEURO REHABILITATION CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.29457,
+   "lon": -97.82454,
+   "name": "THE HOSPITAL AT WESTLAKE MEDICAL CENTER",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": 5.5,
+   "lat": 30.4322,
+   "lon": -97.76449,
+   "name": "The Charlie Center",
+   "safety_net": true,
+   "site_kind": "Health Center site"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.29072,
+   "lon": -97.74521,
+   "name": "UNIVERSITY OF TEXAS STUDENT HLTH CTR",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  },
+  {
+   "hours_per_week": null,
+   "lat": 30.24686,
+   "lon": -97.69106,
+   "name": "US AIR FORCE HOSP",
+   "safety_net": false,
+   "site_kind": "Hospital"
+  }
+ ]
+}

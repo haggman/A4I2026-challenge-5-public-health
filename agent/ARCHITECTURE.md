@@ -1,12 +1,12 @@
 # Agent architecture: Fulton County mobile clinic planner
 
-One mobile clinic van, four Saturdays, Fulton County, GA. The agent picks four census tracts,
+One mobile clinic van, four Saturdays, one county (Fulton County, GA by default; six counties are loaded, one per session). The agent picks four census tracts,
 checks who the plan reaches, suggests where to park in each, and writes a flyer for residents.
 After each Saturday, it interviews the nurse, and the next plan learns from what the van saw.
 
 Live: https://clinic-planner-214780842367.us-east1.run.app/dev-ui/?app=clinic_planner
 Code: [`clinic_planner/agent.py`](clinic_planner/agent.py) (agents),
-[`clinic_planner/tools.py`](clinic_planner/tools.py) (tools). Deploying: [`DEPLOY.md`](DEPLOY.md).
+[`clinic_planner/tools.py`](clinic_planner/tools.py) (tools). Deploying: [`DEPLOY.md`](../DEPLOY.md).
 
 ## 1. The system at a glance
 

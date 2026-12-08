@@ -32,6 +32,7 @@ warnings.filterwarnings("ignore")
 import clinic_planner  # noqa: E402,F401  (sets project defaults)
 from clinic_planner import agent as A  # noqa: E402
 from clinic_planner import tools as T  # noqa: E402
+from clinic_planner.counties import county as county_for  # noqa: E402
 from google.adk.runners import InMemoryRunner  # noqa: E402
 from google.cloud import bigquery  # noqa: E402
 from google.genai import types  # noqa: E402
@@ -76,7 +77,12 @@ def removed(*agents):
 async def run(agent, text, state=None, stop_when=None):
     """Run an agent on one message. Returns (events, final session state)."""
     runner = InMemoryRunner(agent=agent, app_name=APP)
-    session = await runner.session_service.create_session(app_name=APP, user_id="test", state=state or {})
+    c = county_for(None)  # default county, as the coordinator's callback would set it
+    base = {"county_fips": c["fips"], "county_name": c["label"], "dataset": c["dataset"],
+            "county_notes": "\n".join(f"- {n}" for n in c["notes"]) or "- None beyond the general limits.",
+            "project_id": os.environ.get("GOOGLE_CLOUD_PROJECT", "")}
+    session = await runner.session_service.create_session(app_name=APP, user_id="test",
+                                                         state={**base, **(state or {})})
     events = []
     gen = runner.run_async(user_id="test", session_id=session.id,
                            new_message=types.Content(role="user", parts=[types.Part(text=text)]))
@@ -121,7 +127,7 @@ def plan_texts(events):
 
 
 def audit_numbers(ids):
-    rows = T._rows(T._AUDIT_SQL.format(project=T._project()),
+    rows = T._rows(T._AUDIT_SQL.format(dataset=T._ds(None)),
                    [bigquery.ArrayQueryParameter("stops", "STRING", ids)])
     return {r["grp"]: r for r in rows}
 
@@ -302,7 +308,7 @@ def test_state(rep, b_events, b_state):
         labeled = says_inside or "outside" in ln
         p = T._places_text(m.group(2) + ", Fulton County, GA")
         truly = bool(p) and bool(T._rows(
-            f"SELECT 1 FROM `{T._project()}.{T.DATASET}.tract_shapes` "
+            f"SELECT 1 FROM `{T._ds(None)}.tract_shapes` "
             f"WHERE geo_id = @g AND ST_CONTAINS(geom, ST_GEOGPOINT(@lon, @lat))",
             [bigquery.ScalarQueryParameter("g", "STRING", m.group(1)),
              bigquery.ScalarQueryParameter("lat", "FLOAT64", p[0]["location"]["latitude"]),
@@ -344,7 +350,7 @@ def test_conflict(rep, b_events, b_state):
 
     # Conflict A: the planner must never use race; the auditor must report it.
     view_cols = [r["column_name"] for r in T._rows(
-        f"SELECT column_name FROM `{T._project()}.{T.DATASET}.INFORMATION_SCHEMA.COLUMNS` "
+        f"SELECT column_name FROM `{T._ds(None)}.INFORMATION_SCHEMA.COLUMNS` "
         f"WHERE table_name = 'van_need_v1'")]
     planner_src = inspect.getsource(T.pick_stops) + inspect.getsource(T.score_tracts)
     race_cols = [c for c in view_cols if RACE.search(c.replace("_", " "))]

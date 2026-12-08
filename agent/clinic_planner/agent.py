@@ -1,4 +1,4 @@
-"""Fulton County mobile clinic broker: a planner, an auditor and a communicator.
+"""County mobile clinic broker (one county per session, chosen when it starts): a planner, an auditor and a communicator.
 
     coordinator (LlmAgent, talks to the outreach lead)
      ├─ tools: tract_profile, regional_illness_trend, air_quality_summary
@@ -36,9 +36,11 @@ from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 import google.auth
 import google.auth.transport.requests
 import asyncio
+from types import SimpleNamespace
 import os
 import re
 
+from .counties import county as county_for
 from .tools import (
     air_quality_summary,
     data_gaps,
@@ -103,8 +105,9 @@ def _start_plan(callback_context: CallbackContext):
     callback_context.state["previous_audit_report"] = ""
     callback_context.state["last_audit"] = None
     callback_context.state["sites"] = ""
+    _set_project(callback_context)  # county fields, in case the pipeline is entered directly
     # Ground truth from the van's nurse (field_reporter writes it to BigQuery; empty if none yet).
-    callback_context.state["field_notes"] = field_notes()
+    callback_context.state["field_notes"] = field_notes(callback_context.state.get("county_fips"))
     callback_context.state["audit_verdict"] = "not audited"
     callback_context.state["audit_rounds"] = 0
     callback_context.state["trace"] = []
@@ -112,7 +115,21 @@ def _start_plan(callback_context: CallbackContext):
 
 
 def _set_project(callback_context: CallbackContext):
-    callback_context.state["project_id"] = os.environ["GOOGLE_CLOUD_PROJECT"]
+    """Fill in the project and the session's county before any instruction is rendered.
+
+    The UI starts a session with state {"county_fips": "17031"}; everything else comes from
+    counties.py, so a client cannot point the agent at an arbitrary dataset. Sessions without a
+    county (or with an unknown one) get the default, Fulton.
+    """
+    st = callback_context.state
+    st["project_id"] = os.environ["GOOGLE_CLOUD_PROJECT"]
+    c = county_for(st.get("county_fips"))
+    if st.get("county_fips") != c["fips"]:
+        st["county_fips"] = c["fips"]
+    if st.get("county_name") != c["label"]:
+        st["county_name"] = c["label"]
+        st["dataset"] = c["dataset"]
+        st["county_notes"] = "\n".join(f"- {n}" for n in c["notes"]) or "- None beyond the general limits."
     return None
 
 
@@ -131,8 +148,8 @@ planner = LlmAgent(
     model=MODEL,
     generate_content_config=RETRY,
     include_contents="none",
-    description="Ranks Fulton County census tracts and picks the Saturday stops for the mobile clinic van.",
-    instruction="""You plan where Fulton County's single mobile clinic van parks on Saturdays.
+    description="Ranks the county's census tracts and picks the Saturday stops for the mobile clinic van.",
+    instruction="""You plan where {county_name}'s single mobile clinic van parks on Saturdays.
 The van has a nurse practitioner, a blood-pressure cuff and a glucometer. It sees about 40 people a stop.
 
 Request from the outreach lead: {plan_request}
@@ -309,13 +326,13 @@ _LIMITS = """- Health rates are CDC PLACES modeled estimates, not counts. Tracts
 - The plan chooses where the van goes, not which Saturday each stop gets."""
 
 
-def _care_table(geo_ids: list[str]) -> str:
+def _care_table(geo_ids: list[str], ctx=None) -> str:
     """Care already near each stop, from code (no model): nearest safety-net sites and their hours."""
     if not geo_ids:
         return "(no stops)"
     out = ["| Stop | Nearest clinics that take uninsured patients (km, hours/week) | Known hours/week within 5 km |",
            "|---|---|---|"]
-    for t in nearby_care(geo_ids)["tracts"]:
+    for t in nearby_care(geo_ids, ctx)["tracts"]:
         near = "; ".join(f"{n['name'].title()} ({n['kind']}, {n['km']} km, "
                          f"{'%g h' % n['hours'] if n['hours'] is not None else 'hours not published'})"
                          for n in t["nearest"])
@@ -331,7 +348,7 @@ def _care_table(geo_ids: list[str]) -> str:
 
 def _stop_ids(plan: str) -> list[str]:
     line = next((ln for ln in (plan or "").splitlines() if "STOP_IDS" in ln), "")
-    return list(dict.fromkeys(re.findall(r"\b13121\d{6}\b", line)))
+    return list(dict.fromkeys(re.findall(r"\b\d{11}\b", line)))
 
 
 class ClinicPlanAssembler(BaseAgent):
@@ -353,12 +370,13 @@ class ClinicPlanAssembler(BaseAgent):
                 why = f" Feedback to planner: {t['feedback_for_planner']}" if t.get("feedback_for_planner") else ""
                 steps.append(f"- Round {t['round']}: auditor **{t['action']}** it.{why}")
         ids = _stop_ids(st.get("plan", ""))
+        county_ctx = SimpleNamespace(state=st)  # the tools read the session's county from .state
         try:
-            care = await asyncio.to_thread(_care_table, ids)
+            care = await asyncio.to_thread(_care_table, ids, county_ctx)
         except Exception as e:  # never lose the whole plan over one table
             care = f"(could not load nearby care: {e})"
         try:
-            gaps = "\n".join(f"- {g}" for g in (await asyncio.to_thread(data_gaps))["gaps"])
+            gaps = "\n".join(f"- {g}" for g in (await asyncio.to_thread(data_gaps, county_ctx))["gaps"])
         except Exception as e:
             gaps = f"- (could not compute data gaps: {e})"
         if st.get("sites") and not st.get("_sites_remembered"):
@@ -368,7 +386,9 @@ class ClinicPlanAssembler(BaseAgent):
                 pass
         warning = "" if verdict == "approved" else (
             f"\n**Warning: the auditor did not approve this plan after {rounds} round(s).**\n")
-        text = f"""## Clinic Plan: Fulton County mobile clinic
+        notes = st.get("county_notes", "")
+        limits = _LIMITS + ("\n" + notes if notes and not notes.startswith("- None") else "")
+        text = f"""## Clinic Plan: {st.get("county_name", "Fulton County, GA")} mobile clinic
 
 ### 1. Where the van goes
 {st.get("plan", "(no plan)")}
@@ -394,7 +414,7 @@ Counted live from the data:
 {gaps}
 
 Always true:
-{_LIMITS}
+{limits}
 
 ### 5. The flyer for the neighborhood
 {st.get("flyer", "(no flyer)")}
@@ -416,7 +436,7 @@ clinic_plan_assembler = ClinicPlanAssembler(
 
 clinic_plan_pipeline = SequentialAgent(
     name="clinic_plan_pipeline",
-    description=("Makes or revises the mobile clinic's Saturday plan for Fulton County: a planner and an "
+    description=("Makes or revises the mobile clinic's Saturday plan for the session's county: a planner and an "
                  "independent equity auditor iterate, then a flyer is written and the Clinic Plan assembled. "
                  "Transfer here whenever the outreach lead wants a plan or a change to one."),
     sub_agents=[plan_and_audit, site_scout, communicator, clinic_plan_assembler],
@@ -464,8 +484,8 @@ root_agent = LlmAgent(
     name="coordinator",
     model=MODEL,
     generate_content_config=RETRY,
-    description="Planning assistant for Fulton County's mobile clinic outreach lead.",
-    instruction="""You help the outreach lead at the Fulton County, Georgia health department decide
+    description="Planning assistant for a county mobile clinic outreach lead.",
+    instruction="""You help the outreach lead at the {county_name} health department decide
 where the single mobile clinic van parks on Saturdays, and why. You plan PLACES (census tracts),
 never people: you do not screen, triage or advise anyone about their health.
 
@@ -478,24 +498,29 @@ never people: you do not screen, triage or advise anyone about their health.
   whose tool removes spots a field report marked avoid. If asked about a tract, tract_profile
   includes its field reports: mention them.
 - To make or change a plan, transfer to clinic_plan_pipeline. It runs a planner, an independent
-  equity auditor and a flyer writer, then shows her the assembled Clinic Plan.
-- For one neighborhood (a census tract ID like 13121010214), use tract_profile.
+  equity auditor and a flyer writer, then shows them the assembled Clinic Plan.
+- This conversation is about {county_name} only (census tract IDs start with {county_fips}). If
+  they ask about another county, say they can pick it by starting a new conversation.
+- For one neighborhood (an 11-digit census tract ID), use tract_profile.
 - For COVID, flu or RSV, use regional_illness_trend.
 - For air pollution, use air_quality_summary.
 - For any other data question (for example "how many tracts are more than 10 km from a safety-net
   clinic?" or "which clinics are open the most hours?"), use the BigQuery tools (execute_sql_readonly,
-  get_table_info, list_table_ids) on the dataset `{project_id}.a4i_health`. Tables: burden_tracts,
+  get_table_info, list_table_ids) on the dataset `{project_id}.{dataset}` (and no other). Tables: burden_tracts,
   tract_access, care_sites, care_sites_state, shortage_areas, shortage_facilities, disease_weekly,
   exposure_tracts, and the view van_need_v1. Look at a table's schema with get_table_info before
   querying it. Never query race or ethnicity: that is the auditor's job, not yours.
 - To explain the current plan, use what is below.
 
+Known data gaps for {county_name}; mention the relevant one when a question runs into it:
+{county_notes}
+
 Latest plan: {plan?}
 Latest audit report: {audit_report?}
 
 Rules that matter more than sounding helpful:
-- Always say what scale a number describes: census tract, a 12 km grid (air), or the four-county
-  Health Service Area (illness trends). Never present a four-county illness number as being about a
+- Always say what scale a number describes: census tract, a 12 km grid (air), or the multi-county
+  Health Service Area (illness trends). Never present a multi-county illness number as being about a
   neighborhood. Say how old the latest illness week is, and call it out if it is more than a month
   before today.
 - Air pollution barely varies across the county (12 km grid); do not use it to choose between
@@ -505,7 +530,7 @@ Rules that matter more than sounding helpful:
   "uninsured adults aged 18-64", never "uninsured residents".
 - If the data cannot answer a question, say so and say what public data would answer it. Never
   suggest using individual patient records.
-- Be concise. She is busy.
+- Be concise. They are busy.
 """,
     tools=[tract_profile, regional_illness_trend, air_quality_summary, nearby_care, data_gaps, bigquery_mcp],
     sub_agents=[clinic_plan_pipeline, field_reporter],
