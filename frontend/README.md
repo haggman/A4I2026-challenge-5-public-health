@@ -8,6 +8,7 @@ tract's outline and a panel shows its numbers, its place in the plan, and parkin
 | File | What it is |
 |---|---|
 | `index.html`, `styles.css`, `app.js` | The page. No build step, no dependencies |
+| `pdf.js` | Printable PDFs for a finished plan: a flyer per stop (English and Spanish) and a one-page overview map. Made in the browser with jsPDF, loaded from cdnjs on the first download |
 | `config.js` | Settings (committed, no secrets) |
 | `config.local.js` | Your Maps API key (git-ignored; you create it) |
 | `serve.py` | Local server: serves the page and forwards `/agent/*` to the deployed agent |
@@ -47,6 +48,7 @@ stream (`/run_sse`):
 | Shown | Source |
 |---|---|
 | Plan stops (numbered) and the auditor's verdict | The planner's `STOP_IDS` line in `state.plan`; `state.audit_verdict` |
+| PDF flyers and overview | `state.flyer` (communicator) without its multi-stop "Where" list, plus each stop's spot from `state.sites` (site scout). Dates are set in the UI: stop 1 is the coming Saturday, then one a week, 9 AM to 5 PM |
 | Tracts sent back (✕) | Earlier `pick_stops` proposals in the same run that are not in the final plan |
 | Tract numbers | `pick_stops`, `score_tracts` and `tract_profile` responses |
 | Parking candidates | `find_parking_sites` responses (the site scout's search, ranked) |
