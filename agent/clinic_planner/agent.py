@@ -253,13 +253,17 @@ The final plan (for which neighborhoods and why):
 
 Auditor's verdict: {audit_verdict?}
 
-Where the van will park (use these names and addresses; never invent one):
+Where the van will park (from the site scout):
 {sites?}
+
+If the section above is empty or names no places, you do not know where the van will park: write
+[location] instead of any place or address. Never write a place name or street address that is not
+in the section above, even one you believe is real.
 
 Write one short flyer, first in English, then in Spanish:
 - free health check-ups: blood pressure and blood sugar, with a nurse
 - no insurance needed, no appointment needed, free
-- a "Where" list with each stop's place name and address from above, with [date] and [time]
+- a "Where" list with each stop's place name and address from above (or [location] if none), with [date] and [time]
   placeholders because the calendar is not set yet
 - one friendly sentence on why the van is coming to their neighborhood (people here live far from a
   free clinic and many don't have a car), without numbers

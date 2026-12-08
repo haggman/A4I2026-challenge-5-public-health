@@ -42,3 +42,14 @@ GET  /apps/clinic_planner/users/{user}/sessions/{session_id}
 
 A full plan takes about 1-3 minutes (two planner/auditor rounds). `/run_sse` streams events as
 they happen, which suits the "How the plan was made" panel.
+
+## Testing the orchestration
+
+`judge_tests.py` turns the judges' four orchestration questions into 19 automated checks: delete
+each agent and show the answer gets worse, show state written by one agent and read by another,
+show conflicting instructions, and show the round-1 rejection. About 3 minutes and ~25 Gemini calls.
+
+```bash
+cd agent && ../.venv/bin/python judge_tests.py   # report: test_results/latest.md
+```
+
