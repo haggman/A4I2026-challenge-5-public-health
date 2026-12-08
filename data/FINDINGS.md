@@ -73,3 +73,19 @@ the auditor to raise with the planner.
 - `disease_weekly` summary for the context agent (label it: four-county Health Service Area).
 - The Python tools compile but have not been run end to end against BigQuery. When deploying,
   ship `sql/` alongside `agent/` (`equity_audit` reads the SQL file).
+
+## Update: the auditor's fix (computed, not hypothetical)
+
+Swapping stop 3 (13121011430: 7% no car, 2% aged 65+) for **13121010214** (43% no car, 22%
+aged 65+, 8.1 km from safety-net care) is the best single swap for older residents that keeps
+the 5 km spacing and the average van score (0.745 → 0.743):
+
+| | First plan | Revised plan | County |
+|---|---:|---:|---:|
+| Age 65+ | 9.8% | **15.0%** | 12.3% |
+| No vehicle | 23.4% | **33.5%** | 10.4% |
+| Uninsured 18-64 | 21.6% | 18.9% | 10.9% |
+| Residents reached | 15,616 | 13,184 | |
+
+A real trade-off, which is what the planner/auditor disagreement should show. Full numbers in
+`frontend/mock_plan.json`.
