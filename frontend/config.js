@@ -30,4 +30,12 @@ window.HVP_CONFIG = {
   // 2020 census tract outlines (same tract vintage as CDC PLACES and the agent's data).
   tractService:
     "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/10",
+
+  // Census Bureau layers used to say which ZIP and city a tract is in (no key needed).
+  zipService:
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/PUMA_TAD_TAZ_UGA_ZCTA/MapServer/1",
+  placeService:
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25",
+  cdpService:
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/26",
 };

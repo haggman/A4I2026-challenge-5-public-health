@@ -57,28 +57,54 @@
       <div id="map"></div>
       <div class="map-fallback" id="map-fallback" hidden></div>
 
-      <div class="stops" id="stops" hidden>
-        <div class="stops-head">
-          <span id="stops-title">Plan</span>
-          <span class="verdict" id="verdict"></span>
-        </div>
-        <div class="stops-row" id="stops-row"></div>
-      </div>
-
       <aside class="detail" id="detail" hidden>
         <button class="close" id="detail-close" type="button" aria-label="Close">×</button>
         <div id="detail-body"></div>
       </aside>
 
+      <div class="hover-tip" id="hover-tip" hidden></div>
       <div class="legend" id="legend">
+        <div class="ramp-row"><span>Need for the van:</span><b>lower</b><i class="ramp"></i><b>higher</b></div>
+        <span><i class="sw ol stop"></i>Plan stop</span>
+        <span><i class="sw ol rejected"></i>Sent back</span>
+        <span><i class="sw ol serve"></i>You're serving</span>
         <label><input type="checkbox" id="toggle-clinics" checked> Clinics</label>
-        <span><i class="sw stop"></i>Plan stop</span>
-        <span><i class="sw rejected"></i>Sent back</span>
         <span><i class="sw net"></i>Takes uninsured</span>
         <span><i class="sw hosp"></i>Hospital</span>
         <span><i class="sw park"></i>Parking spot</span>
       </div>
     </section>
+
+    <aside class="tractlist" id="tractlist" aria-label="All census tracts in the county">
+      <div class="tl-head">
+        <div class="tl-title">
+          <h2>All neighborhoods</h2>
+          <span class="tl-count" id="tl-count"></span>
+        </div>
+        <div class="tl-plan" id="tl-plan"></div>
+        <input class="tl-search" id="tl-search" type="search" placeholder="Search by place, ZIP or tract…" autocomplete="off" aria-label="Search neighborhoods">
+        <div class="tl-controls">
+          <div class="tl-chips" id="tl-chips" role="group" aria-label="Show">
+            <button type="button" data-f="all" class="on">All</button>
+            <button type="button" data-f="plan">Plan</button>
+            <button type="button" data-f="rejected">Sent back</button>
+            <button type="button" data-f="served">Serving</button>
+          </div>
+          <label class="tl-sort">Sort
+            <select id="tl-sort">
+              <option value="van_score">Highest need</option>
+              <option value="pct_uninsured">Most uninsured</option>
+              <option value="pct_no_vehicle">Most without a car</option>
+              <option value="km_to_safety_net">Farthest from a clinic</option>
+              <option value="pct_age_65_plus">Most aged 65+</option>
+              <option value="total_pop">Most people</option>
+              <option value="place">Place (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ul class="tl-rows" id="tl-rows"></ul>
+    </aside>
   </main>
 
   <script src="app.js"></script>
