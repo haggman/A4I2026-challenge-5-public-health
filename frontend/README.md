@@ -1,4 +1,66 @@
-# Front end: mock data
+# Front end: Health Van Planner
+
+A chat with the coordinator agent next to a Google Map. When the nurse picks a census tract
+(a stop card, a tract ID in the chat, or a click anywhere on the map), the map zooms to that
+tract's outline and a panel shows its numbers, its place in the plan, and parking candidates.
+
+| File | What it is |
+|---|---|
+| `index.html`, `styles.css`, `app.js` | The page. No build step, no dependencies |
+| `config.js` | Settings (committed, no secrets) |
+| `config.local.js` | Your Maps API key (git-ignored; you create it) |
+| `serve.py` | Local server: serves the page and forwards `/agent/*` to the deployed agent |
+| `Dockerfile`, `default.conf.template`, `40-write-config.sh` | nginx container for Cloud Run |
+| `mock_plan.json` | The agreed plan shape (below). The UI only reads its `clinics` list, for map markers |
+
+## Run it locally
+
+```bash
+cd frontend
+echo 'window.HVP_CONFIG_LOCAL = { mapsApiKey: "AIza..." };' > config.local.js   # optional
+python3 serve.py            # http://localhost:8080
+```
+
+Without a key the chat and the tract panel work, and the map area says how to add one. The key
+needs the **Maps JavaScript API** enabled; restrict it to your site's address (HTTP referrers).
+Advanced markers use `DEMO_MAP_ID`; set `mapId` in `config.local.js` for your own map style.
+
+**Why the page goes through `/agent`:** the deployed agent rejects browser requests from any other
+origin (`403 Forbidden: origin not allowed`, including `localhost:8080`, despite the
+`--allow_origins` flags in `agent/DEPLOY.md`). `serve.py` and the container's nginx forward the
+calls server-to-server, which has no Origin header, so no agent change is needed.
+
+## Deploy to Cloud Run
+
+```bash
+cd frontend
+gcloud run deploy health-van-ui --source . --region us-east1 --allow-unauthenticated \
+  --set-env-vars MAPS_API_KEY=AIza...,AGENT_URL=https://clinic-planner-214780842367.us-east1.run.app
+```
+
+Then add the service's URL to the Maps key's allowed referrers.
+
+## Where the map data comes from
+
+Nothing is added to the agent. The page reads what the agents already return in the event
+stream (`/run_sse`):
+
+| Shown | Source |
+|---|---|
+| Plan stops (numbered) and the auditor's verdict | The planner's `STOP_IDS` line in `state.plan`; `state.audit_verdict` |
+| Tracts sent back (✕) | Earlier `pick_stops` proposals in the same run that are not in the final plan |
+| Tract numbers | `pick_stops`, `score_tracts` and `tract_profile` responses |
+| Parking candidates | `find_parking_sites` responses (the site scout's search, ranked) |
+| Tract outlines and names | Census Bureau TIGERweb, 2020 tracts (same vintage as CDC PLACES) |
+| Clinic markers | `clinics` in `mock_plan.json` (real `care_sites` rows for Fulton) |
+
+"Serve this tract" is the nurse's own shortlist: it is saved in the browser and highlighted
+on the map, and it is not sent to the agent. The conversation is kept in the agent's session, so a
+reload picks it back up; "New conversation" starts a new session.
+
+---
+
+## The plan shape (`mock_plan.json`)
 
 `mock_plan.json` is the shape we've agreed the agent will return. Build the UI against it now
 and swap in the live agent later. All numbers are real (queried from `a4i_health` on
