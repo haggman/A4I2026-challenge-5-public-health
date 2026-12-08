@@ -555,6 +555,7 @@
     const lab = $("plan-label");
     b.classList.toggle("busy", S.planning);
     b.disabled = S.running;
+    const cs = $("county-select"); if (cs) { cs.disabled = S.running; cs.title = S.running ? "Available when the plan finishes" : ""; }
     if (S.planning) {
       const s = Math.floor((Date.now() - planT0) / 1000);
       lab.textContent = `${S.planStatus || "Starting…"}  ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -699,7 +700,47 @@
     ].filter((x, i) => x !== "" || i === 1).join("\n")).join("\n\n");
   }
 
+  // ------------------------------------------------------------------ handouts (the printable PDFs)
+  function renderHandouts() {
+    const el = $("handouts-body"); if (!el) return;
+    const plan = S.plan;
+    if (!plan || !plan.final.length) {
+      el.innerHTML = `<div class="rp-empty"><div class="rp-empty-ic">${S.planning ? '<span class="spinner"></span>' : "↓"}</div>
+        <b>${S.planning ? "Handouts are on the way" : "No handouts yet"}</b>
+        <p>${S.planning ? "Printable PDFs are ready when the plan is finished." : "Press <b>Plan the month</b> on the map. The overview map and a flyer for each stop, in English and Spanish, appear here."}</p></div>`;
+      return;
+    }
+    if (S.running) {
+      el.innerHTML = `<div class="rp-empty"><div class="rp-empty-ic"><span class="spinner"></span></div><b>Handouts are on the way</b><p>Printable PDFs are ready when the plan is finished.</p></div>`;
+      return;
+    }
+    const d = reportData();
+    const title = (i) => (d && d.stops[i] ? d.stops[i].title : tractLabel(plan.final[i]));
+    const stopRows = (kind, only) => plan.final.map((g, i) => (only && !only(g) ? "" : `
+        <div class="ho-row"><span class="ho-n">${i + 1}</span><span class="ho-name">${esc(title(i))}</span>
+          <button type="button" class="btn" data-pdf="${kind}" data-n="${i + 1}">PDF</button></div>`)).join("");
+    const art = hasArt(plan);
+    el.innerHTML = `<div class="rp-head"><div><h2>Handouts</h2>
+        <div class="rp-sub">${esc(C.name)} · print and hand out</div></div></div>
+      <section class="ho-card">
+        <div class="ho-top"><div><h3>Overview map</h3><p>All stops on one page: map, dates and parking spots.</p></div>
+          <button type="button" class="btn primary" data-pdf="overview">Download PDF</button></div>
+      </section>
+      <section class="ho-card">
+        <div class="ho-top"><div><h3>Flyers</h3><p>One per stop, English and Spanish, ready to print.</p></div>
+          <button type="button" class="btn primary" data-pdf="flyers">All stops</button></div>
+        ${stopRows("flyers")}
+      </section>
+      ${art ? `<section class="ho-card">
+        <div class="ho-top"><div><h3>Illustrated flyers</h3><p>With a header picture made by an image model. Every word is printed by us.</p></div>
+          <button type="button" class="btn primary" data-pdf="illustrated">All stops</button></div>
+        ${stopRows("illustrated", (g) => (plan.flyerArt || {})[g])}
+      </section>` : ""}`;
+    wireDownloads(el);
+  }
+
   function renderReport() {
+    renderHandouts();
     const el = $("report-body"); if (!el) return;
     const d = reportData();
     const dot = $("report-dot"); if (dot) dot.hidden = !d || document.querySelector(".layout").dataset.view === "report";
@@ -727,9 +768,8 @@
       </article>`).join("");
     el.innerHTML = `<div class="rp-head"><div><h2>Saturday plan</h2>
         <div class="rp-sub">${esc(d.county)} · ${d.stops.length} stop${d.stops.length === 1 ? "" : "s"} ${v}</div></div>
-        <button type="button" class="btn ghost" id="rp-copy">Copy</button></div>${downloadsHtml(S.plan)}${cards}
+        <button type="button" class="btn ghost" id="rp-copy">Copy</button></div>${cards}
       <p class="rp-foot">Health rates are CDC modeled estimates. Parking comes from Google Places: confirm each site and get the owner's permission before booking.</p>`;
-    wireDownloads(el);
     $("rp-copy").onclick = async (e) => {
       const b = e.currentTarget;
       try { await navigator.clipboard.writeText(reportText(d)); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy"; }
@@ -1676,13 +1716,26 @@
       store.set("hvp.user", S.userId);
     }
 
+    let pendingCounty = null;
+    const cc = $("county-confirm");
+    const closeConfirm = () => { pendingCounty = null; cc.hidden = true; $("county-select").value = C.fips; };
+    const switchTo = (fips) => { store.set("hvp.county", fips); store.del("hvp.session"); location.reload(); };
     $("county-select").addEventListener("change", (e) => {
       const fips = e.target.value;
       if (S.running) { e.target.value = C.fips; return; }
-      // A conversation or plan belongs to one county: switching starts fresh.
-      if (S.sessionId || S.plan) { store.set("hvp.county", fips); store.del("hvp.session"); location.reload(); return; }
+      // A conversation or plan belongs to one county: switching starts fresh, so ask first.
+      if (S.sessionId || S.plan) {
+        pendingCounty = fips;
+        const name = (COUNTY_LIST.find((c) => c.fips === fips) || {}).name || "that county";
+        $("county-confirm-text").textContent = `Switch to ${name}? This clears the current ${S.plan ? "plan, report and chat" : "chat"}.`;
+        cc.hidden = false;
+        return;
+      }
       chooseCounty(fips);
     });
+    $("county-confirm-yes").onclick = () => { if (pendingCounty) switchTo(pendingCounty); };
+    $("county-confirm-no").onclick = closeConfirm;
+
 
     const input = $("input");
     const grow = () => { input.style.height = "auto"; input.style.height = `${Math.min(input.scrollHeight, 160)}px`; };
